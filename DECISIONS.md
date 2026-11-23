@@ -99,3 +99,11 @@ E0 was complete and charter v1.1 was approved on 2026-11-23, so nothing blocked 
 stays at 2027-01-10, so 4 - 10 January becomes a buffer week. The holidays now fall in Sprints 5 and 6, and the buffer
 week improves the response to R5. Charter v1.2 records the new dates. E0 work done before the sprint start counts in
 Sprint 1.
+
+### D-018. Requirements v0.2 approved
+`docs/CLIENT_BRIEF.md` and `docs/REQUIREMENTS.md` v0.2 are approved on 2026-11-23. This closes E1 (D1 in the charter).
+The approval includes the 8 details in Section 7 of the requirements, which charter v1.2 does not cover: Saturday as
+a business day with a 12:00 close; the 30-minute and close-time boundaries; expired open holds and overdue invoices in
+"Act today"; gas and CO patterns as safety triggers; the singular overflow line; the schedule overflow line; the full
+sort order inside a group; and the hosted provider and a basic print style as must-have. Open questions Q-01 to Q-04
+go to the E2 data contracts.
