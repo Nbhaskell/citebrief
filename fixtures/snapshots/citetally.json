@@ -1,0 +1,200 @@
+{
+  "snapshot_at": "2026-11-23T21:54:12Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "1",
+      "document_status": "approved",
+      "entry_type": "credit_note",
+      "vendor_name": "MILLRACE              PLUMBING             SUPPLY           CO",
+      "invoice_number": "CN-774",
+      "entry_date": "2026-10-11",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 235186,
+      "received_at": "2026-11-01T19:31:31.087000Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "2",
+      "document_status": "needs_review",
+      "entry_type": "credit_note",
+      "vendor_name": "ALDERBROOK              COUNTY          BUILDING         DEPT",
+      "invoice_number": "CN-12062",
+      "entry_date": "2026-12-19",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 31500,
+      "received_at": "2026-11-01T19:31:31.896000Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR",
+        "DATE_SANITY"
+      ]
+    },
+    {
+      "document_id": "3",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "MILLRACE              PLUMBING             SUPPLY           CO",
+      "invoice_number": "INV-20104",
+      "entry_date": "2026-08-20",
+      "due_date": "2026-09-19",
+      "currency": "USD",
+      "total_cents": 80000,
+      "received_at": "2026-11-01T19:31:32.683000Z",
+      "failed_checks": [
+        "SUSPICIOUS_TEXT"
+      ]
+    },
+    {
+      "document_id": "4",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old    Quarry       Tool     &  Equipment           Repair",
+      "invoice_number": "0Q-3045",
+      "entry_date": "2026-08-27",
+      "due_date": "2026-09-10",
+      "currency": "USD",
+      "total_cents": 51999,
+      "received_at": "2026-11-01T19:31:33.276000Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "5",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing",
+      "invoice_number": "INV-20106",
+      "entry_date": "2026-03-15",
+      "due_date": "2026-04-14",
+      "currency": "USD",
+      "total_cents": 39290,
+      "received_at": "2026-11-01T19:31:34.143000Z",
+      "failed_checks": [
+        "VALUE_IN_DOCUMENT",
+        "LINE_MATH",
+        "SUBTOTAL_MATCH",
+        "TAX_MATCH",
+        "TOTAL_MATCH",
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "6",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool Repair",
+      "invoice_number": "OQ-3047",
+      "entry_date": "2026-06-14",
+      "due_date": "2026-06-28",
+      "currency": "USD",
+      "total_cents": 48649,
+      "received_at": "2026-11-01T19:31:35.018000Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "7",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore 17 Flats Road Pipe & Drain Depot",
+      "invoice_number": "OPD-4704",
+      "entry_date": "2026-04-05",
+      "due_date": "2026-03-06",
+      "currency": "USD",
+      "total_cents": 36155,
+      "received_at": "2026-11-01T19:31:35.619000Z",
+      "failed_checks": [
+        "VALUE_IN_DOCUMENT",
+        "SUBTOTAL_MATCH",
+        "TAX_MATCH",
+        "TOTAL_MATCH",
+        "UNKNOWN_VENDOR",
+        "DATE_SANITY"
+      ]
+    },
+    {
+      "document_id": "8",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Autocare",
+      "invoice_number": "RO-40130",
+      "entry_date": "2026-06-30",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 26411,
+      "received_at": "2026-11-01T19:31:36.415000Z",
+      "failed_checks": [
+        "LINE_MATH",
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "9",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "LW2634",
+      "entry_date": "2026-03-04",
+      "due_date": "2026-03-19",
+      "currency": "USD",
+      "total_cents": 67610,
+      "received_at": "2026-11-01T19:31:37.214000Z",
+      "failed_checks": [
+        "SUBTOTAL_MATCH",
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "10",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledger Well Bookkeeping",
+      "invoice_number": "LW2640",
+      "entry_date": "2026-02-24",
+      "due_date": "2026-03-11",
+      "currency": "USD",
+      "total_cents": 37500,
+      "received_at": "2026-11-01T19:31:37.810000Z",
+      "failed_checks": [
+        "SUBTOTAL_MATCH",
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "11",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledger Well Bookkeeping",
+      "invoice_number": "LW2652",
+      "entry_date": "2026-02-25",
+      "due_date": "2026-03-12",
+      "currency": "USD",
+      "total_cents": 37500,
+      "received_at": "2026-11-01T19:31:38.653000Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "12",
+      "document_status": "needs_review",
+      "entry_type": "receipt",
+      "vendor_name": "Wren    Common    Deli    &  Market",
+      "invoice_number": null,
+      "entry_date": "2026-02-12",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 3595,
+      "received_at": "2026-11-01T19:31:39.461000Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR",
+        "LOW_READ_QUALITY"
+      ]
+    }
+  ]
+}

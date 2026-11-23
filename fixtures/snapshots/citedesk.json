@@ -1,0 +1,223 @@
+{
+  "snapshot_at": "2026-11-23T21:54:12Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "1",
+      "received_at": "2026-10-30T09:15:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "septic\n\nOur septic tank is full and the yard is soggy. Can you pump it out or do you know someone who does?\n\nBertrand"
+    },
+    {
+      "id": "2",
+      "received_at": "2026-10-30T09:23:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "toilet\n\nmy toliet is making a wierd noise can someone look at it"
+    },
+    {
+      "id": "3",
+      "received_at": "2026-10-30T09:11:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "cancel\n\nneed to cancel my appt friday, its under my wifes name Okoye"
+    },
+    {
+      "id": "4",
+      "received_at": "2026-10-30T09:13:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Drain cleaning booking\n\nHello,\n\nI would like to book a drain cleaning for my bathtub (it drains very slowly). We have a house in Millrace. Tuesday the 3rd of November, morning if possible.\n\nThank you,\nPriya Raman\n555-0147"
+    },
+    {
+      "id": "5",
+      "received_at": "2026-10-30T09:08:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "need a plumber"
+    },
+    {
+      "id": "7",
+      "received_at": "2026-10-30T09:10:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "bathroom sink clog\n\nBathroom sink clogged. Could you come Thursday 5 November? We're in Millrace."
+    },
+    {
+      "id": "10",
+      "received_at": "2026-10-30T09:16:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "50 gallon heater\n\nLooking at replacing our water heater with a 50 gallon. What would it cost installed and what kind of warranty do I get on the install?"
+    },
+    {
+      "id": "11",
+      "received_at": "2026-10-30T09:24:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "anyone free?\n\nHi, do you have anyone free next tuesday afternoon? Water heater is makeing a loud bangin noise when it heats up."
+    },
+    {
+      "id": "12",
+      "received_at": "2026-10-30T09:06:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "water bill doubled\n\nOur water bill has doubeld and I cant see a leak anywhere. Can you find a leak that's hidden behind a wall or under the floor?"
+    },
+    {
+      "id": "13",
+      "received_at": "2026-10-30T09:17:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "new water heater price\n\nhi, we need to replace our water heater, its a 40 gallon tank about 12 yrs old. how much do you charge to put in a new one?? thx"
+    },
+    {
+      "id": "14",
+      "received_at": "2026-10-30T09:05:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Camera inspection request\n\nGood afternoon,\n\nPlease can we book the camera inspection of our drain line for Tue Nov 10. Our house is in Alderbrook Heights. We have had two backups this year.\n\nBarnaby Quill"
+    },
+    {
+      "id": "15",
+      "received_at": "2026-10-30T09:07:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Plumbing inspection before closing\n\nHi, we're buying a house and want the plumbing checked before we close. What does a full inspection cost and how long does it take? Do we get a report?\n\nFiona"
+    },
+    {
+      "id": "16",
+      "received_at": "2026-10-30T09:02:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Reschedule KH-3382\n\nHello, I need to move booking KH-3382 from Monday 9 Nov to Thursday 12 Nov please. Same time of day is fine.\n\nOttoline Reyes"
+    },
+    {
+      "id": "17",
+      "received_at": "2026-10-30T09:21:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "slab leak??\n\nDo you guys handle slab leaks? I think we have one, the floor in our hallway feels warm in one spot and the water bill went way up"
+    },
+    {
+      "id": "18",
+      "received_at": "2026-10-30T09:12:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "kitchen sink clog\n\nkitchen sink is fully clogged, can you come thursday nov 12th? house in Dunmore Flats. have a plunger, didnt work"
+    },
+    {
+      "id": "22",
+      "received_at": "2026-10-30T09:03:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "roof leak\n\nafter the storm i have a drip in my attic coming from the roof. is that something you can fix? thx"
+    },
+    {
+      "id": "23",
+      "received_at": "2026-10-30T09:18:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "flush on thursday the 26th\n\nHi there,\n\nI have the day off Thursday November 26 and would like you to flush my water heater then. House in Wren Common.\n\nFerdinand"
+    },
+    {
+      "id": "25",
+      "received_at": "2026-10-30T09:01:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "hidden leak + insurance\n\nHello, there's a damp patch on our dining room ceiling and I suspect a leak in the wall above. Do you do leak detection, and if it turns out to be covered by our home insurance, can you give us the paperwork for the claim?\n\nImogen Farrow\n555-0163"
+    },
+    {
+      "id": "26",
+      "received_at": "2026-10-30T09:09:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "sewer line - roots?\n\nWe think theres a tree root problem in our sewer line, toilets are slow and gurgle when the washer runs. How much is it to have a camera put down the line to look?\n\nthanks, Dmitri"
+    },
+    {
+      "id": "28",
+      "received_at": "2026-10-30T09:20:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Water heater flush\n\nPlease book a water heater flush for Friday Nov 6th, house is in Wren Common. what does it cost btw?"
+    },
+    {
+      "id": "29",
+      "received_at": "2026-10-30T09:04:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "main sewer line\n\nDo you only clear the main sewer line or can you actually repair it if its broken? A plumber elsewhere said ours has a crack."
+    },
+    {
+      "id": "30",
+      "received_at": "2026-10-30T09:22:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "toilet install\n\nHi, id like to schedule the install of a toilet i bought. Saturday 7 Nov if you have it. Its a 2nd floor apartment in Old Quarry. Thanks!"
+    },
+    {
+      "id": "31",
+      "received_at": "2026-10-30T09:14:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Re: change of day\n\nPlease ignore my earlier message, I gave you the wrong day. I need to move my visit from Wednesday 4 November to Thursday the 5th. Sorry for the confusion!\nInes"
+    },
+    {
+      "id": "32",
+      "received_at": "2026-10-30T09:19:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "change of plans\n\ncancel my visit and book a new one for tuesday the 17th pls"
+    }
+  ]
+}

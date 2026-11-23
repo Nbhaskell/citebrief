@@ -1,0 +1,13 @@
+entry_id,document_id,type,vendor,invoice_number,po_number,entry_date,due_date,currency,subtotal,tax,shipping,discount,total,category
+1,1,credit_note,MILLRACE              PLUMBING             SUPPLY           CO,CN-774,,2026-10-11,,USD,-2198.00,-153.86,,,-2351.86,UTILITIES
+2,2,credit_note,ALDERBROOK              COUNTY          BUILDING         DEPT,CN-12062,,2026-12-19,,USD,-315.00,,,,-315.00,UTILITIES
+3,3,invoice,MILLRACE              PLUMBING             SUPPLY           CO,INV-20104,,2026-08-20,2026-09-19,USD,742.60,51.98,,,800.00,UTILITIES
+4,4,invoice,Old    Quarry       Tool     &  Equipment           Repair,0Q-3045,,2026-08-27,2026-09-10,USD,498.50,21.49,,,519.99,UTILITIES
+5,5,invoice,Millrace Plumbing,INV-20106,PO-8339,2026-03-15,2026-04-14,USD,392.90,367.20,,,392.90,UTILITIES
+6,6,invoice,Old Quarry Tool Repair,OQ-3047,,2026-06-14,2026-06-28,USD,480.50,5.99,,,486.49,REPAIRS
+7,7,invoice,Dunmore 17 Flats Road Pipe & Drain Depot,OPD-4704,,2026-04-05,2026-03-06,USD,361.55,23.65,,,361.55,UTILITIES
+8,8,invoice,Marlow Autocare,RO-40130,PO-4806,2026-06-30,,USD,246.83,17.28,,,264.11,REPAIRS
+9,9,invoice,Ledgerwell Bookkeeping,LW2634,PO-5367,2026-03-04,2026-03-19,USD,676.10,,,,676.10,PROFESSIONAL
+10,10,invoice,Ledger Well Bookkeeping,LW2640,,2026-02-24,2026-03-11,USD,375.00,,,,375.00,PROFESSIONAL
+11,11,invoice,Ledger Well Bookkeeping,LW2652,,2026-02-25,2026-03-12,USD,375.00,,,,375.00,PROFESSIONAL
+12,12,receipt,Wren    Common    Deli    &  Market,,,2026-02-12,,USD,35.95,,,,35.95,FOOD
