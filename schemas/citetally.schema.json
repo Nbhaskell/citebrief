@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "const": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_status": {
+          "enum": [
+            "received",
+            "read",
+            "extracted",
+            "needs_review",
+            "approved",
+            "rejected",
+            "exported",
+            "failed",
+            "duplicate"
+          ],
+          "title": "Document Status",
+          "type": "string"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Due Date"
+        },
+        "entry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entry Date"
+        },
+        "entry_type": {
+          "enum": [
+            "invoice",
+            "receipt",
+            "credit_note"
+          ],
+          "title": "Entry Type",
+          "type": "string"
+        },
+        "failed_checks": {
+          "items": {
+            "enum": [
+              "REQUIRED_FIELDS",
+              "VALUE_IN_DOCUMENT",
+              "LINE_MATH",
+              "SUBTOTAL_MATCH",
+              "TAX_MATCH",
+              "TOTAL_MATCH",
+              "DUPLICATE_SUSPECT",
+              "UNKNOWN_VENDOR",
+              "AMOUNT_OUTLIER",
+              "DATE_SANITY",
+              "CURRENCY_CHECK",
+              "LOW_READ_QUALITY",
+              "AMBIGUOUS_FORMAT",
+              "SUSPICIOUS_TEXT"
+            ],
+            "type": "string"
+          },
+          "title": "Failed Checks",
+          "type": "array"
+        },
+        "invoice_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Invoice Number"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "total_cents": {
+          "title": "Total Cents",
+          "type": "integer"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_status",
+        "entry_type",
+        "vendor_name",
+        "invoice_number",
+        "entry_date",
+        "due_date",
+        "currency",
+        "total_cents",
+        "received_at",
+        "failed_checks"
+      ],
+      "title": "Entry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "snapshot_at": {
+      "format": "date-time",
+      "title": "Snapshot At",
+      "type": "string"
+    },
+    "source": {
+      "const": "citetally",
+      "title": "Source",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "snapshot_at",
+    "synthetic",
+    "source",
+    "entries"
+  ],
+  "title": "CitetallyFile",
+  "type": "object"
+}

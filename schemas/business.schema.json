@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "ClosedDate": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "name"
+      ],
+      "title": "ClosedDate",
+      "type": "object"
+    },
+    "OpenHours": {
+      "additionalProperties": false,
+      "properties": {
+        "close": {
+          "format": "time",
+          "title": "Close",
+          "type": "string"
+        },
+        "open": {
+          "format": "time",
+          "title": "Open",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open",
+        "close"
+      ],
+      "title": "OpenHours",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "closed_dates": {
+      "items": {
+        "$ref": "#/$defs/ClosedDate"
+      },
+      "title": "Closed Dates",
+      "type": "array"
+    },
+    "monday_to_friday": {
+      "$ref": "#/$defs/OpenHours"
+    },
+    "saturday": {
+      "$ref": "#/$defs/OpenHours"
+    },
+    "time_zone": {
+      "const": "America/Los_Angeles",
+      "title": "Time Zone",
+      "type": "string"
+    }
+  },
+  "required": [
+    "time_zone",
+    "monday_to_friday",
+    "saturday",
+    "closed_dates"
+  ],
+  "title": "BusinessCalendar",
+  "type": "object"
+}

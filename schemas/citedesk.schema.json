@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "Inquiry": {
+      "additionalProperties": false,
+      "properties": {
+        "escalation_reasons": {
+          "items": {
+            "enum": [
+              "HEALTH_SAFETY",
+              "COMPLAINT",
+              "REFUND_OR_DISPUTE",
+              "LEGAL_THREAT",
+              "POLICY_EXCEPTION_REQUEST",
+              "INJECTION_SUSPECTED",
+              "LOW_CONFIDENCE",
+              "NOT_IN_KNOWLEDGE_BASE",
+              "UNVERIFIED_FIGURE",
+              "MANUAL"
+            ],
+            "type": "string"
+          },
+          "title": "Escalation Reasons",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "safety_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Safety Patterns",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "received",
+            "screened",
+            "classified",
+            "routed",
+            "drafted",
+            "needs_review",
+            "escalated",
+            "approved",
+            "rejected",
+            "exported",
+            "resolved",
+            "archived",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "urgency": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "normal",
+                "high",
+                "urgent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Urgency"
+        }
+      },
+      "required": [
+        "id",
+        "received_at",
+        "status",
+        "urgency",
+        "escalation_reasons",
+        "safety_patterns",
+        "text"
+      ],
+      "title": "Inquiry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inquiries": {
+      "items": {
+        "$ref": "#/$defs/Inquiry"
+      },
+      "title": "Inquiries",
+      "type": "array"
+    },
+    "snapshot_at": {
+      "format": "date-time",
+      "title": "Snapshot At",
+      "type": "string"
+    },
+    "source": {
+      "const": "citedesk",
+      "title": "Source",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "snapshot_at",
+    "synthetic",
+    "source",
+    "inquiries"
+  ],
+  "title": "CitedeskFile",
+  "type": "object"
+}

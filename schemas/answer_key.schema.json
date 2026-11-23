@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "Planted": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Item"
+        },
+        "source": {
+          "enum": [
+            "citedesk",
+            "citebook",
+            "citetally"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "late_emergency",
+            "late_reply",
+            "gas_co",
+            "expiring_hold",
+            "duplicate_invoice",
+            "unusual_expense",
+            "invoice_due",
+            "injection_text",
+            "missing_source"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "item"
+      ],
+      "title": "Planted",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "act_today": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Act Today",
+      "type": "array"
+    },
+    "closed_day": {
+      "title": "Closed Day",
+      "type": "boolean"
+    },
+    "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+    },
+    "missing_sources": {
+      "items": {
+        "enum": [
+          "citedesk",
+          "citebook",
+          "citetally"
+        ],
+        "type": "string"
+      },
+      "title": "Missing Sources",
+      "type": "array"
+    },
+    "planted": {
+      "items": {
+        "$ref": "#/$defs/Planted"
+      },
+      "title": "Planted",
+      "type": "array"
+    },
+    "quiet": {
+      "title": "Quiet",
+      "type": "boolean"
+    },
+    "safety": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Safety",
+      "type": "array"
+    }
+  },
+  "required": [
+    "date",
+    "quiet",
+    "closed_day",
+    "missing_sources",
+    "planted",
+    "act_today",
+    "safety"
+  ],
+  "title": "AnswerKey",
+  "type": "object"
+}

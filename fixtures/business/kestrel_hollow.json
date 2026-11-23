@@ -1,0 +1,25 @@
+{
+  "time_zone": "America/Los_Angeles",
+  "monday_to_friday": {
+    "open": "07:30:00",
+    "close": "17:00:00"
+  },
+  "saturday": {
+    "open": "08:00:00",
+    "close": "12:00:00"
+  },
+  "closed_dates": [
+    {
+      "date": "2026-11-26",
+      "name": "Thanksgiving Day"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    }
+  ]
+}

@@ -144,7 +144,7 @@ call; only synthetic data goes to a hosted model; Python 3.13 on Windows 11, CI 
 
 ## 6. Open questions for E2 (data contracts)
 
-These do not change the rules above. The data contracts answer them.
+These do not change the rules above. D-021 and `docs/BACKEND_SCHEMA.md` answer them.
 
 | ID | Question | Needed for |
 |---|---|---|

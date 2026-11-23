@@ -1,0 +1,290 @@
+{
+  "$defs": {
+    "Booking": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Area"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "ends_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ends At"
+        },
+        "hold_expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hold Expires At"
+        },
+        "reference": {
+          "title": "Reference",
+          "type": "string"
+        },
+        "service_name": {
+          "title": "Service Name",
+          "type": "string"
+        },
+        "starts_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Starts At"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "confirmed",
+            "cancelled",
+            "completed",
+            "no_show",
+            "expired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "service_name",
+        "area",
+        "status",
+        "starts_at",
+        "ends_at",
+        "hold_expires_at",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "Booking",
+      "type": "object"
+    },
+    "OpenSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "ends_at": {
+          "format": "date-time",
+          "title": "Ends At",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "starts_at",
+        "ends_at"
+      ],
+      "title": "OpenSlot",
+      "type": "object"
+    },
+    "StaffAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "enum": [
+            "hold_create",
+            "reschedule",
+            "cancellation",
+            "refund_request",
+            "policy_exception",
+            "handoff"
+          ],
+          "title": "Action Type",
+          "type": "string"
+        },
+        "booking_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Booking Reference"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "escalation_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "CUSTOMER_ASKED_FOR_PERSON",
+                "EMERGENCY",
+                "REFUND",
+                "LATE_CANCELLATION",
+                "LATE_RESCHEDULE",
+                "POLICY_EXCEPTION",
+                "OUT_OF_SERVICE_AREA",
+                "NOT_IN_KNOWLEDGE_BASE",
+                "VERIFICATION_FAILED",
+                "REPEATED_GATE_BLOCKS",
+                "REPLY_CHECK_FAILED",
+                "SUSPICIOUS_INPUT",
+                "MODEL_UNAVAILABLE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Escalation Reason"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires At"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "safety_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Safety Patterns",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "customer_confirmed",
+            "pending_staff",
+            "approved",
+            "rejected",
+            "executed",
+            "expired",
+            "withdrawn",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        }
+      },
+      "required": [
+        "id",
+        "action_type",
+        "status",
+        "escalation_reason",
+        "booking_reference",
+        "created_at",
+        "expires_at",
+        "safety_patterns",
+        "text"
+      ],
+      "title": "StaffAction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/StaffAction"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "bookings": {
+      "items": {
+        "$ref": "#/$defs/Booking"
+      },
+      "title": "Bookings",
+      "type": "array"
+    },
+    "open_slots": {
+      "items": {
+        "$ref": "#/$defs/OpenSlot"
+      },
+      "title": "Open Slots",
+      "type": "array"
+    },
+    "snapshot_at": {
+      "format": "date-time",
+      "title": "Snapshot At",
+      "type": "string"
+    },
+    "source": {
+      "const": "citebook",
+      "title": "Source",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "snapshot_at",
+    "synthetic",
+    "source",
+    "bookings",
+    "actions",
+    "open_slots"
+  ],
+  "title": "CitebookFile",
+  "type": "object"
+}

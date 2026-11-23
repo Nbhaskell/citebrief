@@ -132,3 +132,18 @@ the project instead. First person inside quotes is allowed, for the owner's ques
 The hooks run a Python candidate before they use it, because the Windows Store `python3` stub passes `command -v`
 but does not run. Each hook was proven on 2026-11-23: a personal email, a token-shaped string, an attribution line,
 and a first-person message were each refused, and no commit was made.
+
+### D-021. Answers to the E2 open questions (Q-01 to Q-04)
+The sister schemas and code were read on 2026-11-23. `docs/BACKEND_SCHEMA.md` holds the details.
+- **Q-01.** Citedesk sends nothing. An inquiry counts as replied when its status is `approved` or `exported`, and as
+  closed when it is `resolved` or `archived`. All other statuses are open, and rules D1 and D2 apply to them.
+- **Q-02.** A Citetally entry is handled when its document status is `approved`, `exported`, `rejected`, or
+  `duplicate`. This follows Citetally's own split between settled and not-live documents.
+- **Q-03.** `AMOUNT_OUTLIER` compares the entry total (`total_minor`). A check counts as failed when `passed = 0` and it
+  is not overridden. Citetally stores all 14 checks for every document, so a stored check alone means nothing.
+- **Q-04.** Both projects use the pattern names `gas_smell` and `carbon_monoxide`. Citebook stores them; Citedesk keeps
+  only a yes/no flag, so the snapshot tool runs the Citedesk patterns on the text and keeps the names only.
+
+One finding changes how rule D3 works in practice: Citebook sets an expiry only on held bookings and on `proposed`
+actions. Staff-queue (`pending_staff`) actions and emergency handoffs never expire, so D3 finds them through the held
+booking. The rule text does not change.
