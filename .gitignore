@@ -1,0 +1,32 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+# Assistant-instruction and local notes files: untracked, same as the other Cite projects
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Data and evaluation runs (never commit real or generated data)
+data/
+eval/runs/
+*.db
+*.sqlite
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Web
+node_modules/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
