@@ -147,3 +147,10 @@ The sister schemas and code were read on 2026-11-23. `docs/BACKEND_SCHEMA.md` ho
 One finding changes how rule D3 works in practice: Citebook sets an expiry only on held bookings and on `proposed`
 actions. Staff-queue (`pending_staff`) actions and emergency handoffs never expire, so D3 finds them through the held
 booking. The rule text does not change.
+
+### D-022. Rule S1: replied reports stay; closed records do not count
+- A safety report that already has a reply (Citedesk `approved` or `exported`) is still a safety item. A reply does
+  not end the danger, and rule S2 asks to confirm the 911 instruction.
+- S1 applies only to records that are not closed: Citedesk inquiries that are not `resolved` or `archived`, and
+  Citebook actions that are open (`proposed`, `customer_confirmed`, `pending_staff`). A closed record was handled by
+  staff, or is spam or a duplicate, and showing it again adds false alarms (R2).
