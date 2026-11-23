@@ -437,8 +437,9 @@ class Day:
         checks: list[str] | None = None,
         vendor: str | None = None,
         number: str | None = None,
+        received: dt.datetime | None = None,
     ) -> Entry:
-        received = self.ago(dt.timedelta(hours=2), dt.timedelta(days=10))
+        received = received or self.ago(dt.timedelta(hours=2), dt.timedelta(days=10))
         item = Entry.model_validate(
             {
                 "document_id": self.next_id(),
@@ -498,7 +499,10 @@ class Day:
             due = self.due_in(-5, 20)
         else:
             status, due = "needs_review", self.due_in(5, 30)
-        return self.entry(status, self.small_total(), due, ["SUSPICIOUS_TEXT"]).document_id
+        # "Since yesterday" covers the last 24 hours, so the entry arrives inside it (REQ-11).
+        received = self.ago(dt.timedelta(hours=2), dt.timedelta(hours=20))
+        entry = self.entry(status, self.small_total(), due, ["SUSPICIOUS_TEXT"], received=received)
+        return entry.document_id
 
 
 # --- set plan ---

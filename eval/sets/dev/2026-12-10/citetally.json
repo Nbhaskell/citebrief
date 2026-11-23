@@ -87,13 +87,13 @@
       "document_id": "121020",
       "document_status": "approved",
       "entry_type": "invoice",
-      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "vendor_name": "Quillfield Equipment Rental",
       "invoice_number": "INV-86930",
-      "entry_date": "2026-12-05",
+      "entry_date": "2026-12-08",
       "due_date": "2026-12-24",
       "currency": "USD",
-      "total_cents": 8720,
-      "received_at": "2026-12-07T05:15:00Z",
+      "total_cents": 10458,
+      "received_at": "2026-12-10T01:31:00Z",
       "failed_checks": [
         "SUSPICIOUS_TEXT"
       ]

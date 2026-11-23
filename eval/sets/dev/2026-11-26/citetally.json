@@ -48,11 +48,11 @@
       "entry_type": "invoice",
       "vendor_name": "Wrenwork Dispatch Software",
       "invoice_number": "INV-23343",
-      "entry_date": "2026-11-16",
+      "entry_date": "2026-11-24",
       "due_date": "2026-12-21",
       "currency": "USD",
-      "total_cents": 3827,
-      "received_at": "2026-11-17T23:47:00Z",
+      "total_cents": 5554,
+      "received_at": "2026-11-25T20:25:00Z",
       "failed_checks": [
         "SUSPICIOUS_TEXT"
       ]
