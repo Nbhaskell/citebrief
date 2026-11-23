@@ -42,9 +42,11 @@ schedule" and "Since yesterday" come from code only.
 | Hosted model | Chosen in E5 from current prices (D-015), behind `ModelProvider` | Off by default |
 | Tests | pytest | Unit tests need no model, GPU, or network |
 | Lint | ruff | Same as the sister projects |
+| Types | mypy, strict, with the pydantic plugin | Same as the sister projects; catches contract errors before tests run |
+| Commit guards | `.githooks/pre-commit` (personal data, secrets) and `.githooks/commit-msg` (attribution, one voice) | A leak is stopped before it enters the history |
 | Dependency audit | `pip-audit` | E9 |
 | Secret scan | gitleaks, pinned version, on the full history | E9: no secret in the git history |
-| CI | GitHub Actions on Linux: lint, tests, the personal-data check, and the secret scan | Charter Section 7 |
+| CI | GitHub Actions on Linux: lint, types, tests, the personal-data check, and the secret scan | Charter Section 7 |
 
 Licensing rule: no AGPL or other copyleft dependencies. Check the license of each new dependency before adding it.
 
@@ -324,7 +326,7 @@ reads it exists.
 - No server, no form, and no outbound call except to Ollama on `127.0.0.1` or, when enabled, to the hosted provider.
 - `tools/check_personal_info.py` runs in CI. It fails on phone numbers outside 555-01xx, email addresses outside
   `example.com`, and names that are not in the invented-name lists.
-- gitleaks scans the full history in CI. `pip-audit` runs in E9, and its result is recorded with the date.
+- The pre-commit hook runs the personal-data check and gitleaks on each commit. CI runs both on the full history. `pip-audit` runs in E9, and its result is recorded with the date.
 
 ## 10. Observability
 

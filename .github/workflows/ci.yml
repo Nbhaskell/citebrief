@@ -1,6 +1,6 @@
 name: CI
 
-# Lint and tests only. No model, GPU, or network is needed.
+# Lint, types, tests, and the two commit guards. No model, GPU, or network is needed.
 on:
   push:
     branches: [main]
@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the secret scan reads the whole history
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -22,4 +24,8 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
+      - run: mypy
       - run: pytest
+      - run: python tools/check_personal_info.py --all
+      - run: python tools/secret_scan.py --fetch
+      - run: python tools/secret_scan.py --history

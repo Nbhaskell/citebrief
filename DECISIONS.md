@@ -107,3 +107,28 @@ a business day with a 12:00 close; the 30-minute and close-time boundaries; expi
 "Act today"; gas and CO patterns as safety triggers; the singular overflow line; the schedule overflow line; the full
 sort order inside a group; and the hosted provider and a basic print style as must-have. Open questions Q-01 to Q-04
 go to the E2 data contracts.
+
+### D-019. Exact dependency pins and the license check
+`requirements.txt` holds the runtime packages (`pydantic`, `tzdata`, and their dependencies) and
+`requirements-dev.txt` holds the tools (`pytest`, `ruff`, `mypy`, and their dependencies), all at exact versions.
+A fresh virtual environment installed from the two files on 2026-11-23, and ruff, mypy, and pytest passed in it.
+License check of the 19 installed packages: MIT (13), BSD (2), Apache-2.0 (1), Apache-2.0 or BSD-2-Clause (1),
+PSF-2.0 (1), and MPL-2.0 (1: `pathspec`, through `mypy`). `pathspec` is accepted as a narrow exception to the
+no-copyleft rule: it is weak, file-level copyleft, development-only, unmodified, and not shipped. AGPL and GPL stay
+banned, and any new copyleft or runtime MPL dependency needs a new decision.
+
+### D-020. Commit guards and full CI from Sprint 1
+This replaces the "added later" part of D-004. Before E2 adds synthetic people and sister-data snapshots, the
+project has:
+- `.githooks/pre-commit`: `tools/check_personal_info.py --staged` and `tools/secret_scan.py --staged` (pinned
+  gitleaks in `.tools/`).
+- `.githooks/commit-msg`: no assistant attribution line and no first-person wording in a commit message.
+- CI: ruff, mypy (strict, pydantic plugin), pytest, the personal-data check on all tracked files, and gitleaks on the
+  full history.
+
+The personal-data checker comes from the shared project setup with two changes. "The owner" is allowed, because in
+this project "owner" is the simulated business owner (D-002); the wording rule flags the words for the people who build
+the project instead. First person inside quotes is allowed, for the owner's question "What needs my attention today?".
+The hooks run a Python candidate before they use it, because the Windows Store `python3` stub passes `command -v`
+but does not run. Each hook was proven on 2026-11-23: a personal email, a token-shaped string, an attribution line,
+and a first-person message were each refused, and no commit was made.

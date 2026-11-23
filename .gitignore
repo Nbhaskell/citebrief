@@ -33,3 +33,6 @@ Thumbs.db
 
 # Generated briefs
 out/
+
+# Local tool downloads (the pinned gitleaks binary)
+.tools/
