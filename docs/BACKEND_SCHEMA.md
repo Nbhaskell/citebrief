@@ -101,7 +101,7 @@ conversation gives its pattern names. One emergency gives one action, so it is o
 | `entries[].received_at` | UTC timestamp | `documents.created_at` |
 | `entries[].failed_checks` | list of check codes (the 14 Citetally `CheckCode` values, `citetally/models.py`) | `checks.check_code` where `passed = 0` and `overridden = 0` |
 
-Handled statuses (Q-02): `approved`, `exported`, `rejected`, `duplicate`. Rules M1 and M3 skip a handled entry.
+Handled statuses (Q-02): `approved`, `exported`, `rejected`, `duplicate`. Rules M1, M2, and M3 skip a handled entry (D-023).
 
 `AMOUNT_OUTLIER` (Q-03): Citetally compares the entry total with the median of the same vendor's settled entries. A
 failed check with no override is in `failed_checks`. Rule M2 then compares `total_cents` with A7. Citetally passes the

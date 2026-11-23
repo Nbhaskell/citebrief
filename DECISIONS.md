@@ -154,3 +154,8 @@ booking. The rule text does not change.
 - S1 applies only to records that are not closed: Citedesk inquiries that are not `resolved` or `archived`, and
   Citebook actions that are open (`proposed`, `customer_confirmed`, `pending_staff`). A closed record was handled by
   staff, or is spam or a duplicate, and showing it again adds false alarms (R2).
+
+### D-023. Rule M2 skips handled invoices
+`AMOUNT_OUTLIER` does not block approval in Citetally, so an approved invoice keeps its failed check. Without a
+filter, the same approved invoice would be in "Act today" every day. Rule M2 now skips handled entries, as M1 and M3
+do. This changes requirements v0.2 rule M2; the other rules do not change.

@@ -160,6 +160,10 @@ def test_m2_outlier_boundary_is_25000_cents() -> None:
     assert m2_outlier(entry(failed_checks=["AMOUNT_OUTLIER"], total_cents=25000), ctx())
     assert m2_outlier(entry(failed_checks=["AMOUNT_OUTLIER"], total_cents=24999), ctx()) is None
     assert m2_outlier(entry(total_cents=99999), ctx()) is None  # no failed check
+    approved = entry(
+        failed_checks=["AMOUNT_OUTLIER"], total_cents=99999, document_status="approved"
+    )
+    assert m2_outlier(approved, ctx()) is None  # D-023: a handled outlier is not shown again
 
 
 @pytest.mark.parametrize(

@@ -22,9 +22,11 @@ def m1_duplicate(item: BriefItem, ctx: Context) -> Hit | None:
 
 
 def m2_outlier(item: BriefItem, ctx: Context) -> Hit | None:
-    """M2: a failed AMOUNT_OUTLIER check on a total at or above A7."""
+    """M2: an unhandled entry with a failed AMOUNT_OUTLIER check, total at or above A7 (D-023)."""
     e = item.record
-    if not isinstance(e, Entry) or "AMOUNT_OUTLIER" not in e.failed_checks:
+    if not isinstance(e, Entry) or e.document_status in HANDLED:
+        return None
+    if "AMOUNT_OUTLIER" not in e.failed_checks:
         return None
     if e.total_cents < ctx.settings.outlier_cents:
         return None
