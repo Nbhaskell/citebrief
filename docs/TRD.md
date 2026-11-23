@@ -68,13 +68,10 @@ citebrief/
       citebook.py
       citetally.py
       business.py        office hours, closed dates, time zone
-    connectors/          read one source into BriefItems; report source status
-      citedesk.py
-      citebook.py
-      citetally.py
-    items.py             BriefItem, SourceStatus, ScheduleRow models
+    connectors.py        read each source file into BriefItems; report source status
+    items.py             BriefItem and SourceStatus models
     clock.py             as-of time, business days, close time, end of today
-    compute.py           deadlines, late and expired facts, schedule rows, counts, totals (integer cents)
+    compute.py           collect, rank, schedule rows, counts, totals (integer cents) for one day
     rules/               one function per rule, pure functions
       safety.py          S1, S2
       money.py           M1, M2, M3
