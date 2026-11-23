@@ -5,14 +5,16 @@
 | **Working name** | Citebrief |
 | **Project manager and builder** | Nathan Haskell |
 | **Client (simulated)** | The owner of Kestrel Hollow Plumbing, the invented business used in Citedesk and Citebook |
-| **Charter version** | 1.1, 23 November 2026 |
-| **Status** | Approved, 23 November 2026 (D-016). |
+| **Charter version** | 1.2, 23 November 2026 |
+| **Status** | Approved, 23 November 2026 (D-016). Dates changed in v1.2 (D-017). |
 
 **Version history**
 
 - 1.0, 23 November 2026: first draft.
 - 1.1, 23 November 2026: changes from the charter review (D-006 to D-016). Sources and DP4 corrected, ranking rules
   added (Section 3.1), targets and evaluation sets made exact, failed-check fallback changed, spend limit set.
+- 1.2, 23 November 2026: Sprint 1 starts on 23 November; all sprints move 1 week earlier, and 4 – 10 January
+  becomes a buffer week (D-017).
 
 > **Demo data only.** The business, its customers, its bookings, and its invoices are invented. No real business data goes into this project.
 
@@ -185,14 +187,15 @@ Each assumption goes in the RAID log. Test each one when possible.
 
 | Sprint | Dates | Epics | Milestone |
 |---|---|---|---|
-| 1 | 30 Nov – 6 Dec 2026 | E0, E1, E2 | Requirements approved; data contracts and synthetic days ready |
-| 2 | 7 – 13 Dec | E3, E4 | Sources read and items ranked, with no model |
-| 3 | 14 – 20 Dec | E5, E6 | First full brief, with checks |
-| 4 | 21 – 27 Dec | E7 | Development evaluation complete; sealed set written |
-| 5 | 28 Dec – 3 Jan 2027 | E7, E8, E9 | Sealed run complete; compliance review complete |
-| 6 | 4 – 10 Jan 2027 | E10, E11 | Go-live: public repo, demo, retrospective |
+| 1 | 23 – 29 Nov 2026 | E0, E1, E2 | Requirements approved; data contracts and synthetic days ready |
+| 2 | 30 Nov – 6 Dec | E3, E4 | Sources read and items ranked, with no model |
+| 3 | 7 – 13 Dec | E5, E6 | First full brief, with checks |
+| 4 | 14 – 20 Dec | E7 | Development evaluation complete; sealed set written |
+| 5 | 21 – 27 Dec | E7, E8, E9 | Sealed run complete; compliance review complete |
+| 6 | 28 Dec 2026 – 3 Jan 2027 | E10, E11 | Go-live: public repo, demo, retrospective |
+| Buffer | 4 – 10 Jan 2027 | None | Time for slips; go-live no later than 10 Jan 2027 |
 
-Sprints 4 and 5 include holidays. This is a risk in the RAID log (R5).
+Sprints 5 and 6 include holidays. This is a risk in the RAID log (R5). The buffer week takes slips from those sprints.
 
 ## 10. Initial RAID log
 
@@ -206,7 +209,7 @@ Move this table to `RAID.md` in the repo on day 1. Update it each week.
 | R2 | Too many false alarms. The owner stops reading. | High | Medium | Measure false alarms per brief; tune rules on the development set only | PM |
 | R3 | The model writes a number or date that is not in the data. | High | Medium | Code check on every number, date, and link; one retry, then fixed template text and a warning | PM |
 | R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default | PM |
-| R5 | Holidays reduce the time in Sprints 4 and 5. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5 | PM |
+| R5 | Holidays reduce the time in Sprints 5 and 6. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5; buffer week 4 – 10 Jan | PM |
 | R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text | PM |
 
 ### Assumptions

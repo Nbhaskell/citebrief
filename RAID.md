@@ -16,7 +16,7 @@ responsible for the item.
 | R2 | Too many false alarms. The owner stops reading. | High | Medium | Measure false alarms per brief; tune rules on the development set only | PM | Open |
 | R3 | The model writes a number or date that is not in the data. | High | Medium | Code check on every number, date, and link; one retry, then fixed template text and a warning (D-013) | PM | Open |
 | R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default | PM | Open |
-| R5 | Holidays reduce the time in Sprints 4 and 5. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5 | PM | Open |
+| R5 | Holidays reduce the time in Sprints 5 and 6. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5; buffer week 4 – 10 Jan (D-017) | PM | Open |
 | R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text | PM | Open |
 | R7 | The sister projects use different emergency lists (Citedesk counts electrical; Citebook counts uncontrolled leaks). The union rule can add false alarms. | Medium | Medium | Union of source flags so no flagged item is missed (D-008); measure false alarms per source in E7 | PM | Open |
 | R8 | The Atlassian connector uses the V1 endpoint, which Atlassian removes on 2027-03-01. | Low | Low | The project ends on 2027-01-10; move the connector to `https://mcp.atlassian.com/v2/mcp` if the board is used after that date | PM | Open |

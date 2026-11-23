@@ -92,3 +92,10 @@ needs a new decision first.
 ### D-016. Charter v1.1 approved
 The name Citebrief is kept. A2 is accepted as not testable with synthetic data; the README states this limit. Charter
 v1.1, with D-006 to D-015, is approved on 2026-11-23, before Sprint 1 starts on 2026-11-30.
+
+### D-017. Sprint 1 starts on 2026-11-23; one buffer week before go-live
+E0 was complete and charter v1.1 was approved on 2026-11-23, so nothing blocked Sprint 1. Sprint 1 starts on
+2026-11-23 instead of 2026-11-30, and all sprints move 1 week earlier (Sprint 6 ends on 2027-01-03). The go-live date
+stays at 2027-01-10, so 4 - 10 January becomes a buffer week. The holidays now fall in Sprints 5 and 6, and the buffer
+week improves the response to R5. Charter v1.2 records the new dates. E0 work done before the sprint start counts in
+Sprint 1.
