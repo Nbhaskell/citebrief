@@ -7,7 +7,7 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 
-# Data and evaluation runs (never commit real or generated data)
+# Local data and run output (never commit real data)
 data/
 eval/runs/
 *.db
@@ -30,3 +30,6 @@ node_modules/
 Thumbs.db
 .idea/
 .vscode/
+
+# Generated briefs
+out/

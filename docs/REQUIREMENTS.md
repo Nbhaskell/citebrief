@@ -4,7 +4,7 @@ Demo data only. The business, its owner, and all its data are invented.
 
 **Version:** 0.2, approved 2026-11-23 (D-018).
 **Sources:** charter v1.2 (Sections 2, 3, 3.1, 5, 7), decisions D-006 to D-017, the E6 epic, and
-`docs/CLIENT_BRIEF.md`. Section 7 lists the details that this document adds to the charter.
+`docs/CLIENT_BRIEF.md`. The technical design is in `docs/TRD.md`. Section 7 lists the details that this document adds to the charter.
 
 Each requirement has an ID and a test idea. "Owner" means the simulated business owner only.
 All times are America/Los_Angeles unless a UTC value is given.
