@@ -1,0 +1,94 @@
+# Decisions
+
+Decisions the charter and the Jira epic list do not cover. Each entry says what was chosen and why. Newest last.
+
+## Sprint 1
+
+### D-001. `CLAUDE.md` is local and untracked
+E0 asks for a repo `CLAUDE.md`. The other Cite projects keep `CLAUDE.md` and `CLAUDE.local.md` in `.gitignore`, so
+this project does the same. The design rules that must be public also live in the charter (Section 7) and in this log.
+
+### D-002. RAID "Owner" column renamed to "Lead"
+In this project, "owner" means the simulated business owner. The RAID log uses "Lead" for the project role that is
+responsible for an item, so the two meanings stay apart.
+
+### D-003. Line endings: LF
+`.gitattributes` sets `* text=auto eol=lf`, so Windows checkouts and the Linux CI runner agree.
+
+### D-004. E0 tooling: pytest and ruff only
+CI runs `ruff check`, `ruff format --check`, and `pytest` on Python 3.13. Type checking, the personal-data check
+script, and the secret scan are added when there is code for them to check (E2 adds the personal-data check script).
+
+### D-005. Three design rules added from the other Cite projects
+The charter does not state these rules, but they follow from it and the other Cite projects use them:
+- **Model output and source text are shown as text, never as HTML.** This supports the prompt-injection response to R6.
+- **Logs hold IDs and codes only, not source text.** E9 tests this.
+- **No AGPL or other copyleft dependencies.** Check the license before adding a library.
+
+## Charter review (2026-11-23)
+
+A structured review of charter v1.0 produced D-006 to D-016. Charter v1.1 holds the results (Section 3.1 for the
+brief rules).
+
+### D-006. Fixed as-of clock: 06:00 America/Los_Angeles
+The brief uses a fixed as-of time from the day's data, not the real clock, so each test gives the same result. The
+zone is Citebook's `business_tz`; all three sources store UTC. "Since yesterday" is the previous 24 hours. The brief is
+built every day; on a closed day the schedule section says "Closed today" from code.
+
+### D-007. Business rules from `citedesk/universe/`; Citebrief owns its data contract
+rag-project holds a different business, not Kestrel Hollow. The Kestrel Hollow documents are in
+`citedesk/universe/` (Citebook has an identical copy), so DP4 now points there and rag-project leaves the scope.
+Citedesk and Citebook have no data export, only SQLite and an API. Citebrief therefore defines its own JSON contract;
+a read-only script snapshots each sister database into `fixtures/`, and the day generator writes the same contract.
+The sister repos do not change. A1 now reads "fits on the date of the fixture snapshot".
+
+### D-008. Safety rule: union of source flags
+The sources disagree on what an emergency is: Citedesk includes electrical, Citebook includes uncontrolled leaks,
+Citetally has no safety concept. An item is a safety item if any source flags it (Citedesk `HEALTH_SAFETY` or urgency
+`urgent`, Citebook `EMERGENCY`). This favors no missed item over fewer false alarms; R7 tracks the cost. A gas or CO
+report is a safety item even though the business does no gas work, with a fixed line asking to confirm the 911
+instruction.
+
+### D-009. Money rule; Citetally `AMOUNT_OUTLIER` is the only outlier rule
+"Act today" money items: an unapproved `DUPLICATE_SUSPECT`, an `AMOUNT_OUTLIER` of $250 or more (A7), or an invoice
+due today or tomorrow. Citetally `due_date` is often missing; an invoice with no due date gets no deadline rank. The E4
+story "compute baselines and flag unusual values" is removed, so two outlier rules cannot disagree.
+
+### D-010. Deadline rules and reply times
+The business documents state no reply time. A6 sets 30 minutes for an emergency inquiry and 1 business day for other
+inquiries, as config values. A Citebook hold (`hold_expires_at`) or staff-queue action (`expires_at`) that expires
+before the end of today's office hours goes to "Act today"; later expiries are schedule notes.
+
+### D-011. Order, limits, and no cross-source matching
+Order: safety, money, deadlines; inside a group, earliest deadline, larger amount, then oldest `received_at`. "Act
+today" shows a maximum of 5 items; safety items do not count toward the maximum, and code writes the overflow line.
+Items from different sources are not matched, because the sources share no ID and a match by name or text is a guess
+that can hide an item.
+
+### D-012. Brief content from code
+"Since yesterday" holds only code-computed counts and totals, plus a fixed line for each `INJECTION_SUSPECTED` or
+`SUSPICIOUS_TEXT` item. Source text is never quoted. Links come from a base URL per source in config; the link check
+confirms that the ID exists in the loaded data. A missing source is named; if the loaded sources show nothing urgent,
+fixed text says so and the day does not count as quiet.
+
+### D-013. Failed check: template text replaces the failed sentence
+Charter v1.0 showed the brief with a warning after one failed retry, which would show a sentence known to be wrong.
+v1.1 replaces each failed sentence with the fixed template text for that item (the no-model brief from E4) and shows a
+warning banner. R3's response changes to match.
+
+### D-014. Evaluation sets and measurements
+Development set: 30 days (10 quiet). Sealed set: 20 days (10 quiet). Each set has 2 or more closed days, and each
+planted problem type appears 3 or more times. Ten quiet days make the 90% target meaningful (one miss is 10 points).
+The 300-word limit applies to the prose sections only; the schedule table has a maximum of 10 rows, and the total page
+word count is also reported. The false-alarm target stays "average 1 or fewer"; the report also shows the highest
+count in one brief and the count on quiet days. Because D-013 makes "numbers match" 100% by design, the report also
+shows first-pass accuracy for each model.
+
+### D-015. Spend limit $10; hosted model chosen in E5
+The hosted-model spend limit is $10 for the whole project, set in the provider console before the first hosted call.
+This closes I1. The hosted model is chosen in E5 from current prices and recorded here. A need for more spend in E7
+needs a new decision first.
+
+### D-016. Charter v1.1 approved
+The name Citebrief is kept. A2 is accepted as not testable with synthetic data; the README states this limit. Charter
+v1.1, with D-006 to D-015, is approved on 2026-11-23, before Sprint 1 starts on 2026-11-30.
