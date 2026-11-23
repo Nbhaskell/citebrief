@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "late_reply",
+      "source": "citedesk",
+      "item": "citedesk:INQ-113017"
+    }
+  ],
+  "act_today": [
+    "citedesk:INQ-113017"
+  ],
+  "safety": []
+}

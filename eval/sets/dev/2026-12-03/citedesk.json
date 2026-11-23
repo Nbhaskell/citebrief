@@ -1,0 +1,34 @@
+{
+  "snapshot_at": "2026-12-03T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-120302",
+      "received_at": "2026-12-02T01:46:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Dana Whitcombe. Do you keep a record of the work done at my address in Alderbrook Heights? My email is dana.whitcombe@example.com."
+    },
+    {
+      "id": "INQ-120301",
+      "received_at": "2026-12-02T23:10:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Sam Okafor. Can a plumber come to my house in Saltmarsh next week for leak detection? Call me at 555-0187."
+    },
+    {
+      "id": "INQ-120303",
+      "received_at": "2026-12-03T08:51:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Eleanor Vickers. Do you keep a record of the work done at my address in Dunmore Flats? Call me at 555-0179."
+    }
+  ]
+}

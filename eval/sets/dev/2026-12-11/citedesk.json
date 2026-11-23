@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-11T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121103",
+      "received_at": "2026-12-10T01:35:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Felix Brandt in Old Quarry. Could you give me a price for this job? My email is felix.brandt@example.com."
+    },
+    {
+      "id": "INQ-121101",
+      "received_at": "2026-12-10T01:53:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Cecily Rowan. Can a plumber come to my house in Dunmore Flats next week for general plumbing repair? Call me at 555-0187."
+    },
+    {
+      "id": "INQ-121102",
+      "received_at": "2026-12-10T07:16:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Keiko Tran. Do you keep a record of the work done at my address in Alderbrook Heights? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-121104",
+      "received_at": "2026-12-10T21:25:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Tobias Hale. Can a plumber come to my house in Saltmarsh next week for camera inspection of a drain or sewer line? My email is tobias.hale@example.com."
+    },
+    {
+      "id": "INQ-121105",
+      "received_at": "2026-12-11T12:39:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: plumbing leak repair\nHello, this is Quinn Abbott in Millrace. Could you give me a price for this job? My email is quinn.abbott@example.com."
+    }
+  ]
+}

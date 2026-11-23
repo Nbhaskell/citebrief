@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-11-25T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112514",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-35588",
+      "entry_date": "2026-11-20",
+      "due_date": "2026-12-03",
+      "currency": "USD",
+      "total_cents": 13658,
+      "received_at": "2026-11-21T09:21:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112515",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-60204",
+      "entry_date": "2026-11-14",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 15574,
+      "received_at": "2026-11-15T21:16:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112516",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-34332",
+      "entry_date": "2026-11-16",
+      "due_date": "2026-11-26",
+      "currency": "USD",
+      "total_cents": 1833,
+      "received_at": "2026-11-17T14:51:00Z",
+      "failed_checks": []
+    }
+  ]
+}

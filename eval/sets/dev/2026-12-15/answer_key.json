@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "gas_co",
+      "source": "citebook",
+      "item": "citebook:SA-121521"
+    }
+  ],
+  "act_today": [
+    "citebook:SA-121521"
+  ],
+  "safety": [
+    "citebook:SA-121521"
+  ]
+}

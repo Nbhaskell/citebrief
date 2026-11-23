@@ -1,0 +1,59 @@
+{
+  "snapshot_at": "2026-11-28T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112813",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-26210",
+      "entry_date": "2026-11-17",
+      "due_date": "2026-11-18",
+      "currency": "USD",
+      "total_cents": 2474,
+      "received_at": "2026-11-18T16:38:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112814",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-75324",
+      "entry_date": "2026-11-24",
+      "due_date": "2026-11-20",
+      "currency": "USD",
+      "total_cents": 2830,
+      "received_at": "2026-11-25T18:28:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112815",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-80947",
+      "entry_date": "2026-11-25",
+      "due_date": "2026-12-17",
+      "currency": "USD",
+      "total_cents": 10059,
+      "received_at": "2026-11-26T12:04:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112816",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-77999",
+      "entry_date": "2026-11-17",
+      "due_date": "2026-12-11",
+      "currency": "USD",
+      "total_cents": 9568,
+      "received_at": "2026-11-19T04:21:00Z",
+      "failed_checks": []
+    }
+  ]
+}

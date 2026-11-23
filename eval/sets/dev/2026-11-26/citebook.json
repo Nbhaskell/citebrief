@@ -1,0 +1,85 @@
+{
+  "snapshot_at": "2026-11-26T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-112605",
+      "service_name": "General plumbing repair",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-01T16:00:00Z",
+      "ends_at": "2026-12-01T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-22T01:38:00Z",
+      "updated_at": "2026-11-22T01:38:00Z"
+    },
+    {
+      "reference": "CB-112606",
+      "service_name": "Plumbing leak repair",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-11-28T18:00:00Z",
+      "ends_at": "2026-11-28T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-21T19:55:00Z",
+      "updated_at": "2026-11-21T19:55:00Z"
+    },
+    {
+      "reference": "CB-112607",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Dunmore Flats",
+      "status": "completed",
+      "starts_at": "2026-11-19T18:00:00Z",
+      "ends_at": "2026-11-19T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-20T00:44:00Z",
+      "updated_at": "2026-11-20T00:44:00Z"
+    },
+    {
+      "reference": "CB-112609",
+      "service_name": "General plumbing repair",
+      "area": "Old Quarry",
+      "status": "held",
+      "starts_at": "2026-12-01T16:00:00Z",
+      "ends_at": "2026-12-01T18:00:00Z",
+      "hold_expires_at": "2026-11-27T23:00:00Z",
+      "created_at": "2026-11-26T05:07:00Z",
+      "updated_at": "2026-11-26T05:07:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-112608",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-112607",
+      "created_at": "2026-11-23T21:29:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-112610",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-112609",
+      "created_at": "2026-11-26T05:07:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for general plumbing repair in Old Quarry, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-11-27T16:00:00Z",
+      "ends_at": "2026-11-27T18:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-01T17:00:00Z",
+      "ends_at": "2026-12-01T19:00:00Z"
+    }
+  ]
+}

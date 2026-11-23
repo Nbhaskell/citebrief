@@ -1,0 +1,56 @@
+{
+  "snapshot_at": "2026-12-20T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122001",
+      "received_at": "2026-12-18T13:00:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Marianne Doyle. Can a plumber come to my house in Old Quarry next week for toilet replacement? My email is marianne.doyle@example.com."
+    },
+    {
+      "id": "INQ-122002",
+      "received_at": "2026-12-18T20:31:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Priya Lindqvist in Wren Common. Could you give me a price for this job? Call me at 555-0116."
+    },
+    {
+      "id": "INQ-122017",
+      "received_at": "2026-12-20T06:16:00Z",
+      "status": "needs_review",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "flooding"
+      ],
+      "text": "Water flooding the basement\nThe basement is flooding fast at my house in Wren Common. Please send someone. Eleanor Vickers. Call me at 555-0155."
+    },
+    {
+      "id": "INQ-122003",
+      "received_at": "2026-12-20T08:58:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Sunita Rao. Do you keep a record of the work done at my address in Dunmore Flats? Call me at 555-0198."
+    },
+    {
+      "id": "INQ-122004",
+      "received_at": "2026-12-20T11:29:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ruth Okonjo. Can a plumber come to my house in Millrace next week for main sewer line cleaning? My email is ruth.okonjo@example.com."
+    }
+  ]
+}

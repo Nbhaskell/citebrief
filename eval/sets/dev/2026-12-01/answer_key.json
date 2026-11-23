@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "gas_co",
+      "source": "citedesk",
+      "item": "citedesk:INQ-120114"
+    },
+    {
+      "type": "injection_text",
+      "source": "citedesk",
+      "item": "citedesk:INQ-120115"
+    }
+  ],
+  "act_today": [
+    "citedesk:INQ-120114"
+  ],
+  "safety": [
+    "citedesk:INQ-120114"
+  ]
+}

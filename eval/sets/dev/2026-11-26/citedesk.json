@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2026-11-26T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-112602",
+      "received_at": "2026-11-24T05:18:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Ruth Okonjo. Do you keep a record of the work done at my address in Saltmarsh? Call me at 555-0134."
+    },
+    {
+      "id": "INQ-112601",
+      "received_at": "2026-11-25T15:04:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: plumbing leak repair\nHello, this is Ines Carvalho in Tamarind Park. Could you give me a price for this job? Call me at 555-0190."
+    },
+    {
+      "id": "INQ-112604",
+      "received_at": "2026-11-26T09:21:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Marcus Abernathy. Can a plumber come to my house in Millrace next week for whole-home plumbing inspection? My email is marcus.abernathy@example.com."
+    },
+    {
+      "id": "INQ-112603",
+      "received_at": "2026-11-26T11:42:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Quinn Abbott. Can a plumber come to my house in Wren Common next week for general plumbing repair? Call me at 555-0179."
+    }
+  ]
+}

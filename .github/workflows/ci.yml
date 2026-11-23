@@ -29,3 +29,4 @@ jobs:
       - run: python tools/check_personal_info.py --all
       - run: python tools/secret_scan.py --fetch
       - run: python tools/secret_scan.py --history
+      - run: python -m tools.check_sets eval/sets/dev --days 30 --quiet 10 --closed 2 --per-type 3

@@ -1,0 +1,34 @@
+{
+  "snapshot_at": "2026-11-29T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-112902",
+      "received_at": "2026-11-27T09:50:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Marianne Doyle. Do you keep a record of the work done at my address in Wren Common? My email is marianne.doyle@example.com."
+    },
+    {
+      "id": "INQ-112901",
+      "received_at": "2026-11-28T09:41:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Fatima Haddad. Do you keep a record of the work done at my address in Dunmore Flats? My email is fatima.haddad@example.com."
+    },
+    {
+      "id": "INQ-112903",
+      "received_at": "2026-11-29T09:17:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: garbage disposal installation\nHello, this is Nadia Petrov in Millrace. Could you give me a price for this job? Call me at 555-0104."
+    }
+  ]
+}

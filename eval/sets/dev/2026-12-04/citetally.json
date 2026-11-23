@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120418",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-60169",
+      "entry_date": "2026-12-01",
+      "due_date": "2026-12-06",
+      "currency": "USD",
+      "total_cents": 7642,
+      "received_at": "2026-12-02T17:57:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120419",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-25292",
+      "entry_date": "2026-12-01",
+      "due_date": "2026-12-16",
+      "currency": "USD",
+      "total_cents": 8643,
+      "received_at": "2026-12-02T20:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120420",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-67016",
+      "entry_date": "2026-11-28",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 12690,
+      "received_at": "2026-11-29T15:59:00Z",
+      "failed_checks": []
+    }
+  ]
+}

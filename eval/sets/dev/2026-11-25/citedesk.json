@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2026-11-25T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-112502",
+      "received_at": "2026-11-23T09:39:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Dana Whitcombe. Do you keep a record of the work done at my address in Wren Common? Call me at 555-0198."
+    },
+    {
+      "id": "INQ-112501",
+      "received_at": "2026-11-23T14:32:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Dana Whitcombe in Millrace. Could you give me a price for this job? My email is dana.whitcombe@example.com."
+    },
+    {
+      "id": "INQ-112503",
+      "received_at": "2026-11-23T15:28:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Felix Brandt. Can a plumber come to my house in Millrace next week for main sewer line cleaning? My email is felix.brandt@example.com."
+    },
+    {
+      "id": "INQ-112504",
+      "received_at": "2026-11-25T10:28:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Eleanor Vickers. Can a plumber come to my house in Old Quarry next week for drain cleaning, one fixture? Call me at 555-0122."
+    }
+  ]
+}

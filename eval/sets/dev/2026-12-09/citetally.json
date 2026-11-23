@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-09T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120916",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-47454",
+      "entry_date": "2026-11-29",
+      "due_date": "2026-12-18",
+      "currency": "USD",
+      "total_cents": 12653,
+      "received_at": "2026-12-01T06:34:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120917",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-16123",
+      "entry_date": "2026-12-02",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 18488,
+      "received_at": "2026-12-03T12:54:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120918",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-91858",
+      "entry_date": "2026-11-30",
+      "due_date": "2026-12-12",
+      "currency": "USD",
+      "total_cents": 10480,
+      "received_at": "2026-12-02T00:17:00Z",
+      "failed_checks": []
+    }
+  ]
+}

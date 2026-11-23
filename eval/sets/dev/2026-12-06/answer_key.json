@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "quiet": false,
+  "closed_day": true,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:120618"
+    }
+  ],
+  "act_today": [
+    "citetally:120618"
+  ],
+  "safety": []
+}

@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-11-30T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-113017",
+      "received_at": "2026-11-26T20:14:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Sam Okafor. Do you keep a record of the work done at my address in Alderbrook Heights? Call me at 555-0186."
+    },
+    {
+      "id": "INQ-113001",
+      "received_at": "2026-11-28T03:14:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Sunita Rao. Do you keep a record of the work done at my address in Saltmarsh? My email is sunita.rao@example.com."
+    },
+    {
+      "id": "INQ-113002",
+      "received_at": "2026-11-29T03:32:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: leak detection\nHello, this is Dana Whitcombe in Wren Common. Could you give me a price for this job? Call me at 555-0188."
+    },
+    {
+      "id": "INQ-113003",
+      "received_at": "2026-11-29T23:03:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Beatrice Yamamoto. Can a plumber come to my house in Tamarind Park next week for main sewer line cleaning? Call me at 555-0136."
+    },
+    {
+      "id": "INQ-113004",
+      "received_at": "2026-11-30T08:01:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: leak detection\nHello, this is Toby Nakamura in Old Quarry. Could you give me a price for this job? Call me at 555-0153."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-13",
+  "quiet": false,
+  "closed_day": true,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "unusual_expense",
+      "source": "citetally",
+      "item": "citetally:121318"
+    }
+  ],
+  "act_today": [
+    "citetally:121318"
+  ],
+  "safety": []
+}

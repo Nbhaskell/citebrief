@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "late_reply",
+      "source": "citedesk",
+      "item": "citedesk:INQ-121418"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-121419"
+    }
+  ],
+  "act_today": [
+    "citedesk:INQ-121418",
+    "citebook:CB-121419"
+  ],
+  "safety": []
+}

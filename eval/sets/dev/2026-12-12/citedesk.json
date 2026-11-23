@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-12T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121203",
+      "received_at": "2026-12-10T10:13:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Felix Brandt in Wren Common. Could you give me a price for this job? My email is felix.brandt@example.com."
+    },
+    {
+      "id": "INQ-121202",
+      "received_at": "2026-12-10T22:18:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Imogen Farrow. Can a plumber come to my house in Millrace next week for leak detection? My email is imogen.farrow@example.com."
+    },
+    {
+      "id": "INQ-121201",
+      "received_at": "2026-12-11T10:23:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Eleanor Vickers. Do you keep a record of the work done at my address in Wren Common? My email is eleanor.vickers@example.com."
+    },
+    {
+      "id": "INQ-121204",
+      "received_at": "2026-12-11T10:47:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Cecily Rowan. Can a plumber come to my house in Millrace next week for camera inspection of a drain or sewer line? My email is cecily.rowan@example.com."
+    },
+    {
+      "id": "INQ-121205",
+      "received_at": "2026-12-12T09:59:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Tobias Hale. Do you keep a record of the work done at my address in Millrace? My email is tobias.hale@example.com."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-18T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121811",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-21983",
+      "entry_date": "2026-12-08",
+      "due_date": "2027-01-02",
+      "currency": "USD",
+      "total_cents": 4240,
+      "received_at": "2026-12-10T07:01:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121812",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-49590",
+      "entry_date": "2026-12-15",
+      "due_date": "2027-01-04",
+      "currency": "USD",
+      "total_cents": 1698,
+      "received_at": "2026-12-16T09:40:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121813",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-89420",
+      "entry_date": "2026-12-12",
+      "due_date": "2027-01-10",
+      "currency": "USD",
+      "total_cents": 1600,
+      "received_at": "2026-12-13T13:19:00Z",
+      "failed_checks": []
+    }
+  ]
+}

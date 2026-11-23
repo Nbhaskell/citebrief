@@ -1,0 +1,34 @@
+{
+  "snapshot_at": "2026-12-06T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-120602",
+      "received_at": "2026-12-04T17:14:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Hamid Rahimi. Do you keep a record of the work done at my address in Millrace? My email is hamid.rahimi@example.com."
+    },
+    {
+      "id": "INQ-120601",
+      "received_at": "2026-12-05T10:56:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Dana Whitcombe. Can a plumber come to my house in Saltmarsh next week for faucet replacement? My email is dana.whitcombe@example.com."
+    },
+    {
+      "id": "INQ-120603",
+      "received_at": "2026-12-06T09:51:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ambrose Keene. Can a plumber come to my house in Millrace next week for garbage disposal installation? My email is ambrose.keene@example.com."
+    }
+  ]
+}

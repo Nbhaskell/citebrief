@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-07T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120715",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-16841",
+      "entry_date": "2026-12-01",
+      "due_date": "2026-12-01",
+      "currency": "USD",
+      "total_cents": 14684,
+      "received_at": "2026-12-02T09:55:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120716",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-22142",
+      "entry_date": "2026-12-02",
+      "due_date": "2026-12-12",
+      "currency": "USD",
+      "total_cents": 18100,
+      "received_at": "2026-12-04T03:39:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120717",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-19346",
+      "entry_date": "2026-11-28",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 12621,
+      "received_at": "2026-11-29T19:05:00Z",
+      "failed_checks": []
+    }
+  ]
+}

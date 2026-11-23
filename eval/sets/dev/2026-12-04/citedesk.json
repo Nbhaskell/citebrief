@@ -1,0 +1,65 @@
+{
+  "snapshot_at": "2026-12-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-120403",
+      "received_at": "2026-12-02T15:48:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ruth Okonjo. Can a plumber come to my house in Dunmore Flats next week for faucet replacement? My email is ruth.okonjo@example.com."
+    },
+    {
+      "id": "INQ-120404",
+      "received_at": "2026-12-02T23:14:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Ines Carvalho. Do you keep a record of the work done at my address in Millrace? My email is ines.carvalho@example.com."
+    },
+    {
+      "id": "INQ-120402",
+      "received_at": "2026-12-03T22:45:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Clarissa Wynn in Old Quarry. Could you give me a price for this job? Call me at 555-0151."
+    },
+    {
+      "id": "INQ-120401",
+      "received_at": "2026-12-04T04:08:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Clarissa Wynn. Do you keep a record of the work done at my address in Saltmarsh? My email is clarissa.wynn@example.com."
+    },
+    {
+      "id": "INQ-120421",
+      "received_at": "2026-12-04T06:16:00Z",
+      "status": "escalated",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "flooding"
+      ],
+      "text": "Water flooding the basement\nThe basement is flooding fast at my house in Alderbrook Heights. Please send someone. Tobias Hale. Call me at 555-0122."
+    },
+    {
+      "id": "INQ-120405",
+      "received_at": "2026-12-04T09:21:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Priya Lindqvist. Do you keep a record of the work done at my address in Tamarind Park? Call me at 555-0190."
+    }
+  ]
+}

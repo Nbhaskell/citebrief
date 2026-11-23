@@ -1,0 +1,85 @@
+{
+  "snapshot_at": "2026-12-08T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120817",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-73953",
+      "entry_date": "2026-11-28",
+      "due_date": "2026-12-25",
+      "currency": "USD",
+      "total_cents": 2600,
+      "received_at": "2026-11-30T05:52:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120818",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-11329",
+      "entry_date": "2026-12-01",
+      "due_date": "2026-12-15",
+      "currency": "USD",
+      "total_cents": 1844,
+      "received_at": "2026-12-02T09:41:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120819",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-96380",
+      "entry_date": "2026-12-02",
+      "due_date": "2026-12-18",
+      "currency": "USD",
+      "total_cents": 10282,
+      "received_at": "2026-12-03T19:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120820",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-55325",
+      "entry_date": "2026-11-30",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 11011,
+      "received_at": "2026-12-01T20:37:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120821",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-85368",
+      "entry_date": "2026-12-01",
+      "due_date": "2027-01-05",
+      "currency": "USD",
+      "total_cents": 5339,
+      "received_at": "2026-12-02T17:23:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120822",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-71759",
+      "entry_date": "2026-11-28",
+      "due_date": "2026-12-15",
+      "currency": "USD",
+      "total_cents": 4827,
+      "received_at": "2026-11-29T14:06:00Z",
+      "failed_checks": []
+    }
+  ]
+}

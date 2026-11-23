@@ -1,0 +1,122 @@
+{
+  "snapshot_at": "2026-12-03T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-120304",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2026-12-03T17:00:00Z",
+      "ends_at": "2026-12-03T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-28T03:27:00Z",
+      "updated_at": "2026-11-28T03:27:00Z"
+    },
+    {
+      "reference": "CB-120305",
+      "service_name": "Faucet replacement",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-03T19:00:00Z",
+      "ends_at": "2026-12-03T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-26T16:45:00Z",
+      "updated_at": "2026-11-26T16:45:00Z"
+    },
+    {
+      "reference": "CB-120306",
+      "service_name": "Plumbing leak repair",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-12-03T21:00:00Z",
+      "ends_at": "2026-12-03T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-29T21:39:00Z",
+      "updated_at": "2026-11-29T21:39:00Z"
+    },
+    {
+      "reference": "CB-120307",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-08T21:00:00Z",
+      "ends_at": "2026-12-08T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-02T07:14:00Z",
+      "updated_at": "2026-12-02T07:14:00Z"
+    },
+    {
+      "reference": "CB-120308",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-08T22:00:00Z",
+      "ends_at": "2026-12-09T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-24T23:00:00Z",
+      "updated_at": "2026-11-24T23:00:00Z"
+    },
+    {
+      "reference": "CB-120309",
+      "service_name": "Water heater flush",
+      "area": "Alderbrook Heights",
+      "status": "completed",
+      "starts_at": "2026-11-26T22:00:00Z",
+      "ends_at": "2026-11-27T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-24T08:09:00Z",
+      "updated_at": "2026-11-24T08:09:00Z"
+    },
+    {
+      "reference": "CB-120311",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Alderbrook Heights",
+      "status": "held",
+      "starts_at": "2026-12-07T19:00:00Z",
+      "ends_at": "2026-12-07T21:00:00Z",
+      "hold_expires_at": "2026-12-04T23:00:00Z",
+      "created_at": "2026-12-02T21:56:00Z",
+      "updated_at": "2026-12-02T21:56:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-120310",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-120309",
+      "created_at": "2026-12-02T11:28:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Lucia Marrow at the customer's request."
+    },
+    {
+      "id": "SA-120312",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-120311",
+      "created_at": "2026-12-02T21:56:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for drain cleaning, one fixture in Alderbrook Heights, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-04T18:00:00Z",
+      "ends_at": "2026-12-04T20:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-07T22:00:00Z",
+      "ends_at": "2026-12-08T00:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-08T20:00:00Z",
+      "ends_at": "2026-12-08T22:00:00Z"
+    }
+  ]
+}

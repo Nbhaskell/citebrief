@@ -1,0 +1,65 @@
+{
+  "snapshot_at": "2026-12-17T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121701",
+      "received_at": "2026-12-15T13:15:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Tobias Hale. Do you keep a record of the work done at my address in Wren Common? Call me at 555-0160."
+    },
+    {
+      "id": "INQ-121703",
+      "received_at": "2026-12-15T19:38:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Keiko Tran. Do you keep a record of the work done at my address in Old Quarry? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-121702",
+      "received_at": "2026-12-15T21:26:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Felix Brandt. Do you keep a record of the work done at my address in Saltmarsh? Call me at 555-0191."
+    },
+    {
+      "id": "INQ-121704",
+      "received_at": "2026-12-16T10:33:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: water heater flush\nHello, this is Nadia Petrov in Dunmore Flats. Could you give me a price for this job? Call me at 555-0196."
+    },
+    {
+      "id": "INQ-121720",
+      "received_at": "2026-12-17T11:25:00Z",
+      "status": "needs_review",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "burst_pipe"
+      ],
+      "text": "Burst pipe under the kitchen sink\nA pipe burst and water is spraying at my house in Tamarind Park. Please send someone. Beatrice Yamamoto. Call me at 555-0169."
+    },
+    {
+      "id": "INQ-121705",
+      "received_at": "2026-12-17T12:00:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Eleanor Vickers. Do you keep a record of the work done at my address in Millrace? My email is eleanor.vickers@example.com."
+    }
+  ]
+}

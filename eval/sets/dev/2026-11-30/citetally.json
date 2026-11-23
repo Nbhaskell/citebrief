@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-11-30T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "113014",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-78945",
+      "entry_date": "2026-11-25",
+      "due_date": "2026-12-13",
+      "currency": "USD",
+      "total_cents": 2237,
+      "received_at": "2026-11-26T20:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "113015",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-88518",
+      "entry_date": "2026-11-20",
+      "due_date": "2026-12-27",
+      "currency": "USD",
+      "total_cents": 3434,
+      "received_at": "2026-11-21T12:22:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "113016",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-18758",
+      "entry_date": "2026-11-26",
+      "due_date": "2026-12-07",
+      "currency": "USD",
+      "total_cents": 5575,
+      "received_at": "2026-11-27T19:55:00Z",
+      "failed_checks": []
+    }
+  ]
+}

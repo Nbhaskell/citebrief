@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-15T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121502",
+      "received_at": "2026-12-13T04:14:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Priya Lindqvist. Do you keep a record of the work done at my address in Old Quarry? Call me at 555-0167."
+    },
+    {
+      "id": "INQ-121501",
+      "received_at": "2026-12-14T14:34:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: general plumbing repair\nHello, this is Wendell Osei in Old Quarry. Could you give me a price for this job? Call me at 555-0190."
+    },
+    {
+      "id": "INQ-121503",
+      "received_at": "2026-12-14T16:14:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Nadia Petrov. Do you keep a record of the work done at my address in Millrace? My email is nadia.petrov@example.com."
+    },
+    {
+      "id": "INQ-121504",
+      "received_at": "2026-12-15T09:46:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Sam Okafor. Do you keep a record of the work done at my address in Dunmore Flats? My email is sam.okafor@example.com."
+    },
+    {
+      "id": "INQ-121505",
+      "received_at": "2026-12-15T11:07:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: general plumbing repair\nHello, this is Cecily Rowan in Wren Common. Could you give me a price for this job? Call me at 555-0103."
+    }
+  ]
+}

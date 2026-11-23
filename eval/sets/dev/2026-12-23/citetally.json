@@ -1,0 +1,33 @@
+{
+  "snapshot_at": "2026-12-23T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122315",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-48351",
+      "entry_date": "2026-12-17",
+      "due_date": "2027-01-12",
+      "currency": "USD",
+      "total_cents": 8336,
+      "received_at": "2026-12-18T23:20:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122316",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-87568",
+      "entry_date": "2026-12-14",
+      "due_date": "2027-01-02",
+      "currency": "USD",
+      "total_cents": 5626,
+      "received_at": "2026-12-15T14:58:00Z",
+      "failed_checks": []
+    }
+  ]
+}

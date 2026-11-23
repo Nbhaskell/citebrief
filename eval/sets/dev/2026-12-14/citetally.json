@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2026-12-14T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121413",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-56434",
+      "entry_date": "2026-12-10",
+      "due_date": "2026-12-04",
+      "currency": "USD",
+      "total_cents": 16674,
+      "received_at": "2026-12-11T23:23:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121414",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-83422",
+      "entry_date": "2026-12-06",
+      "due_date": "2026-12-27",
+      "currency": "USD",
+      "total_cents": 15584,
+      "received_at": "2026-12-08T02:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121415",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-59315",
+      "entry_date": "2026-12-12",
+      "due_date": "2026-12-31",
+      "currency": "USD",
+      "total_cents": 14933,
+      "received_at": "2026-12-13T08:50:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121416",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-27772",
+      "entry_date": "2026-12-10",
+      "due_date": "2027-01-09",
+      "currency": "USD",
+      "total_cents": 15520,
+      "received_at": "2026-12-12T03:16:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121417",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-19292",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-17",
+      "currency": "USD",
+      "total_cents": 9804,
+      "received_at": "2026-12-12T23:02:00Z",
+      "failed_checks": []
+    }
+  ]
+}

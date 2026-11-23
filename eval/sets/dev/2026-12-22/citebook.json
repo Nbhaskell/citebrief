@@ -1,0 +1,140 @@
+{
+  "snapshot_at": "2026-12-22T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-122205",
+      "service_name": "General plumbing repair",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T20:00:00Z",
+      "ends_at": "2026-12-22T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T07:02:00Z",
+      "updated_at": "2026-12-18T07:02:00Z"
+    },
+    {
+      "reference": "CB-122206",
+      "service_name": "Leak detection",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T22:00:00Z",
+      "ends_at": "2026-12-23T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T10:32:00Z",
+      "updated_at": "2026-12-18T10:32:00Z"
+    },
+    {
+      "reference": "CB-122207",
+      "service_name": "Garbage disposal installation",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-26T16:00:00Z",
+      "ends_at": "2026-12-26T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-13T14:38:00Z",
+      "updated_at": "2026-12-13T14:38:00Z"
+    },
+    {
+      "reference": "CB-122208",
+      "service_name": "General plumbing repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T20:00:00Z",
+      "ends_at": "2026-12-23T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-20T00:25:00Z",
+      "updated_at": "2026-12-20T00:25:00Z"
+    },
+    {
+      "reference": "CB-122209",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-24T18:00:00Z",
+      "ends_at": "2026-12-24T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-19T11:21:00Z",
+      "updated_at": "2026-12-19T11:21:00Z"
+    },
+    {
+      "reference": "CB-122210",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Tamarind Park",
+      "status": "completed",
+      "starts_at": "2026-12-15T20:00:00Z",
+      "ends_at": "2026-12-15T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-13T21:41:00Z",
+      "updated_at": "2026-12-13T21:41:00Z"
+    },
+    {
+      "reference": "CB-122212",
+      "service_name": "Water heater flush",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2026-12-24T22:00:00Z",
+      "ends_at": "2026-12-25T00:00:00Z",
+      "hold_expires_at": "2026-12-23T19:00:00Z",
+      "created_at": "2026-12-22T01:10:00Z",
+      "updated_at": "2026-12-22T01:10:00Z"
+    },
+    {
+      "reference": "CB-122219",
+      "service_name": "Water heater flush",
+      "area": "Saltmarsh",
+      "status": "held",
+      "starts_at": "2026-12-26T17:00:00Z",
+      "ends_at": "2026-12-26T19:00:00Z",
+      "hold_expires_at": "2026-12-22T21:24:00Z",
+      "created_at": "2026-12-22T06:12:00Z",
+      "updated_at": "2026-12-22T06:12:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-122211",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-122210",
+      "created_at": "2026-12-19T07:16:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-122213",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122212",
+      "created_at": "2026-12-22T01:10:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for water heater flush in Millrace, waiting for staff approval."
+    },
+    {
+      "id": "SA-122220",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122219",
+      "created_at": "2026-12-22T06:12:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for water heater flush in Saltmarsh, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-26T19:00:00Z",
+      "ends_at": "2026-12-26T21:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-28T16:00:00Z",
+      "ends_at": "2026-12-28T18:00:00Z"
+    }
+  ]
+}

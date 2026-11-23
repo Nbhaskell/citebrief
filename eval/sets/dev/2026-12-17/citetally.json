@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2026-12-17T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121715",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-79478",
+      "entry_date": "2026-12-10",
+      "due_date": "2026-12-14",
+      "currency": "USD",
+      "total_cents": 12328,
+      "received_at": "2026-12-12T04:03:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121716",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-84201",
+      "entry_date": "2026-12-09",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 6907,
+      "received_at": "2026-12-11T06:44:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121717",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-65319",
+      "entry_date": "2026-12-12",
+      "due_date": "2026-12-28",
+      "currency": "USD",
+      "total_cents": 12047,
+      "received_at": "2026-12-13T21:57:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121718",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-84595",
+      "entry_date": "2026-12-07",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 10510,
+      "received_at": "2026-12-08T22:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121719",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-28456",
+      "entry_date": "2026-12-08",
+      "due_date": "2026-12-30",
+      "currency": "USD",
+      "total_cents": 18073,
+      "received_at": "2026-12-09T16:37:00Z",
+      "failed_checks": []
+    }
+  ]
+}

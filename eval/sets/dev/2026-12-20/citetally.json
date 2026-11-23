@@ -1,0 +1,85 @@
+{
+  "snapshot_at": "2026-12-20T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122011",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-57045",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 17817,
+      "received_at": "2026-12-13T01:49:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122012",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-76447",
+      "entry_date": "2026-12-17",
+      "due_date": "2027-01-06",
+      "currency": "USD",
+      "total_cents": 6837,
+      "received_at": "2026-12-18T21:58:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122013",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-41042",
+      "entry_date": "2026-12-18",
+      "due_date": "2026-12-26",
+      "currency": "USD",
+      "total_cents": 11854,
+      "received_at": "2026-12-20T06:05:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122014",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-64607",
+      "entry_date": "2026-12-12",
+      "due_date": "2026-12-27",
+      "currency": "USD",
+      "total_cents": 7480,
+      "received_at": "2026-12-13T23:15:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122015",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-72227",
+      "entry_date": "2026-12-11",
+      "due_date": "2027-01-06",
+      "currency": "USD",
+      "total_cents": 13680,
+      "received_at": "2026-12-12T11:49:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122016",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-33913",
+      "entry_date": "2026-12-19",
+      "due_date": "2027-01-11",
+      "currency": "USD",
+      "total_cents": 5187,
+      "received_at": "2026-12-20T11:03:00Z",
+      "failed_checks": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-01T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120111",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-88884",
+      "entry_date": "2026-11-21",
+      "due_date": "2026-11-30",
+      "currency": "USD",
+      "total_cents": 16037,
+      "received_at": "2026-11-23T05:05:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120112",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-20272",
+      "entry_date": "2026-11-29",
+      "due_date": "2026-12-13",
+      "currency": "USD",
+      "total_cents": 14701,
+      "received_at": "2026-11-30T14:16:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120113",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-21530",
+      "entry_date": "2026-11-28",
+      "due_date": "2026-12-23",
+      "currency": "USD",
+      "total_cents": 18427,
+      "received_at": "2026-11-29T21:06:00Z",
+      "failed_checks": []
+    }
+  ]
+}

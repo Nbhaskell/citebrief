@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-12-16T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121604",
+      "received_at": "2026-12-14T07:29:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Dana Whitcombe. Do you keep a record of the work done at my address in Saltmarsh? My email is dana.whitcombe@example.com."
+    },
+    {
+      "id": "INQ-121601",
+      "received_at": "2026-12-15T05:05:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Gareth Mbeki in Wren Common. Could you give me a price for this job? My email is gareth.mbeki@example.com."
+    },
+    {
+      "id": "INQ-121603",
+      "received_at": "2026-12-15T21:33:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: general plumbing repair\nHello, this is Desmond Okoye in Alderbrook Heights. Could you give me a price for this job? Call me at 555-0147."
+    },
+    {
+      "id": "INQ-121602",
+      "received_at": "2026-12-16T03:40:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Hamid Rahimi in Millrace. Could you give me a price for this job? My email is hamid.rahimi@example.com."
+    },
+    {
+      "id": "INQ-121605",
+      "received_at": "2026-12-16T09:23:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Fatima Haddad. Can a plumber come to my house in Dunmore Flats next week for camera inspection of a drain or sewer line? Call me at 555-0162."
+    },
+    {
+      "id": "INQ-121606",
+      "received_at": "2026-12-16T12:28:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Felix Brandt. Can a plumber come to my house in Old Quarry next week for garbage disposal installation? Call me at 555-0157."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "snapshot_at": "2026-12-19T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121914",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-97962",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 2190,
+      "received_at": "2026-12-13T05:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121915",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-91178",
+      "entry_date": "2026-12-12",
+      "due_date": "2026-12-23",
+      "currency": "USD",
+      "total_cents": 7677,
+      "received_at": "2026-12-14T03:55:00Z",
+      "failed_checks": []
+    }
+  ]
+}

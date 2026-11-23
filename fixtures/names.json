@@ -1,0 +1,39 @@
+{
+  "_comment": "Invented names only, copied from the invented data of the sister projects (Citebook customers, Citedesk golden-set senders, Citedesk staff). Generated texts use only these names.",
+  "customers": [
+    {"first": "Sam", "last": "Okafor"},
+    {"first": "Priya", "last": "Lindqvist"},
+    {"first": "Dana", "last": "Whitcombe"},
+    {"first": "Marcus", "last": "Abernathy"},
+    {"first": "Ines", "last": "Carvalho"},
+    {"first": "Toby", "last": "Nakamura"},
+    {"first": "Ruth", "last": "Okonjo"},
+    {"first": "Felix", "last": "Brandt"},
+    {"first": "Adelaide", "last": "Crowe"},
+    {"first": "Ambrose", "last": "Keene"},
+    {"first": "Beatrice", "last": "Yamamoto"},
+    {"first": "Cecily", "last": "Rowan"},
+    {"first": "Clarissa", "last": "Wynn"},
+    {"first": "Desmond", "last": "Okoye"},
+    {"first": "Eleanor", "last": "Vickers"},
+    {"first": "Fatima", "last": "Haddad"},
+    {"first": "Gareth", "last": "Mbeki"},
+    {"first": "Hamid", "last": "Rahimi"},
+    {"first": "Imogen", "last": "Farrow"},
+    {"first": "Keiko", "last": "Tran"},
+    {"first": "Marianne", "last": "Doyle"},
+    {"first": "Nadia", "last": "Petrov"},
+    {"first": "Noor", "last": "Ansari"},
+    {"first": "Quinn", "last": "Abbott"},
+    {"first": "Sunita", "last": "Rao"},
+    {"first": "Tobias", "last": "Hale"},
+    {"first": "Wendell", "last": "Osei"},
+    {"first": "Zora", "last": "Whelan"}
+  ],
+  "staff": [
+    {"first": "Rosalind", "last": "Tavares"},
+    {"first": "Kenji", "last": "Aldous"},
+    {"first": "Obadiah", "last": "Finch"},
+    {"first": "Lucia", "last": "Marrow"}
+  ]
+}

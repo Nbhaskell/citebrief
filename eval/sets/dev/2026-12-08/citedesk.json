@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-08T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-120802",
+      "received_at": "2026-12-06T08:13:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Noor Ansari. Do you keep a record of the work done at my address in Millrace? My email is noor.ansari@example.com."
+    },
+    {
+      "id": "INQ-120801",
+      "received_at": "2026-12-07T21:36:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Ambrose Keene in Saltmarsh. Could you give me a price for this job? My email is ambrose.keene@example.com."
+    },
+    {
+      "id": "INQ-120804",
+      "received_at": "2026-12-08T02:57:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Imogen Farrow. Do you keep a record of the work done at my address in Dunmore Flats? Call me at 555-0117."
+    },
+    {
+      "id": "INQ-120803",
+      "received_at": "2026-12-08T05:11:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Imogen Farrow. Can a plumber come to my house in Millrace next week for whole-home plumbing inspection? My email is imogen.farrow@example.com."
+    },
+    {
+      "id": "INQ-120805",
+      "received_at": "2026-12-08T08:44:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Adelaide Crowe in Tamarind Park. Could you give me a price for this job? My email is adelaide.crowe@example.com."
+    }
+  ]
+}

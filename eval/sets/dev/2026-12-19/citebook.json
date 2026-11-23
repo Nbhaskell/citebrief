@@ -1,0 +1,126 @@
+{
+  "snapshot_at": "2026-12-19T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-121905",
+      "service_name": "General plumbing repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-19T16:00:00Z",
+      "ends_at": "2026-12-19T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-16T13:27:00Z",
+      "updated_at": "2026-12-16T13:27:00Z"
+    },
+    {
+      "reference": "CB-121906",
+      "service_name": "Toilet replacement",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-19T17:00:00Z",
+      "ends_at": "2026-12-19T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-11T12:05:00Z",
+      "updated_at": "2026-12-11T12:05:00Z"
+    },
+    {
+      "reference": "CB-121907",
+      "service_name": "Leak detection",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-19T19:00:00Z",
+      "ends_at": "2026-12-19T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T08:02:00Z",
+      "updated_at": "2026-12-17T08:02:00Z"
+    },
+    {
+      "reference": "CB-121908",
+      "service_name": "Garbage disposal installation",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T18:00:00Z",
+      "ends_at": "2026-12-22T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-11T03:31:00Z",
+      "updated_at": "2026-12-11T03:31:00Z"
+    },
+    {
+      "reference": "CB-121909",
+      "service_name": "Toilet replacement",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-24T17:00:00Z",
+      "ends_at": "2026-12-24T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-12T16:17:00Z",
+      "updated_at": "2026-12-12T16:17:00Z"
+    },
+    {
+      "reference": "CB-121910",
+      "service_name": "Water heater flush",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T20:00:00Z",
+      "ends_at": "2026-12-22T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-14T10:31:00Z",
+      "updated_at": "2026-12-14T10:31:00Z"
+    },
+    {
+      "reference": "CB-121911",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T18:00:00Z",
+      "ends_at": "2026-12-23T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T00:14:00Z",
+      "updated_at": "2026-12-18T00:14:00Z"
+    },
+    {
+      "reference": "CB-121912",
+      "service_name": "Faucet replacement",
+      "area": "Millrace",
+      "status": "completed",
+      "starts_at": "2026-12-12T19:00:00Z",
+      "ends_at": "2026-12-12T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-12T04:29:00Z",
+      "updated_at": "2026-12-12T04:29:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-121913",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-121912",
+      "created_at": "2026-12-13T14:11:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Obadiah Finch at the customer's request."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-21T21:00:00Z",
+      "ends_at": "2026-12-21T23:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-23T20:00:00Z",
+      "ends_at": "2026-12-23T22:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-24T16:00:00Z",
+      "ends_at": "2026-12-24T18:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-24T21:00:00Z",
+      "ends_at": "2026-12-24T23:00:00Z"
+    }
+  ]
+}

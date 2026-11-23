@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-11-26T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112611",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-42846",
+      "entry_date": "2026-11-15",
+      "due_date": "2026-11-22",
+      "currency": "USD",
+      "total_cents": 3858,
+      "received_at": "2026-11-16T14:35:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112612",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-60297",
+      "entry_date": "2026-11-25",
+      "due_date": "2026-12-16",
+      "currency": "USD",
+      "total_cents": 9310,
+      "received_at": "2026-11-26T08:29:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112613",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-58125",
+      "entry_date": "2026-11-17",
+      "due_date": "2026-12-04",
+      "currency": "USD",
+      "total_cents": 13914,
+      "received_at": "2026-11-18T20:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112614",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-23343",
+      "entry_date": "2026-11-16",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 3827,
+      "received_at": "2026-11-17T23:47:00Z",
+      "failed_checks": [
+        "SUSPICIOUS_TEXT"
+      ]
+    }
+  ]
+}

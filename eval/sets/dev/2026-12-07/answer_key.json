@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-120718"
+    }
+  ],
+  "act_today": [
+    "citebook:CB-120718"
+  ],
+  "safety": []
+}

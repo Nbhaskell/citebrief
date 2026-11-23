@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2026-12-18T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121802",
+      "received_at": "2026-12-17T08:07:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Priya Lindqvist. Do you keep a record of the work done at my address in Tamarind Park? Call me at 555-0156."
+    },
+    {
+      "id": "INQ-121801",
+      "received_at": "2026-12-17T10:23:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: general plumbing repair\nHello, this is Toby Nakamura in Old Quarry. Could you give me a price for this job? Call me at 555-0173."
+    },
+    {
+      "id": "INQ-121804",
+      "received_at": "2026-12-18T09:06:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Sunita Rao. Do you keep a record of the work done at my address in Dunmore Flats? Call me at 555-0177."
+    },
+    {
+      "id": "INQ-121803",
+      "received_at": "2026-12-18T10:22:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Quinn Abbott. Can a plumber come to my house in Old Quarry next week for main sewer line cleaning? Call me at 555-0112."
+    }
+  ]
+}

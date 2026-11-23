@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-03",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [
+    "citetally"
+  ],
+  "planted": [
+    {
+      "type": "missing_source",
+      "source": "citetally",
+      "item": null
+    }
+  ],
+  "act_today": [],
+  "safety": []
+}

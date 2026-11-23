@@ -1,0 +1,85 @@
+{
+  "snapshot_at": "2026-12-20T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-122005",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-21T22:00:00Z",
+      "ends_at": "2026-12-22T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-12T02:37:00Z",
+      "updated_at": "2026-12-12T02:37:00Z"
+    },
+    {
+      "reference": "CB-122006",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-24T16:00:00Z",
+      "ends_at": "2026-12-24T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T14:57:00Z",
+      "updated_at": "2026-12-18T14:57:00Z"
+    },
+    {
+      "reference": "CB-122007",
+      "service_name": "Garbage disposal installation",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2026-12-13T21:00:00Z",
+      "ends_at": "2026-12-13T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T17:52:00Z",
+      "updated_at": "2026-12-17T17:52:00Z"
+    },
+    {
+      "reference": "CB-122009",
+      "service_name": "Main sewer line cleaning",
+      "area": "Wren Common",
+      "status": "held",
+      "starts_at": "2026-12-21T18:00:00Z",
+      "ends_at": "2026-12-21T20:00:00Z",
+      "hold_expires_at": "2026-12-21T20:00:00Z",
+      "created_at": "2026-12-20T05:35:00Z",
+      "updated_at": "2026-12-20T05:35:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-122008",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-122007",
+      "created_at": "2026-12-19T13:41:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-122010",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122009",
+      "created_at": "2026-12-20T05:35:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for main sewer line cleaning in Wren Common, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-21T20:00:00Z",
+      "ends_at": "2026-12-21T22:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-22T17:00:00Z",
+      "ends_at": "2026-12-22T19:00:00Z"
+    }
+  ]
+}

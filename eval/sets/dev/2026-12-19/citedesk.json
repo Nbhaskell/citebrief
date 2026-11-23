@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2026-12-19T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-121901",
+      "received_at": "2026-12-17T09:31:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Ruth Okonjo. Do you keep a record of the work done at my address in Alderbrook Heights? My email is ruth.okonjo@example.com."
+    },
+    {
+      "id": "INQ-121902",
+      "received_at": "2026-12-17T14:27:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Fatima Haddad. Can a plumber come to my house in Millrace next week for drain cleaning, one fixture? Call me at 555-0143."
+    },
+    {
+      "id": "INQ-121903",
+      "received_at": "2026-12-18T06:05:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Zora Whelan. Can a plumber come to my house in Wren Common next week for faucet replacement? My email is zora.whelan@example.com."
+    },
+    {
+      "id": "INQ-121904",
+      "received_at": "2026-12-19T10:43:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Eleanor Vickers. Do you keep a record of the work done at my address in Old Quarry? Call me at 555-0177."
+    }
+  ]
+}

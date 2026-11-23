@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2026-11-27T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112712",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-17619",
+      "entry_date": "2026-11-16",
+      "due_date": "2026-12-10",
+      "currency": "USD",
+      "total_cents": 10770,
+      "received_at": "2026-11-18T02:31:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112713",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-81367",
+      "entry_date": "2026-11-24",
+      "due_date": "2026-12-12",
+      "currency": "USD",
+      "total_cents": 11038,
+      "received_at": "2026-11-26T07:04:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112714",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-65528",
+      "entry_date": "2026-11-22",
+      "due_date": "2026-12-06",
+      "currency": "USD",
+      "total_cents": 16201,
+      "received_at": "2026-11-23T23:00:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112715",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-16114",
+      "entry_date": "2026-11-23",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 12055,
+      "received_at": "2026-11-25T05:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112716",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-14535",
+      "entry_date": "2026-11-19",
+      "due_date": "2026-12-11",
+      "currency": "USD",
+      "total_cents": 7536,
+      "received_at": "2026-11-20T11:54:00Z",
+      "failed_checks": []
+    }
+  ]
+}

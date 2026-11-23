@@ -1,0 +1,118 @@
+{
+  "snapshot_at": "2026-11-28T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-112804",
+      "service_name": "Toilet replacement",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-11-28T19:00:00Z",
+      "ends_at": "2026-11-28T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-18T23:14:00Z",
+      "updated_at": "2026-11-18T23:14:00Z"
+    },
+    {
+      "reference": "CB-112805",
+      "service_name": "Leak detection",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-01T21:00:00Z",
+      "ends_at": "2026-12-01T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-25T08:36:00Z",
+      "updated_at": "2026-11-25T08:36:00Z"
+    },
+    {
+      "reference": "CB-112806",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2026-12-01T20:00:00Z",
+      "ends_at": "2026-12-01T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-22T12:46:00Z",
+      "updated_at": "2026-11-22T12:46:00Z"
+    },
+    {
+      "reference": "CB-112807",
+      "service_name": "Leak detection",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-11-30T19:00:00Z",
+      "ends_at": "2026-11-30T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-27T02:07:00Z",
+      "updated_at": "2026-11-27T02:07:00Z"
+    },
+    {
+      "reference": "CB-112808",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-01T20:00:00Z",
+      "ends_at": "2026-12-01T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-21T10:15:00Z",
+      "updated_at": "2026-11-21T10:15:00Z"
+    },
+    {
+      "reference": "CB-112809",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Dunmore Flats",
+      "status": "completed",
+      "starts_at": "2026-11-21T19:00:00Z",
+      "ends_at": "2026-11-21T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-21T20:11:00Z",
+      "updated_at": "2026-11-21T20:11:00Z"
+    },
+    {
+      "reference": "CB-112811",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "held",
+      "starts_at": "2026-12-01T19:00:00Z",
+      "ends_at": "2026-12-01T21:00:00Z",
+      "hold_expires_at": "2026-11-30T21:00:00Z",
+      "created_at": "2026-11-28T02:05:00Z",
+      "updated_at": "2026-11-28T02:05:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-112810",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-112809",
+      "created_at": "2026-11-26T05:29:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-112812",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-112811",
+      "created_at": "2026-11-28T02:05:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for faucet replacement in Wren Common, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-01T21:00:00Z",
+      "ends_at": "2026-12-01T23:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-03T19:00:00Z",
+      "ends_at": "2026-12-03T21:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "snapshot_at": "2026-12-13T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121314",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-22870",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-31",
+      "currency": "USD",
+      "total_cents": 15276,
+      "received_at": "2026-12-12T19:19:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121315",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-50377",
+      "entry_date": "2026-12-04",
+      "due_date": "2026-12-23",
+      "currency": "USD",
+      "total_cents": 16505,
+      "received_at": "2026-12-06T03:01:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121316",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-58865",
+      "entry_date": "2026-12-02",
+      "due_date": "2026-12-19",
+      "currency": "USD",
+      "total_cents": 13015,
+      "received_at": "2026-12-03T20:36:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121317",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-55157",
+      "entry_date": "2026-12-05",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 5605,
+      "received_at": "2026-12-06T09:43:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121318",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-80363",
+      "entry_date": "2026-12-10",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 34679,
+      "received_at": "2026-12-11T16:54:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

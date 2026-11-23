@@ -1,0 +1,103 @@
+{
+  "snapshot_at": "2026-11-27T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-112704",
+      "service_name": "Garbage disposal installation",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-11-27T17:00:00Z",
+      "ends_at": "2026-11-27T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-21T12:59:00Z",
+      "updated_at": "2026-11-21T12:59:00Z"
+    },
+    {
+      "reference": "CB-112705",
+      "service_name": "Leak detection",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-11-27T22:00:00Z",
+      "ends_at": "2026-11-28T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-18T10:50:00Z",
+      "updated_at": "2026-11-18T10:50:00Z"
+    },
+    {
+      "reference": "CB-112706",
+      "service_name": "Plumbing leak repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-11-30T18:00:00Z",
+      "ends_at": "2026-11-30T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-21T07:25:00Z",
+      "updated_at": "2026-11-21T07:25:00Z"
+    },
+    {
+      "reference": "CB-112707",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-11-28T18:00:00Z",
+      "ends_at": "2026-11-28T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-25T09:46:00Z",
+      "updated_at": "2026-11-25T09:46:00Z"
+    },
+    {
+      "reference": "CB-112708",
+      "service_name": "Water heater flush",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2026-11-20T21:00:00Z",
+      "ends_at": "2026-11-20T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-26T19:30:00Z",
+      "updated_at": "2026-11-26T19:30:00Z"
+    },
+    {
+      "reference": "CB-112710",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Tamarind Park",
+      "status": "held",
+      "starts_at": "2026-11-30T16:00:00Z",
+      "ends_at": "2026-11-30T18:00:00Z",
+      "hold_expires_at": "2026-11-28T21:00:00Z",
+      "created_at": "2026-11-26T18:58:00Z",
+      "updated_at": "2026-11-26T18:58:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-112709",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-112708",
+      "created_at": "2026-11-22T10:11:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-112711",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-112710",
+      "created_at": "2026-11-26T18:58:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for drain cleaning, one fixture in Tamarind Park, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-02T17:00:00Z",
+      "ends_at": "2026-12-02T19:00:00Z"
+    }
+  ]
+}

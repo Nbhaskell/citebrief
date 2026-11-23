@@ -1,0 +1,87 @@
+{
+  "snapshot_at": "2026-11-29T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112912",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-73863",
+      "entry_date": "2026-11-20",
+      "due_date": "2026-11-29",
+      "currency": "USD",
+      "total_cents": 18194,
+      "received_at": "2026-11-21T15:14:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112913",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-98781",
+      "entry_date": "2026-11-26",
+      "due_date": "2026-12-24",
+      "currency": "USD",
+      "total_cents": 14379,
+      "received_at": "2026-11-28T07:36:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112914",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-66826",
+      "entry_date": "2026-11-24",
+      "due_date": "2026-12-24",
+      "currency": "USD",
+      "total_cents": 19386,
+      "received_at": "2026-11-26T05:52:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112915",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-89732",
+      "entry_date": "2026-11-23",
+      "due_date": "2026-12-05",
+      "currency": "USD",
+      "total_cents": 3592,
+      "received_at": "2026-11-24T19:42:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112916",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-88746",
+      "entry_date": "2026-11-23",
+      "due_date": "2026-12-25",
+      "currency": "USD",
+      "total_cents": 53947,
+      "received_at": "2026-11-25T03:10:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112917",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-88746",
+      "entry_date": "2026-11-18",
+      "due_date": "2026-12-25",
+      "currency": "USD",
+      "total_cents": 53947,
+      "received_at": "2026-11-19T19:53:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    }
+  ]
+}

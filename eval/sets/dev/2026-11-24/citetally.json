@@ -1,0 +1,87 @@
+{
+  "snapshot_at": "2026-11-24T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "112416",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-63843",
+      "entry_date": "2026-11-16",
+      "due_date": "2026-11-19",
+      "currency": "USD",
+      "total_cents": 6380,
+      "received_at": "2026-11-18T04:06:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112417",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-43735",
+      "entry_date": "2026-11-18",
+      "due_date": "2026-12-12",
+      "currency": "USD",
+      "total_cents": 12576,
+      "received_at": "2026-11-19T21:37:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112418",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-77981",
+      "entry_date": "2026-11-22",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 6936,
+      "received_at": "2026-11-24T07:14:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112419",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-81213",
+      "entry_date": "2026-11-17",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 6265,
+      "received_at": "2026-11-19T01:29:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112420",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-44397",
+      "entry_date": "2026-11-21",
+      "due_date": "2026-12-16",
+      "currency": "USD",
+      "total_cents": 10027,
+      "received_at": "2026-11-22T21:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "112421",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-53713",
+      "entry_date": "2026-11-13",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 115966,
+      "received_at": "2026-11-15T05:38:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

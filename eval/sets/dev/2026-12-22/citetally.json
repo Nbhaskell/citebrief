@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2026-12-22T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122214",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-96958",
+      "entry_date": "2026-12-14",
+      "due_date": "2027-01-01",
+      "currency": "USD",
+      "total_cents": 16285,
+      "received_at": "2026-12-15T13:07:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122215",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-57382",
+      "entry_date": "2026-12-19",
+      "due_date": "2027-01-03",
+      "currency": "USD",
+      "total_cents": 5826,
+      "received_at": "2026-12-21T06:15:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122216",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-35311",
+      "entry_date": "2026-12-16",
+      "due_date": "2027-01-02",
+      "currency": "USD",
+      "total_cents": 19365,
+      "received_at": "2026-12-18T00:33:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122217",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-91514",
+      "entry_date": "2026-12-16",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 13516,
+      "received_at": "2026-12-17T17:13:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122218",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-74146",
+      "entry_date": "2026-12-17",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 19078,
+      "received_at": "2026-12-18T14:00:00Z",
+      "failed_checks": []
+    }
+  ]
+}

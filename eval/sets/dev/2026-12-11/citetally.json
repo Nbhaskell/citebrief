@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2026-12-11T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121113",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-66740",
+      "entry_date": "2026-12-01",
+      "due_date": "2026-12-17",
+      "currency": "USD",
+      "total_cents": 13348,
+      "received_at": "2026-12-03T04:12:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121114",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-17723",
+      "entry_date": "2026-12-05",
+      "due_date": "2026-12-27",
+      "currency": "USD",
+      "total_cents": 13440,
+      "received_at": "2026-12-06T16:01:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121115",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-77858",
+      "entry_date": "2026-12-07",
+      "due_date": "2026-12-07",
+      "currency": "USD",
+      "total_cents": 11122,
+      "received_at": "2026-12-09T04:11:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121116",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-14570",
+      "entry_date": "2026-12-05",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 15169,
+      "received_at": "2026-12-06T23:44:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121117",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-42246",
+      "entry_date": "2026-12-06",
+      "due_date": "2026-12-08",
+      "currency": "USD",
+      "total_cents": 4369,
+      "received_at": "2026-12-08T02:56:00Z",
+      "failed_checks": []
+    }
+  ]
+}

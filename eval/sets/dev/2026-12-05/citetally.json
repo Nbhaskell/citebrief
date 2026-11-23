@@ -1,0 +1,59 @@
+{
+  "snapshot_at": "2026-12-05T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "120514",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-78553",
+      "entry_date": "2026-11-24",
+      "due_date": "2026-11-30",
+      "currency": "USD",
+      "total_cents": 3705,
+      "received_at": "2026-11-26T03:08:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120515",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-87733",
+      "entry_date": "2026-12-04",
+      "due_date": "2026-12-11",
+      "currency": "USD",
+      "total_cents": 7050,
+      "received_at": "2026-12-05T08:41:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120516",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-14131",
+      "entry_date": "2026-11-24",
+      "due_date": "2026-12-27",
+      "currency": "USD",
+      "total_cents": 19413,
+      "received_at": "2026-11-25T16:39:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "120517",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-10489",
+      "entry_date": "2026-11-30",
+      "due_date": "2026-12-26",
+      "currency": "USD",
+      "total_cents": 15452,
+      "received_at": "2026-12-01T13:25:00Z",
+      "failed_checks": []
+    }
+  ]
+}

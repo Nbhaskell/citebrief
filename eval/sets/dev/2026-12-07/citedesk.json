@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-07T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-120702",
+      "received_at": "2026-12-06T18:51:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Priya Lindqvist. Do you keep a record of the work done at my address in Saltmarsh? My email is priya.lindqvist@example.com."
+    },
+    {
+      "id": "INQ-120701",
+      "received_at": "2026-12-06T23:44:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Felix Brandt. Do you keep a record of the work done at my address in Dunmore Flats? Call me at 555-0136."
+    },
+    {
+      "id": "INQ-120703",
+      "received_at": "2026-12-07T00:02:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: garbage disposal installation\nHello, this is Gareth Mbeki in Saltmarsh. Could you give me a price for this job? Call me at 555-0137."
+    },
+    {
+      "id": "INQ-120705",
+      "received_at": "2026-12-07T09:05:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Imogen Farrow. Do you keep a record of the work done at my address in Wren Common? Call me at 555-0141."
+    },
+    {
+      "id": "INQ-120704",
+      "received_at": "2026-12-07T10:07:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Keiko Tran. Can a plumber come to my house in Wren Common next week for toilet replacement? My email is keiko.tran@example.com."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "quiet": false,
+  "closed_day": true,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:INQ-122017"
+    }
+  ],
+  "act_today": [
+    "citedesk:INQ-122017"
+  ],
+  "safety": [
+    "citedesk:INQ-122017"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "snapshot_at": "2026-12-09T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-120907",
+      "service_name": "Toilet replacement",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-09T19:00:00Z",
+      "ends_at": "2026-12-09T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-29T19:01:00Z",
+      "updated_at": "2026-11-29T19:01:00Z"
+    },
+    {
+      "reference": "CB-120908",
+      "service_name": "Plumbing leak repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-09T21:00:00Z",
+      "ends_at": "2026-12-09T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-08T02:13:00Z",
+      "updated_at": "2026-12-08T02:13:00Z"
+    },
+    {
+      "reference": "CB-120909",
+      "service_name": "Main sewer line cleaning",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-09T22:00:00Z",
+      "ends_at": "2026-12-10T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-07T14:45:00Z",
+      "updated_at": "2026-12-07T14:45:00Z"
+    },
+    {
+      "reference": "CB-120910",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-10T17:00:00Z",
+      "ends_at": "2026-12-10T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-01T16:50:00Z",
+      "updated_at": "2026-12-01T16:50:00Z"
+    },
+    {
+      "reference": "CB-120911",
+      "service_name": "Garbage disposal installation",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-11T22:00:00Z",
+      "ends_at": "2026-12-12T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-06T04:07:00Z",
+      "updated_at": "2026-12-06T04:07:00Z"
+    },
+    {
+      "reference": "CB-120912",
+      "service_name": "Main sewer line cleaning",
+      "area": "Millrace",
+      "status": "completed",
+      "starts_at": "2026-12-02T16:00:00Z",
+      "ends_at": "2026-12-02T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-01T01:44:00Z",
+      "updated_at": "2026-12-01T01:44:00Z"
+    },
+    {
+      "reference": "CB-120914",
+      "service_name": "Leak detection",
+      "area": "Tamarind Park",
+      "status": "held",
+      "starts_at": "2026-12-11T19:00:00Z",
+      "ends_at": "2026-12-11T21:00:00Z",
+      "hold_expires_at": "2026-12-10T23:00:00Z",
+      "created_at": "2026-12-08T23:33:00Z",
+      "updated_at": "2026-12-08T23:33:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-120913",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-120912",
+      "created_at": "2026-12-05T06:09:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-120915",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-120914",
+      "created_at": "2026-12-08T23:33:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for leak detection in Tamarind Park, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-11T21:00:00Z",
+      "ends_at": "2026-12-11T23:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-14T22:00:00Z",
+      "ends_at": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

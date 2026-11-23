@@ -1,0 +1,59 @@
+{
+  "snapshot_at": "2026-12-12T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "121215",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-39916",
+      "entry_date": "2026-12-04",
+      "due_date": "2026-12-31",
+      "currency": "USD",
+      "total_cents": 2304,
+      "received_at": "2026-12-05T08:34:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121216",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-49593",
+      "entry_date": "2026-12-03",
+      "due_date": "2026-12-29",
+      "currency": "USD",
+      "total_cents": 7067,
+      "received_at": "2026-12-05T04:59:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121217",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-25059",
+      "entry_date": "2026-12-09",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18572,
+      "received_at": "2026-12-11T05:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "121218",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-87683",
+      "entry_date": "2026-12-09",
+      "due_date": "2026-12-29",
+      "currency": "USD",
+      "total_cents": 19140,
+      "received_at": "2026-12-11T06:41:00Z",
+      "failed_checks": []
+    }
+  ]
+}

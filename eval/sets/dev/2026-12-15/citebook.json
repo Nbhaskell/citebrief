@@ -1,0 +1,146 @@
+{
+  "snapshot_at": "2026-12-15T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-121506",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-15T17:00:00Z",
+      "ends_at": "2026-12-15T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-11T14:19:00Z",
+      "updated_at": "2026-12-11T14:19:00Z"
+    },
+    {
+      "reference": "CB-121507",
+      "service_name": "Main sewer line cleaning",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-15T19:00:00Z",
+      "ends_at": "2026-12-15T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-07T10:38:00Z",
+      "updated_at": "2026-12-07T10:38:00Z"
+    },
+    {
+      "reference": "CB-121508",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-15T20:00:00Z",
+      "ends_at": "2026-12-15T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-05T14:28:00Z",
+      "updated_at": "2026-12-05T14:28:00Z"
+    },
+    {
+      "reference": "CB-121509",
+      "service_name": "Main sewer line cleaning",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-15T22:00:00Z",
+      "ends_at": "2026-12-16T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-09T07:24:00Z",
+      "updated_at": "2026-12-09T07:24:00Z"
+    },
+    {
+      "reference": "CB-121510",
+      "service_name": "General plumbing repair",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-12-18T22:00:00Z",
+      "ends_at": "2026-12-19T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-10T13:32:00Z",
+      "updated_at": "2026-12-10T13:32:00Z"
+    },
+    {
+      "reference": "CB-121511",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-17T21:00:00Z",
+      "ends_at": "2026-12-17T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-11T00:25:00Z",
+      "updated_at": "2026-12-11T00:25:00Z"
+    },
+    {
+      "reference": "CB-121512",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Dunmore Flats",
+      "status": "completed",
+      "starts_at": "2026-12-08T21:00:00Z",
+      "ends_at": "2026-12-08T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-09T19:06:00Z",
+      "updated_at": "2026-12-09T19:06:00Z"
+    },
+    {
+      "reference": "CB-121514",
+      "service_name": "Faucet replacement",
+      "area": "Saltmarsh",
+      "status": "held",
+      "starts_at": "2026-12-16T18:00:00Z",
+      "ends_at": "2026-12-16T20:00:00Z",
+      "hold_expires_at": "2026-12-16T22:00:00Z",
+      "created_at": "2026-12-15T06:28:00Z",
+      "updated_at": "2026-12-15T06:28:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-121513",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-121512",
+      "created_at": "2026-12-10T12:34:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Kenji Aldous at the customer's request."
+    },
+    {
+      "id": "SA-121515",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-121514",
+      "created_at": "2026-12-15T06:28:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for faucet replacement in Saltmarsh, waiting for staff approval."
+    },
+    {
+      "id": "SA-121521",
+      "action_type": "handoff",
+      "status": "pending_staff",
+      "escalation_reason": "EMERGENCY",
+      "booking_reference": null,
+      "created_at": "2026-12-15T13:47:00Z",
+      "expires_at": null,
+      "safety_patterns": [
+        "gas_smell"
+      ],
+      "text": "Customer in Dunmore Flats reports a gas smell and asked for a person."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-17T19:00:00Z",
+      "ends_at": "2026-12-17T21:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-17T20:00:00Z",
+      "ends_at": "2026-12-17T22:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-18T20:00:00Z",
+      "ends_at": "2026-12-18T22:00:00Z"
+    }
+  ]
+}

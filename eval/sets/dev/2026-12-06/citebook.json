@@ -1,0 +1,103 @@
+{
+  "snapshot_at": "2026-12-06T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-120604",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-08T22:00:00Z",
+      "ends_at": "2026-12-09T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-04T04:16:00Z",
+      "updated_at": "2026-12-04T04:16:00Z"
+    },
+    {
+      "reference": "CB-120605",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-08T20:00:00Z",
+      "ends_at": "2026-12-08T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-29T13:34:00Z",
+      "updated_at": "2026-11-29T13:34:00Z"
+    },
+    {
+      "reference": "CB-120606",
+      "service_name": "Garbage disposal installation",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-10T21:00:00Z",
+      "ends_at": "2026-12-10T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-27T02:10:00Z",
+      "updated_at": "2026-11-27T02:10:00Z"
+    },
+    {
+      "reference": "CB-120607",
+      "service_name": "Toilet replacement",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-07T18:00:00Z",
+      "ends_at": "2026-12-07T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-26T22:21:00Z",
+      "updated_at": "2026-11-26T22:21:00Z"
+    },
+    {
+      "reference": "CB-120608",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Old Quarry",
+      "status": "completed",
+      "starts_at": "2026-11-29T19:00:00Z",
+      "ends_at": "2026-11-29T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-11-29T16:11:00Z",
+      "updated_at": "2026-11-29T16:11:00Z"
+    },
+    {
+      "reference": "CB-120610",
+      "service_name": "Toilet replacement",
+      "area": "Old Quarry",
+      "status": "held",
+      "starts_at": "2026-12-10T22:00:00Z",
+      "ends_at": "2026-12-11T00:00:00Z",
+      "hold_expires_at": "2026-12-07T22:00:00Z",
+      "created_at": "2026-12-06T00:39:00Z",
+      "updated_at": "2026-12-06T00:39:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-120609",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-120608",
+      "created_at": "2026-11-30T17:03:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request."
+    },
+    {
+      "id": "SA-120611",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-120610",
+      "created_at": "2026-12-06T00:39:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for toilet replacement in Old Quarry, waiting for staff approval."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-08T22:00:00Z",
+      "ends_at": "2026-12-09T00:00:00Z"
+    }
+  ]
+}

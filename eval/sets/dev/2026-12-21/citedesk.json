@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-12-21T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122102",
+      "received_at": "2026-12-19T13:40:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Quinn Abbott. Do you keep a record of the work done at my address in Tamarind Park? My email is quinn.abbott@example.com."
+    },
+    {
+      "id": "INQ-122101",
+      "received_at": "2026-12-20T05:32:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Nadia Petrov. Can a plumber come to my house in Wren Common next week for toilet replacement? My email is nadia.petrov@example.com."
+    },
+    {
+      "id": "INQ-122103",
+      "received_at": "2026-12-20T08:51:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: water heater flush\nHello, this is Keiko Tran in Tamarind Park. Could you give me a price for this job? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-122104",
+      "received_at": "2026-12-21T01:21:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Priya Lindqvist. Do you keep a record of the work done at my address in Old Quarry? Call me at 555-0134."
+    },
+    {
+      "id": "INQ-122105",
+      "received_at": "2026-12-21T08:17:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Zora Whelan. Do you keep a record of the work done at my address in Old Quarry? My email is zora.whelan@example.com."
+    },
+    {
+      "id": "INQ-122106",
+      "received_at": "2026-12-21T08:47:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Ruth Okonjo. Do you keep a record of the work done at my address in Alderbrook Heights? Call me at 555-0112."
+    }
+  ]
+}

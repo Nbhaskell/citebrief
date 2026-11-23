@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2026-12-22T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122201",
+      "received_at": "2026-12-20T16:30:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Hamid Rahimi. Can a plumber come to my house in Dunmore Flats next week for drain cleaning, one fixture? My email is hamid.rahimi@example.com."
+    },
+    {
+      "id": "INQ-122202",
+      "received_at": "2026-12-20T17:17:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Toby Nakamura. Can a plumber come to my house in Alderbrook Heights next week for camera inspection of a drain or sewer line? My email is toby.nakamura@example.com."
+    },
+    {
+      "id": "INQ-122204",
+      "received_at": "2026-12-22T12:07:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ines Carvalho. Can a plumber come to my house in Alderbrook Heights next week for toilet replacement? Call me at 555-0138."
+    },
+    {
+      "id": "INQ-122203",
+      "received_at": "2026-12-22T12:34:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Noor Ansari. Do you keep a record of the work done at my address in Tamarind Park? My email is noor.ansari@example.com."
+    }
+  ]
+}
