@@ -1,0 +1,18 @@
+[project]
+name = "citebrief"
+version = "0.1.0"
+description = "A short morning brief for a small service business. It shows items only and takes no action."
+requires-python = ">=3.13,<3.14"
+license = "MIT"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
