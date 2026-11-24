@@ -6,7 +6,7 @@ Update this log each week. Record each change in the weekly status report.
 In this log, "owner" means the simulated business owner only. The "Lead" column shows the project role that is
 responsible for the item.
 
-**Last review:** 2026-11-23
+**Last review:** 2026-11-24
 
 ## Risks
 
@@ -14,10 +14,10 @@ responsible for the item.
 |---|---|---|---|---|---|---|
 | R1 | The brief misses an urgent item. | High | Medium | Safety and deadline rules in code, with unit tests; planted items in every test day | PM | Open |
 | R2 | Too many false alarms. The owner stops reading. | High | Medium | Measure false alarms per brief; tune rules on the development set only | PM | Open |
-| R3 | The model writes a number or date that is not in the data. | High | Medium | Code check on every number, date, and link; one retry, then fixed template text and a warning (D-013) | PM | Open |
-| R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default | PM | Open |
+| R3 | The model writes a number or date that is not in the data. | High | Medium | Code check on every number, date, and link; one retry, then fixed template text and a warning (D-013). Development set: 21 of 21 numbers and dates match after the checks; the sealed run is not done | PM | Open |
+| R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default. The limit is not set yet (BRIEF-44) | PM | Open |
 | R5 | Holidays reduce the time in Sprints 5 and 6. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5; buffer week 4 – 10 Jan (D-017) | PM | Open |
-| R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text | PM | Open |
+| R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text. Done: 33 red-team cases (`tests/redteam.jsonl`) and a planted-text log test (`tests/test_log.py`) | PM | Open |
 | R7 | The sister projects use different emergency lists (Citedesk counts electrical; Citebook counts uncontrolled leaks). The union rule can add false alarms. | Medium | Medium | Union of source flags so no flagged item is missed (D-008); measure false alarms per source in E7 | PM | Open |
 | R8 | The Atlassian connector uses the V1 endpoint, which Atlassian removes on 2027-03-01. | Low | Low | The project ends on 2027-01-10; move the connector to `https://mcp.atlassian.com/v2/mcp` if the board is used after that date | PM | Open |
 | R9 | The local model copies people's names from source text, and sometimes gives a passed date as "due by". The E6 checks do not look for names. | Medium | High | Prompt v1 forbids both (D-025); E7 measures them on the development set; a prompt change is a ticket with the label `prompt` | PM | Open |
@@ -26,13 +26,13 @@ responsible for the item.
 
 | ID | Assumption | How to test | Status |
 |---|---|---|---|
-| A1 | The Citebrief data contract fits the data formats of Citedesk, Citebook, and Citetally on the date of the fixture snapshot. | Read-only snapshots in `fixtures/`; schema validation test on each fixture (E2) | Open |
+| A1 | The Citebrief data contract fits the data formats of Citedesk, Citebook, and Citetally on the date of the fixture snapshot. | Read-only snapshots in `fixtures/`; schema validation test on each fixture (E2) | Confirmed for the snapshots of the fixture date (`tests/test_snapshots.py`) |
 | A2 | An owner wants one short brief each morning, not alerts during the day. | Not testable with synthetic data; the README states this limit (D-016) | Accepted |
-| A3 | 300 words is short enough to read in 2 minutes. | Word count on every evaluation brief (E7) | Open |
-| A4 | Ranking rules in code are good enough. The model is not necessary for ranking. | No-model brief shows all planted urgent items on the development days (E4) | Open |
-| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Open |
-| A6 | An emergency inquiry with no reply after 30 minutes is late; another inquiry with no reply after 1 business day is late. | Values in config; measure false alarms and misses on the development set (E7) (D-010) | Open |
-| A7 | An `AMOUNT_OUTLIER` of $250 or more needs action today. | Tune on the development set only (E4, E7) (D-009) | Open |
+| A3 | 300 words is short enough to read in 2 minutes. | Word count on every evaluation brief (E7) | Confirmed on the development set: highest page word count 158 (model) and 144 (no model). Sealed set not run |
+| A4 | Ranking rules in code are good enough. The model is not necessary for ranking. | No-model brief shows all planted urgent items on the development days (E4) | Confirmed on the development set: 21 of 21 planted urgent items, 0 false alarms (`eval/reports/dev-no-model.md`). Sealed set not run |
+| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Open: no hosted run yet (BRIEF-44, BRIEF-60) |
+| A6 | An emergency inquiry with no reply after 30 minutes is late; another inquiry with no reply after 1 business day is late. | Values in config; measure false alarms and misses on the development set (E7) (D-010) | Holds on the development set: 0 misses, 0 false alarms. Sealed set not run |
+| A7 | An `AMOUNT_OUTLIER` of $250 or more needs action today. | Tune on the development set only (E4, E7) (D-009) | Holds on the development set: 0 misses, 0 false alarms. Sealed set not run |
 
 ## Issues
 
@@ -44,9 +44,9 @@ responsible for the item.
 
 | ID | Dependency | Needed for | Response | Status |
 |---|---|---|---|---|
-| DP1 | Citedesk data format (SQLite database) | E3 | Read-only snapshot in `fixtures/` | Open |
-| DP2 | Citebook data format (SQLite database) | E3 | Read-only snapshot in `fixtures/` | Open |
-| DP3 | Citetally data format (SQLite database and CSV export) | E3 | Read-only snapshot in `fixtures/` | Open |
-| DP4 | Kestrel Hollow business documents in `citedesk/universe/` (Citebook has the same copy) | E3 | Copy of the documents (D-007) | Open |
-| DP5 | Hosted-model account and API key | E5 | Create the account in Sprint 1; never commit the key | Open |
+| DP1 | Citedesk data format (SQLite database) | E3 | Read-only snapshot in `fixtures/snapshots/` | Closed |
+| DP2 | Citebook data format (SQLite database) | E3 | Read-only snapshot in `fixtures/snapshots/` | Closed |
+| DP3 | Citetally data format (SQLite database and CSV export) | E3 | Read-only snapshot and CSV export in `fixtures/snapshots/` | Closed |
+| DP4 | Kestrel Hollow business documents in `citedesk/universe/` (Citebook has the same copy) | E3 | Copy of the documents in `fixtures/business/` (D-007) | Closed |
+| DP5 | Hosted-model account and API key | E5 | Create the account in Sprint 1; never commit the key. Code ready; waits for the spend limit and the key in `.env` (BRIEF-44) | Open |
 | DP6 | Jira account and board | E0 | Board `BRIEF` created 2026-11-23, with 12 epics, 70 stories and tasks, and Sprint 1 | Closed |
