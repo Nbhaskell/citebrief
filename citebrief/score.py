@@ -7,6 +7,7 @@ goes into a score or a report (REQ-19).
 
 import re
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 
 from citebrief.checks import run_checks
@@ -14,10 +15,10 @@ from citebrief.compute import DayResult, compute_day
 from citebrief.config import Settings
 from citebrief.contracts import AnswerKey
 from citebrief.record import BriefRecord
+from citebrief.render import render_brief
 from citebrief.template import (
     GAS_CO_LINE,
     NOTHING_NEEDS_ACTION,
-    more_jobs_line,
     overflow_line,
     since_lines,
 )
@@ -48,7 +49,7 @@ class DayScore:
     model_sentences: int
     first_pass: int
     prose_words: int
-    page_words: int  # estimate until E8 renders the page: prose plus schedule fields
+    page_words: int  # every visible word on the rendered page, footer included
     hosted_micro_usd: int
     misses: list[str] = field(default_factory=list)
 
@@ -57,15 +58,14 @@ def prose_lines(record: BriefRecord, day: DayResult) -> list[str]:
     lines = [i.text for i in record.act_today]
     lines += [GAS_CO_LINE for i in record.act_today if i.gas_co]
     lines += [t for t in (overflow_line(record.overflow), record.act_today_empty_text) if t]
-    return lines + since_lines(day.since)
+    return lines + since_lines(day.since, day.missing_sources)
 
 
-def schedule_lines(day: DayResult) -> list[str]:
-    rows = [
-        f"{r.starts_at:%H:%M} {r.service_name} {r.area or ''} {r.status}" for r in day.schedule.rows
-    ]
-    extra = [more_jobs_line(day.schedule.more_jobs) or ""] + [n.key for n in day.schedule.notes]
-    return rows + extra
+def page_word_count(html: str) -> int:
+    """Visible words: the page text without the style block and the tags."""
+    text = re.sub(r"<style>.*?</style>", " ", html, flags=re.S)
+    text = unescape(re.sub(r"<[^>]+>", " ", text))
+    return len(WORD.findall(text))
 
 
 def score_day(day_dir: Path, record: BriefRecord) -> DayScore:
@@ -112,7 +112,7 @@ def score_day(day_dir: Path, record: BriefRecord) -> DayScore:
         model_sentences=len(shown) if first else 0,
         first_pass=sum(k not in first_failed for k in shown) if first else 0,
         prose_words=prose,
-        page_words=prose + words(schedule_lines(day)),
+        page_words=page_word_count(render_brief(record, day)),
         hosted_micro_usd=round(micro_usd),
         misses=misses,
     )
@@ -194,7 +194,7 @@ def extras(scores: list[DayScore]) -> list[tuple[str, str]]:
             "n/a" if not model else f"{100 * first / model:.0f}% ({first}/{model})",
         ),
         (
-            "Highest page word count (estimate until E8)",
+            "Highest page word count",
             str(max((s.page_words for s in scores), default=0)),
         ),
     ]

@@ -17,7 +17,8 @@ Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md` and `eval/reports/d
 | Prose words, highest | 300 or fewer | 64 | 50 |
 | Hosted cost | Less than $10 | $0 | $0 |
 
-First-pass accuracy of `qwen3:8b`: 100% (21/21). The run of 30 days took about 20 seconds.
+First-pass accuracy of `qwen3:8b`: 100% (21/21). The highest page word count is 158 (`qwen3:8b`) and 144 (no
+model). The run of 30 days took about 20 seconds.
 
 ## 2. What the numbers do not say
 

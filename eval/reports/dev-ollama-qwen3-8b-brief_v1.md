@@ -23,7 +23,7 @@
 - Highest false alarms in one brief: 0
 - False alarms on quiet days: 0
 - First-pass accuracy (model sentences that passed with no retry): 100% (21/21)
-- Highest page word count (estimate until E8): 90
+- Highest page word count: 158
 
 ## Misses
 

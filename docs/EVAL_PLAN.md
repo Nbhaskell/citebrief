@@ -32,8 +32,8 @@ reads item keys, codes, and counts only.
 | Hosted cost | Uncached hosted tokens at the D-024 price | Less than $10 |
 
 Measurements with no target (REQ-24): the highest false-alarm count in one brief, false alarms on quiet days,
-first-pass accuracy for each model, and the highest page word count. Until E8 renders the page, the page count is an
-estimate: the prose words plus the schedule fields.
+first-pass accuracy for each model, and the highest page word count: every visible word of the rendered page, footer
+included.
 
 ## 4. Runs
 
