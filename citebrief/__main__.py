@@ -6,11 +6,13 @@ CITEBRIEF_MODEL_PROVIDER (one setting, E5). The JSON record goes to out/briefs/<
 
 import argparse
 import datetime as dt
+import logging
 import sys
 from pathlib import Path
 
 from citebrief.compute import compute_day
 from citebrief.config import ConfigError, ModelSettings, Settings, load_env
+from citebrief.log import event
 from citebrief.pipeline import Outcome, write_checked
 from citebrief.providers import build_provider
 from citebrief.record import BriefRecord, build_record
@@ -26,6 +28,15 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     model_settings = ModelSettings.from_env(env)
     day = compute_day(day_dir, dt.date.fromisoformat(day_dir.name), settings)
     ranked = day.ranking.act_today
+    for s in day.collected.statuses:
+        event("source", name=s.name, state=s.state, error_code=s.error_code)
+    event(
+        "ranked",
+        date=day.clock.brief_date.isoformat(),
+        act_today=len(ranked),
+        overflow=day.ranking.overflow,
+        quiet=day.quiet,
+    )
     if ranked and not no_model:  # quiet-day text comes from code (REQ-16)
         provider = build_provider(
             model_settings.provider, model_settings.model, model_settings.ollama_url, env
@@ -40,6 +51,7 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     page = path.with_suffix(".html")
     page.write_text(render_brief(record, day), encoding="utf-8", newline="\n")
     (out_dir / "index.html").write_text(render_index(out_dir), encoding="utf-8", newline="\n")
+    event("brief_written", date=record.brief_date.isoformat(), warning=record.warning)
     return path
 
 
@@ -86,6 +98,9 @@ def main(argv: list[str] | None = None) -> int:
     eval_cmd.add_argument("--passes", type=int, default=1)
     eval_cmd.add_argument("--no-model", action="store_true")
     args = parser.parse_args(argv)
+    logging.basicConfig(
+        level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(levelname)s %(message)s"
+    )
     try:
         if args.command == "eval":
             report = evaluate(

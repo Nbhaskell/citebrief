@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from citebrief.checks import CheckFailure, run_checks
 from citebrief.clock import Clock
+from citebrief.log import event
 from citebrief.providers import ModelError, ModelProvider, ModelResult
 from citebrief.rules.order import Ranked
 from citebrief.template import item_sentence
@@ -38,15 +39,26 @@ def write_checked(ranked: list[Ranked], clock: Clock, provider: ModelProvider) -
     attempts: list[Attempt] = []
     passed: dict[str, str] = {}
     failures: list[CheckFailure] = []
-    for _ in range(ATTEMPTS):
+    for n in range(1, ATTEMPTS + 1):
         try:
             written = write(ranked, clock.as_of, provider, failures or None)
         except ModelError as error:
             failures = [CheckFailure(r.key, "MODEL_ERROR") for r in ranked]
             attempts.append(Attempt(failures, type(error).__name__))
+            event("model_attempt", attempt=n, error=type(error).__name__)
             continue
         failures = run_checks(written.texts, ranked, clock.brief_date)
         attempts.append(Attempt(failures, None, written.result))
+        event(
+            "model_attempt",
+            attempt=n,
+            provider=provider.name,
+            failures=len(failures),
+            duration_ms=written.result.duration_ms,
+            cached=written.result.cached,
+        )
+        for f in failures:
+            event("check_failure", attempt=n, item=f.item, code=f.code)
         failed = {f.item for f in failures}
         for r in ranked:
             text = (written.texts or {}).get(r.key)
@@ -56,4 +68,6 @@ def write_checked(ranked: list[Ranked], clock: Clock, provider: ModelProvider) -
             break
     texts = {r.key: passed.get(r.key) or item_sentence(r.item, r.hit) for r in ranked}
     fallback = [r.key for r in ranked if r.key not in passed]
+    for key in fallback:
+        event("template_text", item=key)
     return Outcome(texts, attempts, fallback)
