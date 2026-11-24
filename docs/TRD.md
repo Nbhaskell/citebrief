@@ -88,7 +88,7 @@ citebrief/
     score.py             scoring against the answer keys (REQ-24)
     log.py               structured log helper (IDs and codes only)
   prompts/               brief_v1.md, brief_v2.md, ... (one file per prompt version)
-  templates/             brief.html.j2, index.html.j2, brief.css, print.css
+  templates/             brief.html.j2, index.html.j2, brief.css (screen and print rules)
   schemas/               JSON Schema files exported from citebrief/contracts
   fixtures/
     business/            kestrel_hollow.json: office hours and closed dates, extracted from citedesk/universe/facts.json
@@ -210,7 +210,8 @@ values of its own item.
 - `out/briefs/index.html` lists the past briefs by date (REQ-27).
 - Each item link is the base URL of its source plus the item ID (REQ-20).
 - `brief.css` meets the E8 accessibility check: visible keyboard focus, text contrast of 4.5:1 or more, and no
-  horizontal scroll at 360 px. `print.css` hides navigation and prints link targets (REQ-22).
+  horizontal scroll at 360 px. Its `@media print` rules hide navigation and print link targets (REQ-22). The CSS
+  is put inside each page, so one page is one file (D-029).
 - The page has no form, no script, and no button.
 
 ### 4.7 Fixed texts

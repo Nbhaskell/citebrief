@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All briefs</title>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>All briefs</h1>
+<p class="meta">Newest first <span class="demo">Demo data</span></p>
+</header>
+<main>
+<ul class="briefs">
+{% for b in briefs %}<li><a href="{{ b.file }}">{{ b.date_long }}</a>: {{ b.summary }}</li>
+{% else %}<li>No briefs yet</li>
+{% endfor %}</ul>
+</main>
+<footer><p>Synthetic data. These pages take no action.</p></footer>
+</div>
+</body>
+</html>

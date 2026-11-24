@@ -1,0 +1,77 @@
+:root {
+  --text: #1a1a1a;
+  --muted: #4a4a4a;
+  --page: #ffffff;
+  --link: #0b4fa3;
+  --rule: #c9c9c9;
+  --safety-text: #8a1c1c;
+  --safety-bg: #fdeaea;
+  --money-text: #1f4d2b;
+  --money-bg: #e8f3ea;
+  --deadline-text: #173f6b;
+  --deadline-bg: #e7eff9;
+  --warn-text: #5c3b00;
+  --warn-bg: #fff4d6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.page { max-width: 46rem; margin: 0 auto; }
+header h1 { margin: 0; font-size: 1.6rem; }
+.meta { margin: 0.25rem 0; color: var(--muted); }
+.demo {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid var(--warn-text);
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  font-size: 0.85rem;
+}
+nav { margin: 0.5rem 0 1rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+h2 { margin: 1.5rem 0 0.5rem; font-size: 1.25rem; border-bottom: 1px solid var(--rule); }
+.warnings {
+  margin: 0;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  border: 2px solid var(--warn-text);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.act li { margin-bottom: 0.75rem; }
+.act p { margin: 0.15rem 0; }
+.label {
+  display: inline-block;
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.label-safety { color: var(--safety-text); background: var(--safety-bg); }
+.label-money { color: var(--money-text); background: var(--money-bg); }
+.label-deadline { color: var(--deadline-text); background: var(--deadline-bg); }
+.gas-co { font-weight: 600; color: var(--safety-text); }
+.table-box { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); }
+th, td { text-align: left; padding: 0.25rem 0.5rem 0.25rem 0; border-bottom: 1px solid var(--rule); }
+footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+.briefs li { margin-bottom: 0.35rem; }
+@media print {
+  body { padding: 0; color: #000; font-size: 10.5pt; }
+  nav, .demo { display: none; }
+  .page { max-width: none; }
+  .label, .warnings, .label-safety, .label-money, .label-deadline {
+    background: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+  .gas-co, footer, .meta, caption { color: #000; }
+  a { color: #000; text-decoration: none; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  h2 { margin-top: 0.75rem; break-after: avoid; }
+}

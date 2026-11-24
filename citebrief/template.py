@@ -74,14 +74,37 @@ def _count(n: int, one: str, many: str) -> str:
     return f"{n} {one if n == 1 else many}"
 
 
-def since_lines(since: SinceYesterday) -> list[str]:
-    """The "Since yesterday" lines (REQ-11): counts and totals from code, then fixed lines."""
-    lines = [
-        _count(since.new_inquiries, "new inquiry", "new inquiries"),
-        _count(since.new_bookings, "new booking", "new bookings"),
-        _count(since.cancellations, "cancellation", "cancellations"),
-        _count(since.expired_holds, "expired hold", "expired holds"),
-        _count(since.invoices_received, "invoice received", "invoices received")
-        + f", total {format_money(since.invoices_total_cents)}",
-    ]
+def since_lines(since: SinceYesterday, missing: Sequence[str] = ()) -> list[str]:
+    """The "Since yesterday" lines (REQ-11): counts and totals from code, then fixed lines.
+
+    A missing source has no counts, so it gets one line that says so, never a count of 0.
+    """
+    lines = []
+    if "citedesk" in missing:
+        lines.append("Inquiries: Citedesk data is missing.")
+    else:
+        lines.append(_count(since.new_inquiries, "new inquiry", "new inquiries"))
+    if "citebook" in missing:
+        lines.append("Bookings: Citebook data is missing.")
+    else:
+        lines += [
+            _count(since.new_bookings, "new booking", "new bookings"),
+            _count(since.cancellations, "cancellation", "cancellations"),
+            _count(since.expired_holds, "expired hold", "expired holds"),
+        ]
+    if "citetally" in missing:
+        lines.append("Invoices: Citetally data is missing.")
+    else:
+        lines.append(
+            _count(since.invoices_received, "invoice received", "invoices received")
+            + f", total {format_money(since.invoices_total_cents)}"
+        )
     return lines + [instruction_text_line(key) for key in since.instruction_text]
+
+
+def source_line(name: str, state: str, error_code: str | None) -> str | None:  # REQ-05
+    if state == "missing":
+        return f"{SOURCE_NAMES[name]} data is missing."
+    if state == "broken":
+        return f"{SOURCE_NAMES[name]} data could not be read ({error_code})."
+    return None

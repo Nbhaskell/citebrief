@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning brief, {{ date_long }}</title>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Morning brief</h1>
+<p class="meta">{{ date_long }} · As of 06:00 <span class="demo">Demo data</span></p>
+<nav aria-label="Briefs"><a href="index.html">All briefs</a></nav>
+</header>
+<main>
+{% if warnings %}
+<section aria-label="Warnings">
+<ul class="warnings">
+{% for line in warnings %}<li>{{ line }}</li>
+{% endfor %}</ul>
+</section>
+{% endif %}
+<h2>Act today</h2>
+{% if items %}
+<ol class="act">
+{% for i in items %}<li>
+<p><span class="label label-{{ i.group }}">{{ i.label }}</span> {{ i.text }}</p>
+{% if i.gas_co %}<p class="gas-co">{{ gas_co_line }}</p>
+{% endif %}<p><a href="{{ i.link }}">{{ i.link_text }}</a></p>
+</li>
+{% endfor %}</ol>
+{% if overflow %}<p>{{ overflow }}</p>{% endif %}
+{% else %}
+<p>{{ empty_text }}</p>
+{% endif %}
+<h2>Today's schedule</h2>
+{% if closed %}
+<p>{{ closed_text }}</p>
+{% else %}
+<div class="table-box">
+<table>
+<caption>Jobs today, by start time</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Job</th><th scope="col">Area</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for r in rows %}<tr><td>{{ r.start }}</td><td>{{ r.job }}</td><td>{{ r.area }}</td><td>{{ r.status }}</td></tr>
+{% else %}<tr><td colspan="4">No jobs booked</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+{% if more_jobs %}<p>{{ more_jobs }}</p>{% endif %}
+{% endif %}
+{% if notes %}
+<p>Expires after today's close:</p>
+<ul>
+{% for n in notes %}<li>{{ n.key }}, {{ n.time }}</li>
+{% endfor %}</ul>
+{% endif %}
+<h2>Since yesterday</h2>
+<ul>
+{% for line in since %}<li>{{ line }}</li>
+{% endfor %}</ul>
+</main>
+<footer>
+<p>Synthetic data. This page takes no action.</p>
+<p>Prompt {{ prompt_version }} · Model {{ model }} · Settings: {{ settings }}</p>
+</footer>
+</div>
+</body>
+</html>

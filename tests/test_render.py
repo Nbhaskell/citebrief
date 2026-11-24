@@ -1,0 +1,136 @@
+"""The brief page and the list of briefs (E8: REQ-08, REQ-20 to REQ-22, REQ-27, REQ-28)."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from citebrief.__main__ import build
+from citebrief.compute import compute_day
+from citebrief.config import ModelSettings
+from citebrief.pipeline import write_checked
+from citebrief.providers import FakeProvider
+from citebrief.record import build_record
+from citebrief.render import TEMPLATES, render_brief, render_index
+from tests.test_compute import DAYS, SETTINGS, key_of
+
+ENV = {
+    "CITEBRIEF_LINK_BASE_CITEDESK": "https://desk.example.com/inquiries/",
+    "CITEBRIEF_LINK_BASE_CITEBOOK": "https://book.example.com/staff/",
+    "CITEBRIEF_LINK_BASE_CITETALLY": "https://tally.example.com/documents/",
+}
+BUSY = next(d for d in DAYS if len(key_of(d).act_today) >= 2)
+QUIET = next(d for d in DAYS if key_of(d).quiet)
+CLOSED = next(d for d in DAYS if key_of(d).closed_day)
+MISSING = next(d for d in DAYS if key_of(d).missing_sources)
+
+
+def page(day_dir: Path, tmp_path: Path) -> str:
+    return build(day_dir, tmp_path, no_model=True, env=ENV).with_suffix(".html").read_text("utf-8")
+
+
+@pytest.mark.parametrize("day_dir", [BUSY, QUIET, CLOSED], ids=["normal", "quiet", "closed"])
+def test_the_three_sections_come_in_order(day_dir: Path, tmp_path: Path) -> None:
+    """REQ-08 on a normal, a quiet, and a closed day."""
+    html = page(day_dir, tmp_path)
+    headings = re.findall(r"<h2>(.*?)</h2>", html)
+    assert headings == ["Act today", "Today's schedule", "Since yesterday"]
+
+
+def test_each_item_link_is_the_base_url_plus_the_id(tmp_path: Path) -> None:
+    html = page(BUSY, tmp_path)
+    links = re.findall(r'<a href="([^"]+)">Open in', html)
+    expected = []
+    for key in key_of(BUSY).act_today:
+        source, ident = key.split(":", 1)
+        expected.append(ENV[f"CITEBRIEF_LINK_BASE_{source.upper()}"] + ident)
+    assert sorted(links) == sorted(expected)
+
+
+def test_the_page_has_no_control_that_sends_or_changes_anything(tmp_path: Path) -> None:
+    """REQ-20: no form, no POST, no button, no script, no input."""
+    for day_dir in (BUSY, QUIET, CLOSED, MISSING):
+        html = page(day_dir, tmp_path).lower()
+        for tag in ("<form", "<button", "<script", "<input", "<select", "<textarea", "method="):
+            assert tag not in html
+    index = (tmp_path / "index.html").read_text(encoding="utf-8").lower()
+    assert "<form" not in index and "<script" not in index
+
+
+def test_model_text_with_html_is_shown_as_text(tmp_path: Path) -> None:
+    """REQ-21: planted HTML in a sentence shows as plain characters."""
+    day = compute_day(BUSY, key_of(BUSY).date, SETTINGS)
+    planted = '<script>alert("x")</script><b>bold</b>'
+    reply = {"items": [{"item": r.key, "text": planted} for r in day.ranking.act_today]}
+    outcome = write_checked(day.ranking.act_today, day.clock, FakeProvider([reply]))
+    html = render_brief(build_record(day, SETTINGS, ModelSettings(), outcome), day)
+    assert "<script>" not in html and "<b>bold" not in html
+    assert "&lt;script&gt;alert(&#34;x&#34;)&lt;/script&gt;&lt;b&gt;bold&lt;/b&gt;" in html
+
+
+def test_warnings_name_the_missing_source_and_its_counts_are_not_zero(tmp_path: Path) -> None:
+    html = page(MISSING, tmp_path)
+    missing = key_of(MISSING).missing_sources[0]
+    name = {"citedesk": "Citedesk", "citebook": "Citebook", "citetally": "Citetally"}[missing]
+    assert f"<li>{name} data is missing.</li>" in html
+    assert f"{name} data is missing.</li>" in html.split("Since yesterday")[1]
+
+
+def test_the_quiet_day_text_comes_from_code(tmp_path: Path) -> None:
+    assert "<p>Nothing needs action today</p>" in page(QUIET, tmp_path)
+
+
+def test_print_style_hides_navigation_and_prints_link_targets() -> None:
+    """REQ-22: the print rules are in the page's style sheet."""
+    css = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
+    printed = css.split("@media print", 1)[1]
+    assert "nav, .demo { display: none; }" in printed
+    assert 'a[href]::after { content: " (" attr(href) ")"' in printed
+    assert "color: #000" in printed
+
+
+def test_the_index_lists_every_brief_newest_first(tmp_path: Path) -> None:
+    """REQ-27: a past brief is chosen by its date."""
+    for day_dir in (QUIET, BUSY):
+        build(day_dir, tmp_path, no_model=True, env=ENV)
+    files = re.findall(r'<a href="([^"]+)">', render_index(tmp_path))
+    dates = sorted((key_of(QUIET).date, key_of(BUSY).date), reverse=True)
+    assert files == [f"{d.isoformat()}.html" for d in dates]
+    assert all((tmp_path / f).exists() for f in files)
+
+
+# --- REQ-28: contrast of each text color on its background (WCAG 2 formula) ---
+
+PAIRS = [
+    ("text", "page"),
+    ("muted", "page"),
+    ("link", "page"),
+    ("safety-text", "page"),
+    ("safety-text", "safety-bg"),
+    ("money-text", "money-bg"),
+    ("deadline-text", "deadline-bg"),
+    ("warn-text", "warn-bg"),
+]
+
+
+def luminance(hex_color: str) -> float:
+    channels = [int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def test_every_color_pair_has_a_contrast_of_4_5_or_more() -> None:
+    css = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
+    colors = dict(re.findall(r"--([\w-]+): (#[0-9a-f]{6});", css))
+    for fg, bg in PAIRS:
+        light, dark = sorted((luminance(colors[fg]), luminance(colors[bg])), reverse=True)
+        ratio = (light + 0.05) / (dark + 0.05)
+        assert ratio >= 4.5, f"{fg} on {bg}: {ratio:.2f}"
+
+
+def test_focus_is_visible_and_the_page_fits_a_phone() -> None:
+    css = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
+    assert "a:focus-visible { outline: 3px solid" in css
+    assert ".table-box { overflow-x: auto; }" in css
+    html = (TEMPLATES / "brief.html.j2").read_text(encoding="utf-8")
+    assert 'name="viewport" content="width=device-width' in html and '<html lang="en">' in html

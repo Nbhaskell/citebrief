@@ -14,6 +14,7 @@ from citebrief.config import ConfigError, ModelSettings, Settings, load_env
 from citebrief.pipeline import Outcome, write_checked
 from citebrief.providers import build_provider
 from citebrief.record import BriefRecord, build_record
+from citebrief.render import render_brief, render_index
 from citebrief.score import report_markdown, score_day
 from citebrief.template import item_sentence
 from citebrief.writer import PROMPT_VERSION
@@ -36,6 +37,9 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{record.brief_date.isoformat()}.json"
     path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    page = path.with_suffix(".html")
+    page.write_text(render_brief(record, day), encoding="utf-8", newline="\n")
+    (out_dir / "index.html").write_text(render_index(out_dir), encoding="utf-8", newline="\n")
     return path
 
 

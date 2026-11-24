@@ -201,9 +201,21 @@ Both come from code. Tuning used the development set only.
   baseline 1 pass. The targets are judged on the local runs, and every pass is reported.
 - The sealed-set author gets copies of the schemas, the business calendar, the invented names, and two documents
   (requirements and backend schema) in a folder outside this repository, and never opens the repository.
-- Until E8 renders the page, the page word count is an estimate: the prose words plus the schedule fields.
+- The page word count is every visible word of the rendered page (from E8 on; an estimate before it).
 
 ### D-028. The sealed run waits for E8 and the hosted check
 The sealed set is run once (BRIEF-62), after E8 renders the page and after the live hosted check (BRIEF-44). The run
 then covers the page that ships, uses the real page word count, and includes the declared hosted pass. Until then,
 the code may change freely; at the run, the code is frozen at a named commit (docs/EVAL_PLAN.md Section 6).
+
+### D-029. Page details that the TRD does not cover
+- Jinja2 3.1.6 and MarkupSafe 3.0.4 (both BSD-3-Clause, no copyleft) are exact pins in `requirements.txt`.
+- The CSS (screen and print rules in one file) is put inside each page, so each brief is one file that opens and
+  prints on its own. The CSS is the one value marked safe; every other value is escaped (REQ-21).
+- No previous and next links: a page built today cannot know later dates. "All briefs" gives the choice of date.
+- When a source is missing, "Since yesterday" shows one line that says so in place of its counts, so a missing
+  source never shows as 0.
+- The accessibility check (BRIEF-69) on 2026-11-24: an automated contrast test of each color pair (all 4.5:1 or
+  more), a 360 px check in a browser (no horizontal page scroll), and a keyboard check (Tab reaches each link, with a
+  3 px focus outline). The one-page print check (REQ-26) is from the page height: a normal development day is about
+  half an A4 page on screen.
