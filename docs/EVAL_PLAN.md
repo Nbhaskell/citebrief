@@ -58,7 +58,11 @@ targets are judged on the local runs; every pass is reported, not the best one.
 - `tools/check_sets.py` checks the counts (counts only, no content), and `python -m tools.hash_set <folder>` gives
   its SHA-256. The hash is committed in this file before the run.
 
-Sealed set hash: *not yet made*.
+Sealed set hash (2026-11-24, `python -m tools.hash_set`, 20 days from 2027-01-04 to 2027-01-23):
+`c270cce7e5f9204ef424f91900a75374bc78fe2e3b60d9f61e8102b786a2bc7e`. Before the hash, `tools/check_sets.py` found item
+keys with no source record and business names outside the allowed lists. Both were fixed in the set's own folder,
+with `business_names.json` added to its inputs, and the check then passed. Neither the check nor the fix exposed the set's
+content to this repository.
 
 ## 6. Rules for the sealed run
 

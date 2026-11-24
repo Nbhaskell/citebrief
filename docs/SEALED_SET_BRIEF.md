@@ -18,6 +18,7 @@ first. Your set tests whether it does this correctly on days it has never seen.
 | `schemas/answer_key.schema.json` | The exact format of each answer key |
 | `kestrel_hollow.json` | Office hours and closed dates |
 | `names.json` | The invented names you may use |
+| `business_names.json` | The service areas, services, and vendors you may use (added after the first check) |
 | `REQUIREMENTS.md` | Section 4 holds every rule that decides "Act today"; Section 3 the brief layout |
 | `BACKEND_SCHEMA.md` | What each status and flag means in each source |
 
