@@ -13,8 +13,11 @@ from citebrief.compute import compute_day
 from citebrief.config import ConfigError, ModelSettings, Settings, load_env
 from citebrief.pipeline import Outcome, write_checked
 from citebrief.providers import build_provider
-from citebrief.record import build_record
+from citebrief.record import BriefRecord, build_record
+from citebrief.score import report_markdown, score_day
 from citebrief.template import item_sentence
+from citebrief.writer import PROMPT_VERSION
+from tools.hash_set import hash_set
 
 
 def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) -> Path:
@@ -36,6 +39,35 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     return path
 
 
+def evaluate(set_dir: Path, name: str, *, passes: int, no_model: bool, env: dict[str, str]) -> Path:
+    """Build every day of a set `passes` times into eval/runs/, score it, write the report."""
+    days = sorted(d for d in set_dir.iterdir() if d.is_dir())
+    scores = []
+    for n in range(1, passes + 1):
+        out = Path("eval/runs") / name / f"pass-{n}"
+        for day_dir in days:
+            path = build(day_dir, out, no_model=no_model, env=env)
+            record = BriefRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            scores.append(score_day(day_dir, record))
+    model_settings = ModelSettings.from_env(env)
+    header = [
+        ("Set", f"`{set_dir.as_posix()}` ({len(days)} days), SHA-256 `{hash_set(set_dir)}`"),
+        ("Passes", str(passes)),
+        (
+            "Model",
+            "none (template text)"
+            if no_model
+            else f"{model_settings.provider} `{model_settings.model}`",
+        ),
+        ("Prompt version", PROMPT_VERSION),
+        ("Run date", dt.date.today().isoformat()),
+    ]
+    report = Path("eval/reports") / f"{name}.md"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(report_markdown(f"Evaluation: {name}", header, scores), encoding="utf-8")
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="citebrief")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -43,8 +75,19 @@ def main(argv: list[str] | None = None) -> int:
     build_cmd.add_argument("--day", type=Path, required=True)
     build_cmd.add_argument("--out", type=Path, default=Path("out/briefs"))
     build_cmd.add_argument("--no-model", action="store_true")
+    eval_cmd = commands.add_parser("eval", help="build, score, and report a whole set")
+    eval_cmd.add_argument("--set", type=Path, required=True, dest="set_dir")
+    eval_cmd.add_argument("--name", required=True, help="the run and report name")
+    eval_cmd.add_argument("--passes", type=int, default=1)
+    eval_cmd.add_argument("--no-model", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command == "eval":
+            report = evaluate(
+                args.set_dir, args.name, passes=args.passes, no_model=args.no_model, env=load_env()
+            )
+            print(report)
+            return 0
         path = build(args.day, args.out, no_model=args.no_model, env=load_env())
     except ConfigError as exc:
         print(f"CONFIG_ERROR: {exc}", file=sys.stderr)

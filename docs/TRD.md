@@ -85,6 +85,7 @@ citebrief/
     record.py            the JSON record of each brief (REQ-18)
     render.py            HTML page
     pipeline.py          runs the stages in order; retry and fallback
+    score.py             scoring against the answer keys (REQ-24)
     log.py               structured log helper (IDs and codes only)
   prompts/               brief_v1.md, brief_v2.md, ... (one file per prompt version)
   templates/             brief.html.j2, index.html.j2, brief.css, print.css
@@ -97,7 +98,6 @@ citebrief/
     sets/dev/            development days and answer keys
     reports/             evaluation results (tracked)
     runs/                briefs built by the evaluation (git-ignored)
-    score.py             scoring against the answer keys
   tools/
     snapshot_sources.py  read-only snapshot of each sister database (and the Citetally CSV) into fixtures/snapshots/
     extract_business.py  write fixtures/business/kestrel_hollow.json from citedesk/universe/facts.json
@@ -286,12 +286,12 @@ All model calls go through `ModelProvider`. Tests use `FakeProvider`, which retu
 |---|---|
 | `python -m citebrief build --day eval/sets/dev/2026-12-01` | Build one brief into `out/briefs/` |
 | `python -m citebrief build --day ... --no-model` | Build the template-only brief (E4 baseline) |
-| `python -m citebrief eval --set dev --provider ollama --passes 1` | Build and score every day in a set into `eval/runs/` |
+| `python -m citebrief eval --set eval/sets/dev --name dev-ollama --passes 1 [--no-model]` | Build and score every day of a set into `eval/runs/<name>/`, and write `eval/reports/<name>.md`; the provider comes from `CITEBRIEF_MODEL_PROVIDER` |
 | `python tools/generate_days.py --set dev --seed 1` | Write the development days and answer keys |
 | `python tools/snapshot_sources.py` | Write read-only snapshots into `fixtures/snapshots/` |
 | `python tools/extract_business.py` | Write `fixtures/business/kestrel_hollow.json` |
 | `python tools/export_schemas.py` | Write `schemas/` from the contract models |
-| `python tools/hash_set.py <folder>` | Print the SHA-256 of a set |
+| `python -m tools.hash_set <folder>` | Print the SHA-256 of a set |
 
 There is no HTTP server. The owner opens `out/briefs/index.html` in a browser.
 
@@ -361,7 +361,7 @@ and the duration of each stage. The evaluation reads these records.
 - A separate Claude session writes the sealed set without access to the code or prompts. The set stays outside this
   repository until its run. Its hash from `tools/hash_set.py` is committed before the run. The sealed set runs once,
   with the number of passes declared first (E7).
-- `eval/score.py` reports each charter Section 5 metric against its target, and the extra measurements in REQ-24.
+- `citebrief/score.py` reports each charter Section 5 metric against its target, and the extra measurements in REQ-24.
 - The local and hosted comparison uses the same development set with `--provider ollama` and `--provider hosted`.
 - Conventions: a held-out set, a declared number of passes, and known-bad checks (wrong sentences that the checks must
   stop).

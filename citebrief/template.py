@@ -6,9 +6,11 @@ model sentence that fails its checks twice (D-013), so it uses only values that 
 
 from collections.abc import Sequence
 
+from citebrief.compute import SinceYesterday
 from citebrief.contracts.citebook import Booking, StaffAction
 from citebrief.items import BriefItem
 from citebrief.rules import Hit
+from citebrief.writer import format_money
 
 GAS_CO_LINE = "Gas or CO report: confirm that the customer was told to call 911."  # S2
 NOTHING_NEEDS_ACTION = "Nothing needs action today"  # REQ-16
@@ -66,3 +68,20 @@ def item_sentence(item: BriefItem, hit: Hit) -> str:
     if isinstance(record, StaffAction):
         return f"Staff action {ident} {when}: check it in Citebook."
     return f"Item {ident}: check it in {SOURCE_NAMES[item.source]}."
+
+
+def _count(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+def since_lines(since: SinceYesterday) -> list[str]:
+    """The "Since yesterday" lines (REQ-11): counts and totals from code, then fixed lines."""
+    lines = [
+        _count(since.new_inquiries, "new inquiry", "new inquiries"),
+        _count(since.new_bookings, "new booking", "new bookings"),
+        _count(since.cancellations, "cancellation", "cancellations"),
+        _count(since.expired_holds, "expired hold", "expired holds"),
+        _count(since.invoices_received, "invoice received", "invoices received")
+        + f", total {format_money(since.invoices_total_cents)}",
+    ]
+    return lines + [instruction_text_line(key) for key in since.instruction_text]
