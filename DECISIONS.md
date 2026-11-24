@@ -202,3 +202,8 @@ Both come from code. Tuning used the development set only.
 - The sealed-set author gets copies of the schemas, the business calendar, the invented names, and two documents
   (requirements and backend schema) in a folder outside this repository, and never opens the repository.
 - Until E8 renders the page, the page word count is an estimate: the prose words plus the schedule fields.
+
+### D-028. The sealed run waits for E8 and the hosted check
+The sealed set is run once (BRIEF-62), after E8 renders the page and after the live hosted check (BRIEF-44). The run
+then covers the page that ships, uses the real page word count, and includes the declared hosted pass. Until then,
+the code may change freely; at the run, the code is frozen at a named commit (docs/EVAL_PLAN.md Section 6).
