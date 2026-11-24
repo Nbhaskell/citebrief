@@ -11,26 +11,25 @@ from pathlib import Path
 
 from citebrief.compute import compute_day
 from citebrief.config import ConfigError, ModelSettings, Settings, load_env
-from citebrief.providers import ModelError, build_provider
+from citebrief.pipeline import Outcome, write_checked
+from citebrief.providers import build_provider
 from citebrief.record import build_record
-from citebrief.writer import Written, write
+from citebrief.template import item_sentence
 
 
 def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) -> Path:
     settings = Settings.from_env(env)
     model_settings = ModelSettings.from_env(env)
     day = compute_day(day_dir, dt.date.fromisoformat(day_dir.name), settings)
-    written: Written | None = None
-    error: str | None = None
-    if day.ranking.act_today and not no_model:  # quiet day text comes from code (REQ-16)
+    ranked = day.ranking.act_today
+    if ranked and not no_model:  # quiet-day text comes from code (REQ-16)
         provider = build_provider(
             model_settings.provider, model_settings.model, model_settings.ollama_url, env
         )
-        try:
-            written = write(day.ranking.act_today, day.clock.as_of, provider)
-        except ModelError as exc:
-            error = type(exc).__name__
-    record = build_record(day, settings, model_settings, written, error)
+        outcome = write_checked(ranked, day.clock, provider)
+    else:  # the no-model brief (E4 baseline): template text, no warning
+        outcome = Outcome({r.key: item_sentence(r.item, r.hit) for r in ranked})
+    record = build_record(day, settings, model_settings, outcome)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{record.brief_date.isoformat()}.json"
     path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")

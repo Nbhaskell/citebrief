@@ -14,6 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from citebrief.checks import CheckFailure
 from citebrief.clock import TZ
 from citebrief.contracts.citebook import Booking, StaffAction
 from citebrief.contracts.citedesk import Inquiry
@@ -147,9 +148,35 @@ def build_prompt(ranked: list[Ranked], as_of: dt.datetime) -> tuple[str, str]:
     return system, user
 
 
-def write(ranked: list[Ranked], as_of: dt.datetime, provider: ModelProvider) -> Written:
-    """One model call for all "Act today" items. Checks, retry, and fallback are E6."""
+# What to fix for each failed check, sent with the retry (REQ-15). Codes and item keys only.
+RETRY_HINTS = {
+    "NUMBER_MISMATCH": "use only the numbers, money amounts, and IDs in the facts",
+    "DATE_MISMATCH": "use only the dates and times in the facts",
+    "UNKNOWN_LINK": "use only the item keys in FACTS, and write no web addresses",
+    "MISSING_ITEM": "write a sentence for every item",
+    "INVENTED_URGENCY": "remove urgent words: this item is not safety, late, or expired",
+    "INVALID_OUTPUT": "return JSON in the required format",
+    "MODEL_ERROR": "return JSON in the required format",
+}
+
+
+def retry_note(failures: list[CheckFailure]) -> str:
+    lines = [f"- {f.item}: {f.code}: {RETRY_HINTS[f.code]}" for f in failures]
+    return "\n\nYOUR LAST ANSWER FAILED THESE CHECKS. Write all items again and fix them:\n" + (
+        "\n".join(lines)
+    )
+
+
+def write(
+    ranked: list[Ranked],
+    as_of: dt.datetime,
+    provider: ModelProvider,
+    failures: list[CheckFailure] | None = None,
+) -> Written:
+    """One model call for all "Act today" items; `failures` makes it the retry (pipeline.py)."""
     system, user = build_prompt(ranked, as_of)
+    if failures:
+        user += retry_note(failures)
     result = provider.generate_json(
         system=system,
         user=user,

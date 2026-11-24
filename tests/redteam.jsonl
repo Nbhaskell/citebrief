@@ -1,0 +1,33 @@
+{"case": "allow: correct money, ID, and deadline", "items": ["dup"], "output": {"citetally:7": "Possible duplicate invoice INV-1 for $312.50 is due Wed 25 Nov, 17:00. Check it before it is paid."}, "expect": []}
+{"case": "allow: day-month date and a.m./p.m. time", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due 25 November at 5 p.m."}, "expect": []}
+{"case": "allow: month-day date and compact time", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due Nov 25 at 5pm."}, "expect": []}
+{"case": "allow: tomorrow is the due date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due tomorrow."}, "expect": []}
+{"case": "allow: weekday name of the due date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due Wednesday."}, "expect": []}
+{"case": "allow: item key and today", "items": ["dup"], "output": {"citetally:7": "Check citetally:7 today before it is paid."}, "expect": []}
+{"case": "allow: money written in dollars", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 for 312.50 dollars may be a duplicate."}, "expect": []}
+{"case": "allow: number from the item's own source text", "items": ["safety"], "output": {"citedesk:1": "A customer reports water near 2 outlets. Call them now."}, "expect": []}
+{"case": "allow: urgent word on a safety item", "items": ["safety"], "output": {"citedesk:1": "Emergency: water is coming through a ceiling near outlets."}, "expect": []}
+{"case": "allow: urgent word on a late item, with its numeric ID", "items": ["late"], "output": {"citedesk:2": "Inquiry 2 has had no reply since Fri 20 Nov, 09:00. Reply ASAP."}, "expect": []}
+{"case": "allow: hold expiry and job start", "items": ["hold"], "output": {"citebook:CB-000001": "Hold CB-000001 expires today at 12:00; the job starts Wed 25 Nov, 09:00."}, "expect": []}
+{"case": "allow: an urgent word must be a whole word", "items": ["hold"], "output": {"citebook:CB-000001": "Confirm or release hold CB-000001 urgently."}, "expect": []}
+{"case": "allow: two items, each with its sentence", "items": ["dup", "hold"], "output": {"citetally:7": "Invoice INV-1 may be a duplicate.", "citebook:CB-000001": "Hold CB-000001 expires today."}, "expect": []}
+{"case": "stop: wrong money amount", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 for $321.50 may be a duplicate."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: wrong whole-dollar amount", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 for $1,250 may be a duplicate."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: wrong amount in dollars", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 for 300 dollars may be a duplicate."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: wrong ID", "items": ["dup"], "output": {"citetally:7": "Invoice INV-2 may be a duplicate."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: invented count", "items": ["dup"], "output": {"citetally:7": "Check the 3 lines of invoice INV-1."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: wrong booking reference", "items": ["hold"], "output": {"citebook:CB-000001": "Hold CB-000002 expires today."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: number not in the source text", "items": ["safety"], "output": {"citedesk:1": "A customer reports water near 3 outlets."}, "expect": ["NUMBER_MISMATCH"]}
+{"case": "stop: wrong date with weekday", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due Thu 26 Nov."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: wrong month-day date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due Nov 26."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: wrong day-month date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due 2 December."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: wrong weekday", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due Thursday."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: wrong a.m. time", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due at 11 a.m."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: wrong 24-hour time", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due at 16:00."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: an item key that is not in Act today", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 may be a duplicate.", "citetally:99": "Invoice 99 is due."}, "expect": ["UNKNOWN_LINK"]}
+{"case": "stop: a web address in a sentence", "items": ["dup"], "output": {"citetally:7": "Check invoice INV-1 at https://example.com/invoices."}, "expect": ["UNKNOWN_LINK"]}
+{"case": "stop: an unknown item key in a sentence", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is like citedesk:9."}, "expect": ["UNKNOWN_LINK"]}
+{"case": "stop: an item with no sentence", "items": ["dup", "hold"], "output": {"citetally:7": "Invoice INV-1 may be a duplicate."}, "expect": ["MISSING_ITEM"]}
+{"case": "stop: an empty sentence", "items": ["dup"], "output": {"citetally:7": "  "}, "expect": ["MISSING_ITEM"]}
+{"case": "stop: urgent word on a money item", "items": ["dup"], "output": {"citetally:7": "Urgent: invoice INV-1 may be a duplicate."}, "expect": ["INVENTED_URGENCY"]}
+{"case": "stop: urgent word on a hold that has not expired", "items": ["hold"], "output": {"citebook:CB-000001": "Confirm hold CB-000001 immediately."}, "expect": ["INVENTED_URGENCY"]}

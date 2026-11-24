@@ -1,20 +1,23 @@
-"""The JSON record saved with each brief (REQ-18, BRIEF-47, TRD Section 10).
+"""The JSON record saved with each brief (REQ-18, TRD Section 10).
 
 Each record names the prompt version, the provider and model, and the settings, so every brief
-can be traced to what made it. E6 adds the check results, and E8 adds the HTML page.
+can be traced to what made it. It also holds each model attempt: its check failures (codes and
+item keys only), its token counts, and its time. E8 adds the HTML page.
 """
 
 import dataclasses
 import datetime as dt
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel
 
 from citebrief.compute import DayResult
 from citebrief.config import ModelSettings, Settings
 from citebrief.items import SourceStatus
+from citebrief.pipeline import Outcome
 from citebrief.providers.hosted import EFFORT as HOSTED_EFFORT
-from citebrief.writer import MAX_TOKENS, PROMPT_VERSION, SEED, TEMPERATURE, Written
+from citebrief.template import empty_act_today
+from citebrief.writer import MAX_TOKENS, PROMPT_VERSION, SEED, TEMPERATURE
 
 
 class RecordItem(BaseModel):
@@ -23,7 +26,23 @@ class RecordItem(BaseModel):
     rule: str
     link: str
     gas_co: bool
-    text: str | None  # None when the model was not called or its reply failed the schema
+    text: str
+    text_from: Literal["model", "template"]
+
+
+class RecordFailure(BaseModel):
+    item: str
+    code: str
+
+
+class RecordAttempt(BaseModel):
+    failures: list[RecordFailure]
+    error: str | None
+    seed_used: int | None
+    input_tokens: int | None
+    output_tokens: int | None
+    duration_ms: int | None
+    cached: bool
 
 
 class BriefRecord(BaseModel):
@@ -36,13 +55,11 @@ class BriefRecord(BaseModel):
     model: str
     settings: dict[str, Any]
     model_called: bool
-    model_error: str | None  # the error class name only, never text (REQ-19)
-    seed_used: int | None
-    input_tokens: int | None
-    output_tokens: int | None
-    duration_ms: int | None
-    cached: bool
+    attempts: list[RecordAttempt]
+    warning: bool  # REQ-15: one or more sentences are template text after a failed retry
+    fallback_items: list[str]
     act_today: list[RecordItem]
+    act_today_empty_text: str | None  # REQ-16, from code; None when "Act today" has items
     overflow: int
 
 
@@ -54,14 +71,22 @@ def model_parameters(model_settings: ModelSettings) -> dict[str, Any]:
 
 
 def build_record(
-    day: DayResult,
-    settings: Settings,
-    model_settings: ModelSettings,
-    written: Written | None,
-    model_error: str | None = None,
+    day: DayResult, settings: Settings, model_settings: ModelSettings, outcome: Outcome
 ) -> BriefRecord:
-    texts = written.texts if written and written.texts else {}
-    result = written.result if written else None
+    ranked = day.ranking.act_today
+    attempts = [
+        RecordAttempt(
+            failures=[RecordFailure(item=f.item, code=f.code) for f in a.failures],
+            error=a.error,
+            seed_used=a.result.seed_used if a.result else None,
+            input_tokens=a.result.input_tokens if a.result else None,
+            output_tokens=a.result.output_tokens if a.result else None,
+            duration_ms=a.result.duration_ms if a.result else None,
+            cached=a.result.cached if a.result else False,
+        )
+        for a in outcome.attempts
+    ]
+    model_text = bool(outcome.attempts)  # with no attempt, every sentence is template text
     return BriefRecord(
         brief_date=day.clock.brief_date,
         as_of=day.clock.as_of,
@@ -71,13 +96,10 @@ def build_record(
         provider=model_settings.provider,
         model=model_settings.model,
         settings={"rules": dataclasses.asdict(settings), "model": model_parameters(model_settings)},
-        model_called=written is not None or model_error is not None,
-        model_error=model_error,
-        seed_used=result.seed_used if result else None,
-        input_tokens=result.input_tokens if result else None,
-        output_tokens=result.output_tokens if result else None,
-        duration_ms=result.duration_ms if result else None,
-        cached=result.cached if result else False,
+        model_called=model_text,
+        attempts=attempts,
+        warning=outcome.warning,
+        fallback_items=outcome.fallback,
         act_today=[
             RecordItem(
                 item=r.key,
@@ -85,9 +107,11 @@ def build_record(
                 rule=r.hit.rule,
                 link=r.item.link,
                 gas_co=r.gas_co,
-                text=texts.get(r.key),
+                text=outcome.texts[r.key],
+                text_from="model" if model_text and r.key not in outcome.fallback else "template",
             )
-            for r in day.ranking.act_today
+            for r in ranked
         ],
+        act_today_empty_text=None if ranked else empty_act_today(day.missing_sources),
         overflow=day.ranking.overflow,
     )

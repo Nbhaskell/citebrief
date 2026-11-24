@@ -177,3 +177,18 @@ A trial of prompt v1 on development days gave sentences that missed the point of
 today was described by its job time) and that gave a passed time as a deadline. The user message now starts with
 `NOW:` (the as-of time), and each item's facts carry a plain-words `reason` for its rule in place of the rule ID.
 Both come from code. Tuning used the development set only.
+
+### D-026. Check details that TRD Section 4.5 does not cover
+- The values an item allows: its money amount, its IDs (item ID, booking reference, invoice number), the dates and
+  times of its record and deadline, the numbers in its own source text (for example "2 outlets"), and the brief date
+  ("today"). An item ID that is a plain number (Citetally) is an allowed number.
+- A date without a year is read as the nearest date with that month and day. A bare weekday must be a full name, and
+  the month May must start with a capital, because "sat", "wed", and "may" are also words.
+- A date and a time are checked one by one, not as a pair. This can allow a real date joined to another real time of
+  the same item; E7 measures whether this happens.
+- A sentence that passes on either attempt is kept; only an item that fails both attempts gets template text. A model
+  error counts as a failed attempt for every item.
+- The template sentence names the item ID and no other value, so it always passes the checks. A test proves this on
+  every development day.
+- A trial on the 30 development days with `qwen3:8b`: 21 sentences, all passed on the first attempt. The checks prove
+  that values are correct, not that the advice is useful; E7 measures usefulness.

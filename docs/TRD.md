@@ -79,7 +79,7 @@ citebrief/
       order.py           O1, O2, O3, O4
     template.py          every fixed text, and the no-model sentence for each item
     writer.py            prompt builder (data blocks) and model call
-    checks/              one module per check, pure functions
+    checks/              the five checks, one pure function each (__init__.py)
       values.py          parse numbers, money, dates, and times into typed values
     providers/           ModelProvider, OllamaProvider, HostedProvider, FakeProvider
     record.py            the JSON record of each brief (REQ-18)
@@ -193,7 +193,9 @@ values of its own item.
 | `MISSING_ITEM` | Each "Act today" item has a sentence. |
 | `INVENTED_URGENCY` | An urgent word ("urgent", "emergency", "immediately", "asap"; whole words, any case) is only on a safety, late, or expired item. |
 
-- On any failure: one retry, with the failure codes added to the prompt (REQ-15).
+- A reply that fails the schema (`INVALID_OUTPUT`) or a model error (`MODEL_ERROR`) fails every item.
+- On any failure: one retry, with the item keys, failure codes, and a fix hint added to the prompt; never the failed
+  sentence (REQ-15). A sentence that passes on either attempt is kept (D-026).
 - On a second failure: each failed item gets its template sentence, and the record sets `warning=true`. The page shows
   the banner.
 - Each value format above has cases in `tests/redteam.jsonl`.
@@ -223,7 +225,8 @@ values of its own item.
 | "Closed today" | REQ-10 |
 | "Possible instruction text in <item>; check it in the source tool before replying." | REQ-11 |
 | "Nothing needs action today" | REQ-16 |
-| "Nothing urgent in the sources that loaded. <Source> data is missing." | REQ-16 |
+| "Nothing urgent in the sources that loaded. <Source> data is missing." (two sources: "Citebook and Citetally data is missing.") | REQ-16 |
+| "Some sentences failed the checks and show fixed text. Check those items in the source tools." | REQ-15 |
 | The no-model sentence for each item kind | REQ-15, E4 baseline |
 
 ## 5. Interfaces

@@ -9,6 +9,7 @@ import pytest
 from citebrief.__main__ import build
 from citebrief.compute import compute_day
 from citebrief.config import ModelSettings
+from citebrief.pipeline import write_checked
 from citebrief.providers import FakeProvider
 from citebrief.record import build_record
 from citebrief.rules.order import rank
@@ -77,9 +78,8 @@ def test_the_record_names_prompt_model_and_settings() -> None:
     day = compute_day(day_dir, key_of(day_dir).date, SETTINGS)
     keys = [r.key for r in day.ranking.act_today]
     fake = FakeProvider([{"items": [{"item": k, "text": "Do it."} for k in keys]}])
-    record = build_record(
-        day, SETTINGS, ModelSettings(), write(day.ranking.act_today, day.clock.as_of, fake)
-    )
+    outcome = write_checked(day.ranking.act_today, day.clock, fake)
+    record = build_record(day, SETTINGS, ModelSettings(), outcome)
     assert record.prompt_version == "brief_v1"
     assert (record.provider, record.model) == ("ollama", "qwen3:8b")
     assert record.settings["rules"]["outlier_cents"] == 25000
@@ -90,6 +90,8 @@ def test_the_record_names_prompt_model_and_settings() -> None:
         "think": False,
     }
     assert [i.text for i in record.act_today] == ["Do it."] * len(keys)
+    assert {i.text_from for i in record.act_today} == {"model"} and not record.warning
+    assert len(record.attempts) == 1 and record.attempts[0].failures == []
     assert all(i.link.endswith(i.item.split(":")[1]) for i in record.act_today)
 
 
@@ -100,12 +102,18 @@ def test_build_writes_the_record_and_skips_the_model_when_told(tmp_path: Path, q
     path = build(day_dir, tmp_path, no_model=True, env=env)
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert saved["model_called"] is False and saved["prompt_version"] == "brief_v1"
-    assert saved["quiet"] is quiet
+    assert saved["quiet"] is quiet and saved["warning"] is False
+    if quiet:  # REQ-16: the quiet-day text comes from code
+        assert saved["act_today_empty_text"] == "Nothing needs action today"
+    else:  # the no-model brief uses the template sentences
+        assert {i["text_from"] for i in saved["act_today"]} == {"template"}
 
 
-def test_a_model_error_is_recorded_by_class_name_only(tmp_path: Path) -> None:
+def test_a_model_error_gives_template_text_and_the_warning(tmp_path: Path) -> None:
     day_dir = next(d for d in DAYS if not key_of(d).quiet)
     env = {f"CITEBRIEF_LINK_BASE_{s}": "x/" for s in ("CITEDESK", "CITEBOOK", "CITETALLY")}
     env["CITEBRIEF_MODEL_PROVIDER"] = "fake"  # an empty fake queue raises ModelError
     saved = json.loads(build(day_dir, tmp_path, no_model=False, env=env).read_text("utf-8"))
-    assert saved["model_called"] is True and saved["model_error"] == "ModelError"
+    assert [a["error"] for a in saved["attempts"]] == ["ModelError", "ModelError"]
+    assert saved["warning"] is True
+    assert saved["fallback_items"] == [i["item"] for i in saved["act_today"]]
