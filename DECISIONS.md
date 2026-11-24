@@ -192,3 +192,13 @@ Both come from code. Tuning used the development set only.
   every development day.
 - A trial on the 30 development days with `qwen3:8b`: 21 sentences, all passed on the first attempt. The checks prove
   that values are correct, not that the advice is useful; E7 measures usefulness.
+
+### D-027. Evaluation details (docs/EVAL_PLAN.md)
+- Scoring reads the saved record and a fresh no-model computation of the same day, with the record's own rule
+  settings. It is in `citebrief/score.py`, with the code it scores, so that mypy and the tests cover it.
+- The answer key lists "Act today" after the limit of 5. An item left out by the limit is not a miss.
+- Passes are declared before the sealed run: the local model 3 passes, the hosted model 1 pass, the no-model
+  baseline 1 pass. The targets are judged on the local runs, and every pass is reported.
+- The sealed-set author gets copies of the schemas, the business calendar, the invented names, and two documents
+  (requirements and backend schema) in a folder outside this repository, and never opens the repository.
+- Until E8 renders the page, the page word count is an estimate: the prose words plus the schedule fields.
