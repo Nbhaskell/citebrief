@@ -159,3 +159,21 @@ booking. The rule text does not change.
 `AMOUNT_OUTLIER` does not block approval in Citetally, so an approved invoice keeps its failed check. Without a
 filter, the same approved invoice would be in "Act today" every day. Rule M2 now skips handled entries, as M1 and M3
 do. This changes requirements v0.2 rule M2; the other rules do not change.
+
+### D-024. Hosted model: Claude Haiku 5.5, through the Anthropic Python SDK
+- Model `claude-haiku-5-5`, the lowest-price current Claude model: $0.10 per 1M input tokens and $0.50 per 1M output
+  tokens for prompts up to 100K tokens (Anthropic price list, checked on 2026-11-24). One brief uses about 800 input
+  and 130 output tokens, so the $10 limit (D-015) covers many full evaluation runs.
+- Client: the official `anthropic` package 2.13.0 (Apache-2.0). Its dependencies are permissive: anyio, h11,
+  docstring_parser, jiter, sniffio, truststore (MIT); httpx2, httpcore2, idna (BSD-3-Clause); opentelemetry-api
+  (Apache-2.0). No copyleft license. All are exact pins in `requirements.txt`.
+- The request uses structured output (a JSON schema) and effort `low`. The API (version 2026-10-21) rejects
+  `temperature` and has no seed, so the hosted provider sends neither and records `seed_used` as none.
+- Replies that pass the schema are cached in `data/cache/` (git-ignored), keyed by the SHA-256 of the request
+  (REQ-29). Hosted mode stops at startup without `CITEBRIEF_ALLOW_HOSTED=true` and an API key (REQ-17).
+
+### D-025. The model gets the time of the brief and a reason for each item
+A trial of prompt v1 on development days gave sentences that missed the point of an item (a hold that expires
+today was described by its job time) and that gave a passed time as a deadline. The user message now starts with
+`NOW:` (the as-of time), and each item's facts carry a plain-words `reason` for its rule in place of the rule ID.
+Both come from code. Tuning used the development set only.

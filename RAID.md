@@ -20,6 +20,7 @@ responsible for the item.
 | R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text | PM | Open |
 | R7 | The sister projects use different emergency lists (Citedesk counts electrical; Citebook counts uncontrolled leaks). The union rule can add false alarms. | Medium | Medium | Union of source flags so no flagged item is missed (D-008); measure false alarms per source in E7 | PM | Open |
 | R8 | The Atlassian connector uses the V1 endpoint, which Atlassian removes on 2027-03-01. | Low | Low | The project ends on 2027-01-10; move the connector to `https://mcp.atlassian.com/v2/mcp` if the board is used after that date | PM | Open |
+| R9 | The local model copies people's names from source text, and sometimes gives a passed date as "due by". The E6 checks do not look for names. | Medium | High | Prompt v1 forbids both (D-025); E7 measures them on the development set; a prompt change is a ticket with the label `prompt` | PM | Open |
 
 ## Assumptions
 

@@ -39,7 +39,7 @@ schedule" and "Since yesterday" come from code only.
 | HTML | Jinja2, `Environment(autoescape=True)` | Every value is escaped, whatever the template file extension (REQ-21) |
 | HTTP to Ollama | Python standard library (`urllib.request`) | One local JSON call; no extra dependency |
 | Model | Ollama, `qwen3:8b`, temperature 0, thinking off, behind `ModelProvider` | Local and free; same model as the sister projects |
-| Hosted model | Chosen in E5 from current prices (D-015), behind `ModelProvider` | Off by default |
+| Hosted model | Claude Haiku 5.5 through the `anthropic` package (D-024), behind `ModelProvider` | Off by default; lowest current price |
 | Tests | pytest | Unit tests need no model, GPU, or network |
 | Lint | ruff | Same as the sister projects |
 | Types | mypy, strict, with the pydantic plugin | Same as the sister projects; catches contract errors before tests run |
@@ -82,7 +82,8 @@ citebrief/
     checks/              one module per check, pure functions
       values.py          parse numbers, money, dates, and times into typed values
     providers/           ModelProvider, OllamaProvider, HostedProvider, FakeProvider
-    render.py            HTML page and JSON record
+    record.py            the JSON record of each brief (REQ-18)
+    render.py            HTML page
     pipeline.py          runs the stages in order; retry and fallback
     log.py               structured log helper (IDs and codes only)
   prompts/               brief_v1.md, brief_v2.md, ... (one file per prompt version)
@@ -154,8 +155,9 @@ of the stage before it. Only stage 4 calls a model.
 
 - Stage 4 runs only when "Act today" has one or more items. Otherwise `template.py` gives the REQ-16 text: "Nothing
   needs action today", or the missing-source text when a source is missing or broken.
-- Input to the model: the ranked "Act today" items as JSON facts. Source text that must go to the model goes only inside
-  data blocks (REQ-13):
+- Input to the model: a `NOW:` line with the as-of time, then the ranked "Act today" items as JSON facts. Code
+  formats every value a sentence may use, and gives a plain-words `reason` for each rule (D-025). Source text that
+  must go to the model goes only inside data blocks (REQ-13):
 
   ```
   <<<DATA item="citedesk:1042">>>
@@ -230,9 +232,10 @@ values of its own item.
 class ModelProvider(Protocol):
     name: str                         # "ollama", "hosted", or "fake"
     def generate_json(self, *, system: str, user: str, schema: type[BaseModel],
-                      temperature: float = 0.0, max_tokens: int = 1200,
+                      temperature: float = 0.0, max_tokens: int = 2000,
                       timeout_s: int = 120, seed: int | None = 0) -> "ModelResult": ...
-    # ModelResult: parsed model, raw text, input_tokens, output_tokens, duration_ms, seed_used
+    # ModelResult: parsed model, raw text, input_tokens, output_tokens, duration_ms, seed_used, cached
+    # The hosted provider sends no temperature or seed (D-024).
     # A provider that does not support a seed ignores it and returns seed_used=None.
 
 class BriefItem(BaseModel):
@@ -279,7 +282,6 @@ All model calls go through `ModelProvider`. Tests use `FakeProvider`, which retu
 | Command | Purpose |
 |---|---|
 | `python -m citebrief build --day eval/sets/dev/2026-12-01` | Build one brief into `out/briefs/` |
-| `python -m citebrief build --day ... --provider fake` | Build with `FakeProvider` (no model) |
 | `python -m citebrief build --day ... --no-model` | Build the template-only brief (E4 baseline) |
 | `python -m citebrief eval --set dev --provider ollama --passes 1` | Build and score every day in a set into `eval/runs/` |
 | `python tools/generate_days.py --set dev --seed 1` | Write the development days and answer keys |
@@ -302,6 +304,7 @@ the table says "none".
 | `CITEBRIEF_TEXT_MODEL` | `qwen3:8b` | Local model tag |
 | `CITEBRIEF_ALLOW_HOSTED` | `false` | Hosted mode switch |
 | `CITEBRIEF_HOSTED_API_KEY` | none | Hosted API key (E5) |
+| `CITEBRIEF_HOSTED_MODEL` | `claude-haiku-5-5` | Hosted model (D-024) |
 | `CITEBRIEF_REPLY_MINUTES_EMERGENCY` | `30` | A6, rule D1 |
 | `CITEBRIEF_REPLY_BUSINESS_DAYS` | `1` | A6, rule D2 |
 | `CITEBRIEF_OUTLIER_CENTS` | `25000` | A7, rule M2 |
@@ -386,4 +389,4 @@ shows the template sentence and the warning banner.
 
 - Q-01 to Q-04 in `docs/REQUIREMENTS.md` (data contracts, E2).
 - The page path and port of each sister web app, for the link bases (E3).
-- The hosted model and its client library (E5, D-015).
+- The hosted model and its client library: closed by D-024.
