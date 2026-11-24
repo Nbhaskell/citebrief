@@ -330,7 +330,7 @@ reads it exists.
 - No server, no form, and no outbound call except to Ollama on `127.0.0.1` or, when enabled, to the hosted provider.
 - `tools/check_personal_info.py` runs in CI. It fails on phone numbers outside 555-01xx, email addresses outside
   `example.com`, and names that are not in the invented-name lists.
-- The pre-commit hook runs the personal-data check and gitleaks on each commit. CI runs both on the full history. `pip-audit` runs in E9, and its result is recorded with the date.
+- The pre-commit hook runs the personal-data check and gitleaks on each commit. CI runs both on the full history. `pip-audit` runs in E9 as a tool, and its result is recorded with the date in `docs/COMPLIANCE.md`.
 
 ## 10. Observability
 

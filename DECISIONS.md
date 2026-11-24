@@ -219,3 +219,12 @@ the code may change freely; at the run, the code is frozen at a named commit (do
   more), a 360 px check in a browser (no horizontal page scroll), and a keyboard check (Tab reaches each link, with a
   3 px focus outline). The one-page print check (REQ-26) is from the page height: a normal development day is about
   half an A4 page on screen.
+
+### D-030. Compliance details (docs/COMPLIANCE.md)
+- `pip-audit` 2.10.1 (Apache-2.0) runs as a tool, not as a pinned dependency. One of its own dependencies, `certifi`,
+  is MPL-2.0 (file-level copyleft), as `pathspec` is (D-019); a tool that is not shipped does not change the
+  project's license. The audit result is recorded with its date.
+- The log helper writes any string that is not an ID or a code as `REDACTED`, rather than raising an error, so a log
+  line can never stop a brief and can never hold source text.
+- The hosted data-use terms are acceptable for synthetic data: no training by default, 30-day retention by default,
+  and the customer owns the outputs (read on 2026-11-24).
