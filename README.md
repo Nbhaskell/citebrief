@@ -77,6 +77,9 @@ py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
+If PowerShell says that running scripts is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy
+RemoteSigned` and try again. This changes the setting for the current window only.
+
 ```powershell
 pip install -r requirements-dev.txt
 ```
@@ -120,6 +123,8 @@ whole development set. [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) builds the thr
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requirements and ranking rules |
 | [docs/TRD.md](docs/TRD.md) | Architecture, pipeline, settings, tests |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | How to read the brief |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | The three demo days and the recording script |
+| [docs/GO_LIVE.md](docs/GO_LIVE.md) | Go-live checklist |
 | [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | Data sent to the hosted model, logs, dependency audit, pre-publish checklist |
 | [DECISIONS.md](DECISIONS.md) | Decisions D-001 onward |
 | [RAID.md](RAID.md) | Risks, assumptions, issues, dependencies |
