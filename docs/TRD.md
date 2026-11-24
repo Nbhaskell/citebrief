@@ -304,6 +304,7 @@ the table says "none".
 | Setting | Default | Use |
 |---|---|---|
 | `CITEBRIEF_MODEL_PROVIDER` | `ollama` | `ollama`, `hosted`, or `fake` |
+| `CITEBRIEF_FAKE_REPLIES` | empty | With `fake`: a JSON file of prepared replies, for example `fixtures/fake/blocked-number.json` (Section 15). Empty: no replies, so each sentence uses template text, with the warning |
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama address |
 | `CITEBRIEF_TEXT_MODEL` | `qwen3:8b` | Local model tag |
 | `CITEBRIEF_ALLOW_HOSTED` | `false` | Hosted mode switch |
