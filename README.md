@@ -1,0 +1,129 @@
+# Citebrief
+
+A one-page morning brief for a small plumbing business that answers one question: **what needs attention today?**
+Code finds and ranks the items and checks every number, date, and link; a language model only writes the sentences,
+and a sentence that fails a check is replaced with fixed text and a visible warning.
+
+All data is synthetic. Kestrel Hollow Plumbing is an invented business, and every name, address, and phone number in
+this repository is invented. The brief takes no action: it sends nothing and changes nothing.
+
+## The problem
+
+The owner of a small service business starts each day with urgent work in three places: emergencies and late
+replies in the inquiry queue (Citedesk), booking holds that expire in the staff queue (Citebook), and duplicate or
+unusual invoices in the review desk (Citetally). A missed item, for example an emergency with no reply, can cost
+money or cause harm. Citebrief reads read-only snapshots of all three and puts the few items that need action on one
+page, each with a link to its source.
+
+## How it works
+
+```text
+snapshots ──► collect ──► compute and rank ──► write ──► check ──► render
+ (3 JSON)     (contract)   (code rules)        (model)   (code)    (HTML page + JSON record)
+                                                  ▲          │
+                                                  └─ retry ──┘  once; then fixed text + warning
+```
+
+1. **Collect.** Read the three snapshots in the Citebrief JSON contract (`schemas/`, D-007). A missing or broken
+   source shows a warning; the brief still shows the other sources.
+2. **Compute and rank.** Code rules, one function and one unit test each: safety first, then money, then deadlines
+   (`citebrief/rules/`). At most five items go into "Act today". Money is integer cents.
+3. **Write.** The model gets only the ranked items. Source text goes inside marked data blocks and is treated as
+   data, never as instructions. All model calls go through one `ModelProvider` interface: local Ollama `qwen3:8b`
+   by default, a hosted model only when two settings allow it.
+4. **Check.** Code checks each sentence for wrong numbers, wrong dates, unknown links, missing items, and invented
+   urgency. No check uses a model.
+5. **Render.** A static, printable HTML page with no script and no form. Model text and source text are escaped.
+   Each brief also has a JSON record with the prompt version, the model, and the settings.
+
+On a quiet day the text "Nothing needs action today" comes from code, not from the model.
+
+## Results
+
+| Set | Status |
+|---|---|
+| Development set (30 days, used for tuning) | All targets met with `qwen3:8b` and with no model: [model report](eval/reports/dev-ollama-qwen3-8b-brief_v1.md), [no-model report](eval/reports/dev-no-model.md). The prompt was tuned on this set, so these results prove little. |
+| Sealed set (20 days, run once) | **Pending.** The sealed run comes after the hosted-model check (D-028). |
+
+The full report, with every metric against its target and the known limits, is in
+[docs/EVAL_REPORT.md](docs/EVAL_REPORT.md).
+
+## Limits
+
+- Synthetic data only. The rules and thresholds come from one invented business and have not met real data.
+- The model can still copy names or give a passed date as current (RAID R9). The checks catch wrong values, not
+  every awkward sentence; a caught sentence becomes fixed text.
+- The brief can only show what the three tools recorded.
+- Tested on Windows 11 (Python 3.14) and on Linux in CI (Python 3.13). Not tested on macOS.
+
+## Run it on Windows 11
+
+Needs: Python 3.13 (`py -3.13`), Git, and (for model-written sentences) [Ollama](https://ollama.com) with `qwen3:8b`.
+Without Ollama, add `--no-model` to each build; the brief then uses fixed text for every item.
+
+```powershell
+git clone https://github.com/Nbhaskell/citebrief.git
+```
+
+```powershell
+cd citebrief
+```
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+```powershell
+pip install -r requirements-dev.txt
+```
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and fill the three `CITEBRIEF_LINK_BASE_*` settings. Each is the start of the item link in a sister
+app, for example `http://127.0.0.1:8002/documents/`. Any address works for a demo; the build stops if one is empty.
+
+```powershell
+ollama pull qwen3:8b
+```
+
+Build one brief and open the list of briefs:
+
+```powershell
+python -m citebrief build --day eval/sets/dev/2026-12-14
+```
+
+```powershell
+Start-Process out\briefs\index.html
+```
+
+Run the tests (no model, GPU, or network needed):
+
+```powershell
+pytest
+```
+
+More commands: `python -m citebrief eval --set eval/sets/dev --name dev-check --no-model` builds and scores the
+whole development set. [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) builds the three demo days. All settings are in
+[docs/TRD.md](docs/TRD.md) Section 8.
+
+## Documents
+
+| File | Content |
+|---|---|
+| [CHARTER.md](CHARTER.md) | Scope, constraints, success targets |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requirements and ranking rules |
+| [docs/TRD.md](docs/TRD.md) | Architecture, pipeline, settings, tests |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | How to read the brief |
+| [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | Data sent to the hosted model, logs, dependency audit, pre-publish checklist |
+| [DECISIONS.md](DECISIONS.md) | Decisions D-001 onward |
+| [RAID.md](RAID.md) | Risks, assumptions, issues, dependencies |
+
+## License
+
+MIT. See [LICENSE](LICENSE). Runtime dependencies are MIT, BSD, or Apache-2.0.
