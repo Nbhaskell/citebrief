@@ -8,8 +8,6 @@ from citebrief.contracts.citedesk import CLOSED, Inquiry
 from citebrief.items import BriefItem
 from citebrief.rules import Context, Hit
 
-GAS_CO_LINE = "Gas or CO report: confirm that the customer was told to call 911."
-
 
 def _patterns(item: BriefItem) -> set[str]:
     record = item.record

@@ -73,13 +73,3 @@ def rank(items: list[BriefItem], ctx: Context) -> Ranking:
     others = [r for r in ranked if r.hit.group != "safety"]
     limit = ctx.settings.act_today_max  # O4: safety items do not count
     return Ranking(act_today=safety + others[:limit], overflow=max(0, len(others) - limit))
-
-
-def overflow_line(count: int) -> str | None:
-    if count == 0:
-        return None
-    return (
-        "1 more item in the source tools"
-        if count == 1
-        else f"{count} more items in the source tools"
-    )

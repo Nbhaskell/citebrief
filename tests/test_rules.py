@@ -14,8 +14,9 @@ from citebrief.items import BriefItem
 from citebrief.rules import Context
 from citebrief.rules.deadline import d1_late_emergency, d2_late_reply, d3_expiring
 from citebrief.rules.money import m1_duplicate, m2_outlier, m3_due
-from citebrief.rules.order import classify, overflow_line, rank
+from citebrief.rules.order import classify, rank
 from citebrief.rules.safety import is_gas_co, s1_safety
+from citebrief.template import overflow_line
 
 SETTINGS = Settings(link_base_citedesk="d/", link_base_citebook="b/", link_base_citetally="t/")
 HEADER = {"snapshot_at": "2026-11-24T14:00:00Z", "synthetic": True}
