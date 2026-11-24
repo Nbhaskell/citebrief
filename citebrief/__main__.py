@@ -35,7 +35,7 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     record = build_record(day, settings, model_settings, outcome)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{record.brief_date.isoformat()}.json"
-    path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
@@ -64,7 +64,8 @@ def evaluate(set_dir: Path, name: str, *, passes: int, no_model: bool, env: dict
     ]
     report = Path("eval/reports") / f"{name}.md"
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text(report_markdown(f"Evaluation: {name}", header, scores), encoding="utf-8")
+    text = report_markdown(f"Evaluation: {name}", header, scores)
+    report.write_text(text, encoding="utf-8", newline="\n")
     return report
 
 
