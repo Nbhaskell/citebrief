@@ -5,6 +5,7 @@
 # Assistant-instruction and local notes files: untracked, same as the other Cite projects
 CLAUDE.md
 CLAUDE.local.md
+*.local.md
 .claude/
 
 # Local data and run output (never commit real data)
