@@ -228,3 +228,9 @@ the code may change freely; at the run, the code is frozen at a named commit (do
   line can never stop a brief and can never hold source text.
 - The hosted data-use terms are acceptable for synthetic data: no training by default, 30-day retention by default,
   and the customer owns the outputs (read on 2026-11-24).
+
+### D-031. Hosted spend limit set to $5, lower than D-015
+The provider console has a monthly spend limit of $5 and $5 of prepaid credit (set on 2026-11-24, before the first
+hosted call). This is stricter than the $10 in D-015, so D-015 still holds as the upper bound. The first hosted call
+(BRIEF-44, one development day) used 1,506 input and 202 output tokens, about $0.0003, so the planned hosted runs
+(BRIEF-60, BRIEF-62) fit well inside $5. A need for more than $5 needs a new decision first.

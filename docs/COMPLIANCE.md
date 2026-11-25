@@ -72,7 +72,7 @@ The repository is private. The checklist was run so that the remaining work befo
 | Tests and CI | PASS | A fresh clone passes 248 tests (1 skipped: it needs the Citedesk repository next to it); ruff passes; CI on `main` passes | None |
 | Repository hygiene | PASS | 217 tracked files; the largest is 26 KB; no virtual environment, cache, or build output tracked | Add topics on GitHub when it goes public |
 | Hardening for a hosted deployment | Not applicable | Nothing is hosted. The brief is static HTML with no server, form, or script (REQ-20). Model text is escaped (REQ-21). Logs hold IDs and codes only | None |
-| Hosted spend limit | NOT CHECKED | Set in the provider console before the first hosted call (D-015); not visible from the repository | Confirm in BRIEF-44 |
+| Hosted spend limit | PASS | Monthly limit $5 and $5 prepaid credit, set in the provider console on 2026-11-24 before the first hosted call (D-031); not visible from the repository | None |
 | Screenshots and recordings | PASS | None are tracked yet | Check each one when E10 adds them |
 
 Most important fixes: write the README (E10); set and confirm the hosted spend limit before the first hosted call;

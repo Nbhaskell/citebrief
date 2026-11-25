@@ -15,7 +15,7 @@ responsible for the item.
 | R1 | The brief misses an urgent item. | High | Medium | Safety and deadline rules in code, with unit tests; planted items in every test day | PM | Open |
 | R2 | Too many false alarms. The owner stops reading. | High | Medium | Measure false alarms per brief; tune rules on the development set only | PM | Open |
 | R3 | The model writes a number or date that is not in the data. | High | Medium | Code check on every number, date, and link; one retry, then fixed template text and a warning (D-013). Development set: 21 of 21 numbers and dates match after the checks; the sealed run is not done | PM | Open |
-| R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default. The limit is not set yet (BRIEF-44) | PM | Open |
+| R4 | Hosted-model cost goes over the limit. | Medium | Low | Spend limit in the provider console; cache responses; local model by default. Limit $5 set on 2026-11-24 (D-031); first call about $0.0003 | PM | Open |
 | R5 | Holidays reduce the time in Sprints 5 and 6. | Medium | High | Put stretch work last; keep the sealed run in Sprint 5; buffer week 4 – 10 Jan (D-017) | PM | Open |
 | R6 | Text in a source (for example, an inquiry) contains instructions to the model. | Medium | Medium | Mark source text as data; test with planted injection text. Done: 33 red-team cases (`tests/redteam.jsonl`) and a planted-text log test (`tests/test_log.py`) | PM | Open |
 | R7 | The sister projects use different emergency lists (Citedesk counts electrical; Citebook counts uncontrolled leaks). The union rule can add false alarms. | Medium | Medium | Union of source flags so no flagged item is missed (D-008); measure false alarms per source in E7 | PM | Open |
@@ -30,7 +30,7 @@ responsible for the item.
 | A2 | An owner wants one short brief each morning, not alerts during the day. | Not testable with synthetic data; the README states this limit (D-016) | Accepted |
 | A3 | 300 words is short enough to read in 2 minutes. | Word count on every evaluation brief (E7) | Confirmed on the development set: highest page word count 158 (model) and 144 (no model). Sealed set not run |
 | A4 | Ranking rules in code are good enough. The model is not necessary for ranking. | No-model brief shows all planted urgent items on the development days (E4) | Confirmed on the development set: 21 of 21 planted urgent items, 0 false alarms (`eval/reports/dev-no-model.md`). Sealed set not run |
-| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Open: no hosted run yet (BRIEF-44, BRIEF-60) |
+| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Open: first hosted call (BRIEF-44, one day) about $0.0003; full runs in BRIEF-60 |
 | A6 | An emergency inquiry with no reply after 30 minutes is late; another inquiry with no reply after 1 business day is late. | Values in config; measure false alarms and misses on the development set (E7) (D-010) | Holds on the development set: 0 misses, 0 false alarms. Sealed set not run |
 | A7 | An `AMOUNT_OUTLIER` of $250 or more needs action today. | Tune on the development set only (E4, E7) (D-009) | Holds on the development set: 0 misses, 0 false alarms. Sealed set not run |
 
@@ -48,5 +48,5 @@ responsible for the item.
 | DP2 | Citebook data format (SQLite database) | E3 | Read-only snapshot in `fixtures/snapshots/` | Closed |
 | DP3 | Citetally data format (SQLite database and CSV export) | E3 | Read-only snapshot and CSV export in `fixtures/snapshots/` | Closed |
 | DP4 | Kestrel Hollow business documents in `citedesk/universe/` (Citebook has the same copy) | E3 | Copy of the documents in `fixtures/business/` (D-007) | Closed |
-| DP5 | Hosted-model account and API key | E5 | Create the account in Sprint 1; never commit the key. Code ready; waits for the spend limit and the key in `.env` (BRIEF-44) | Open |
+| DP5 | Hosted-model account and API key | E5 | Create the account in Sprint 1; never commit the key. Key in `.env` (not committed), expires 2026-12-24; limit set; first call passed (BRIEF-44) | Closed |
 | DP6 | Jira account and board | E0 | Board `BRIEF` created 2026-11-23, with 12 epics, 70 stories and tasks, and Sprint 1 | Closed |
