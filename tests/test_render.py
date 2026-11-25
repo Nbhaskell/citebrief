@@ -74,6 +74,26 @@ def test_warnings_name_the_missing_source_and_its_counts_are_not_zero(tmp_path: 
     name = {"citedesk": "Citedesk", "citebook": "Citebook", "citetally": "Citetally"}[missing]
     assert f"<li>{name} data is missing.</li>" in html
     assert f"{name} data is missing.</li>" in html.split("Since yesterday")[1]
+    assert f'<span class="source-name">{name}</span> <span class="state state-missing">' in html
+
+
+def test_the_summary_tiles_come_from_code_and_never_show_0_for_a_missing_source(
+    tmp_path: Path,
+) -> None:
+    html = page(BUSY, tmp_path)
+    values = re.findall(r'<p class="tile-value">(.*?)</p>', html)
+    assert values[0] == str(len(key_of(BUSY).act_today))
+    missing = key_of(MISSING).missing_sources[0]
+    tiles = dict(
+        re.findall(
+            r'<p class="tile-label">(.*?)</p>\n<p class="tile-value">(.*?)</p>',
+            page(MISSING, tmp_path),
+        )
+    )
+    if missing == "citedesk":
+        assert tiles["New inquiries"] == "Missing"
+    if missing == "citebook":
+        assert tiles["Jobs today"] == "Missing"
 
 
 def test_the_quiet_day_text_comes_from_code(tmp_path: Path) -> None:
@@ -104,6 +124,8 @@ def test_the_index_lists_every_brief_newest_first(tmp_path: Path) -> None:
 PAIRS = [
     ("text", "page"),
     ("muted", "page"),
+    ("text", "canvas"),
+    ("muted", "canvas"),
     ("link", "page"),
     ("safety-text", "page"),
     ("safety-text", "safety-bg"),

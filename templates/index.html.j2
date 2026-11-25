@@ -9,16 +9,24 @@
 </style>
 </head>
 <body>
-<div class="page">
+<div class="topbar">
+<div class="topbar-inner page-narrow">
+<span class="brand"><span class="brand-mark" aria-hidden="true"></span>Citebrief</span>
+<span class="topbar-end"><span class="demo">Demo data</span></span>
+</div>
+</div>
+<div class="page page-narrow">
 <header>
 <h1>All briefs</h1>
-<p class="meta">Newest first <span class="demo">Demo data</span></p>
+<p class="meta">Newest first</p>
 </header>
 <main>
+<section class="card">
 <ul class="briefs">
-{% for b in briefs %}<li><a href="{{ b.file }}">{{ b.date_long }}</a>: {{ b.summary }}</li>
+{% for b in briefs %}<li><a href="{{ b.file }}">{{ b.date_long }}</a> <span class="state state-{{ b.tone }}">{{ b.summary }}</span></li>
 {% else %}<li>No briefs yet</li>
 {% endfor %}</ul>
+</section>
 </main>
 <footer><p>Synthetic data. These pages take no action.</p></footer>
 </div>

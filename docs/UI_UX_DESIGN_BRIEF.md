@@ -1,7 +1,7 @@
 # UI/UX Design Brief: Citebrief
 
-Version 1.0 (E8). Sources: docs/REQUIREMENTS.md Section 3 and REQ-08 to REQ-11, REQ-20 to REQ-22, REQ-25 to REQ-28;
-docs/CLIENT_BRIEF.md.
+Version 1.1 (E8; dashboard layout D-033). Sources: docs/REQUIREMENTS.md Section 3 and REQ-08 to REQ-11, REQ-20 to
+REQ-22, REQ-25 to REQ-28; docs/CLIENT_BRIEF.md.
 
 ## 1. Who it is for and what the page must do
 
@@ -15,17 +15,22 @@ action, in which order, and where to open each one. The page only informs. It ta
 
 From top to bottom (requirements Section 3):
 
-1. **Header.** "Morning brief", the full date ("Tuesday 24 November 2026"), "As of 06:00", and a "Demo data" label.
-   A navigation link "All briefs". (No previous and next links: a page built today cannot know later dates.)
+1. **Top bar and header.** A top bar with the product name "Citebrief", a "Demo data" label, and a navigation link
+   "All briefs". (No previous and next links: a page built today cannot know later dates.) Under it, "Morning brief",
+   the full date ("Tuesday 24 November 2026"), and "As of 06:00".
 2. **Warnings** (only when needed). The warning banner when any sentence is template text (REQ-15), and one line for
    each missing or broken source (REQ-05).
-3. **Act today.** A numbered list in rank order. Each item: a group label (Safety, Money, Deadline), one or two
+3. **Summary tiles.** Four figures from code: Act today, Safety, Jobs today ("Closed" on a closed day), and New
+   inquiries. A missing source shows "Missing", never 0. The Safety tile is tinted only when its value is above 0.
+4. **Act today.** A numbered list in rank order. Each item: a group label (Safety, Money, Deadline), one or two
    sentences, the fixed gas or CO line where it applies (S2), and a link "Open in Citedesk (INQ-1042)". Then the
    overflow line. On a day with no item, one line of fixed text (REQ-16).
-4. **Today's schedule.** A table: Start, Job, Area, Status, with at most 10 rows and "N more jobs in Citebook". On a
+5. **Today's schedule.** A table: Start, Job, Area, Status, with at most 10 rows and "N more jobs in Citebook". On a
    closed day, "Closed today". Under the table, holds and staff actions that expire after today's close, with times.
-5. **Since yesterday.** A short list of counts and totals, then the fixed instruction-text lines (REQ-11).
-6. **Footer.** "Synthetic data. This page takes no action." The prompt version, the model, and the rule settings.
+6. **Sources.** One line for each source: its name and "Loaded", "Missing", or "Broken", as a word and a colored dot. This is
+   a card title, not a section heading, so the three brief sections stay as REQ-08 gives them.
+7. **Since yesterday.** A short list of counts and totals, then the fixed instruction-text lines (REQ-11).
+8. **Footer.** "Synthetic data. This page takes no action." The prompt version, the model, and the rule settings.
 
 ### 2.2 All briefs (`out/briefs/index.html`)
 
@@ -34,7 +39,9 @@ action", or "Source missing". This is how the owner chooses a past date (REQ-27)
 
 ## 3. Visual direction
 
-- Plain document style: white background, dark text, one column at most 46 rem wide, system fonts.
+- Status-page dashboard: white cards with a thin border and a soft shadow on a light grey page, at most 72 rem wide.
+  On a wide screen, "Act today" and "Today's schedule" are in the main column, and Sources and "Since yesterday" in a
+  side column; on a phone, one column. System fonts. No charts: the brief has no time series to show.
 - The group label has a word and a color; color is never the only signal.
 - Safety items come first and carry the "Safety" label; no animation, no icons that need loading.
 - Figures and times use tabular numerals in the schedule table.
@@ -49,6 +56,9 @@ All fixed text comes from `citebrief/template.py`. The page adds only headings a
 | Title | Morning brief |
 | As-of | As of 06:00 |
 | Demo label | Demo data |
+| Top bar | Citebrief |
+| Tiles | Act today; Safety; Jobs today; New inquiries; Closed; Missing |
+| Sources card | Sources; Loaded; Missing; Broken |
 | Sections | Act today; Today's schedule; Since yesterday |
 | Link | Open in <Source> (<ID>) |
 | Notes heading | Expires after today's close |
@@ -64,5 +74,5 @@ All fixed text comes from `citebrief/template.py`. The page adds only headings a
 
 ## 6. Print (REQ-22, REQ-26)
 
-Black text on white, no navigation, no colored backgrounds (labels keep their words), each link followed by its
-address. A normal day fits on one A4 or Letter page.
+Black text on white, one column, no shadows, no navigation, no colored backgrounds (labels keep their words), each
+link followed by its address. A normal day fits on one A4 or Letter page.

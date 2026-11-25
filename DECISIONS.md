@@ -240,3 +240,11 @@ hosted call). This is stricter than the $10 in D-015, so D-015 still holds as th
 2026-11-25, before the repository goes public (GO_LIVE item 9). The name stays in `LICENSE`, because an MIT copyright
 line needs a holder. Earlier versions of the charter and the commit author fields in the git history still hold the
 name; this change does not rewrite history.
+
+### D-033. The brief page uses a status-page dashboard layout
+On 2026-11-25 the brief page and the list of briefs changed from a plain document to a status-page dashboard
+(design brief v1.1): a top bar, four summary tiles, white cards on a light grey page, a Sources card, and status
+pills. The aim is a clearer and more professional page for the demo. All values on the page still come from code; the
+tiles show "Missing", never 0, for a missing source. The rules stay: no script, no form, autoescape on, contrast of
+4.5:1 or more for each tested color pair, no horizontal scroll at 360 px, one-column print. No chart is added,
+because the brief has no time series.

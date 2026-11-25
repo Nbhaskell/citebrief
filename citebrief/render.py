@@ -52,6 +52,39 @@ def link_text(key: str) -> str:
     return f"Open in {SOURCE_NAMES[source]} ({ident})"
 
 
+def _tiles(record: BriefRecord, day: DayResult) -> list[dict[str, Any]]:
+    """The four figures at the top of the page, all from code.
+
+    A missing source shows "Missing", never 0.
+    """
+    missing = day.missing_sources
+    safety = sum(1 for i in record.act_today if i.group == "safety")
+    if "citebook" in missing:
+        jobs: str | int = "Missing"
+    elif day.schedule.closed:
+        jobs = "Closed"
+    else:
+        jobs = len(day.schedule.rows) + day.schedule.more_jobs
+    inquiries = "Missing" if "citedesk" in missing else day.since.new_inquiries
+    return [
+        {"label": "Act today", "value": len(record.act_today), "tone": "deadline"},
+        {"label": "Safety", "value": safety, "tone": "safety"},
+        {"label": "Jobs today", "value": jobs, "tone": ""},
+        {"label": "New inquiries", "value": inquiries, "tone": ""},
+    ]
+
+
+def _sources(record: BriefRecord) -> list[dict[str, str]]:
+    return [
+        {
+            "name": SOURCE_NAMES[s.name],
+            "state": "ok" if s.state == "ok" else "missing",
+            "text": "Loaded" if s.state == "ok" else s.state.capitalize(),
+        }
+        for s in record.sources
+    ]
+
+
 def brief_context(record: BriefRecord, day: DayResult) -> dict[str, Any]:
     warnings = [WARNING_BANNER] if record.warning else []
     warnings += [
@@ -62,6 +95,8 @@ def brief_context(record: BriefRecord, day: DayResult) -> dict[str, Any]:
         "css": _css(),
         "date_long": date_long(record.brief_date),
         "warnings": warnings,
+        "tiles": _tiles(record, day),
+        "sources": _sources(record),
         "items": [
             {
                 "group": i.group,
@@ -102,12 +137,14 @@ def render_brief(record: BriefRecord, day: DayResult) -> str:
     return _env.get_template("brief.html.j2").render(brief_context(record, day))
 
 
-def _summary(record: BriefRecord) -> str:
+def _summary(record: BriefRecord) -> tuple[str, str]:
+    """The index line for one brief, and its tone for the style sheet."""
     if record.act_today:
         n = len(record.act_today)
-        return f"{n} item to act on" if n == 1 else f"{n} items to act on"
-    missing = [s for s in record.sources if s.state != "ok"]
-    return "Source missing" if missing else "Nothing needs action"
+        return (f"{n} item to act on" if n == 1 else f"{n} items to act on"), "act"
+    if any(s.state != "ok" for s in record.sources):
+        return "Source missing", "missing"
+    return "Nothing needs action", "clear"
 
 
 def render_index(out_dir: Path) -> str:
@@ -116,12 +153,15 @@ def render_index(out_dir: Path) -> str:
         BriefRecord.model_validate_json(p.read_text(encoding="utf-8"))
         for p in out_dir.glob("????-??-??.json")
     ]
-    briefs = [
-        {
-            "file": f"{r.brief_date.isoformat()}.html",
-            "date_long": date_long(r.brief_date),
-            "summary": _summary(r),
-        }
-        for r in sorted(records, key=lambda r: r.brief_date, reverse=True)
-    ]
+    briefs = []
+    for r in sorted(records, key=lambda r: r.brief_date, reverse=True):
+        summary, tone = _summary(r)
+        briefs.append(
+            {
+                "file": f"{r.brief_date.isoformat()}.html",
+                "date_long": date_long(r.brief_date),
+                "summary": summary,
+                "tone": tone,
+            }
+        )
     return _env.get_template("index.html.j2").render(css=_css(), briefs=briefs)
