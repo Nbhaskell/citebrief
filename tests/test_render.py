@@ -141,7 +141,12 @@ PAIRS = [
     ("link", "canvas"),
 ]
 # Non-text parts (input borders) need 3:1 (WCAG 1.4.11).
-UI_PAIRS = [("input-border", "surface"), ("focus", "surface"), ("focus", "canvas")]
+UI_PAIRS = [
+    ("input-border", "surface"),
+    ("input-border", "canvas"),
+    ("focus", "surface"),
+    ("focus", "canvas"),
+]
 
 
 def luminance(hex_color: str) -> float:

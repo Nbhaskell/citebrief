@@ -276,3 +276,10 @@ The Citetally pilot (2026-11-25) listed 26 gaps in `DESIGN.md` v1.0. Version 1.1
   own rules require a text, link, or flow, the app's rules win, with the difference recorded in its decision log.
 - **Changed values:** the all-clear panel corner is 6px (a token), not 8px. "The One Shadow Rule" becomes "The Two
   Shadows Rule" (card and overlay).
+
+### D-036. Design system v1.1.1: a darker input border
+The Citedesk adoption (its D-118) found that `--cite-input-border` (#8a9099) on `--cite-canvas` has a contrast of
+2.92:1 in light, under the 3:1 that WCAG 1.4.11 asks for a control edge. The test checked the pair on Surface only.
+v1.1.1 changes the light value to #858b94: 3.12:1 on Canvas and 3.43:1 on Surface. The dark value (#6f7782) already
+passes (4.07:1 on Canvas, 3.69:1 on Surface). The contrast test now checks Input Border on Canvas in both themes.
+No Citebrief page has an input, so the brief does not change. Each app copies the two files again.
