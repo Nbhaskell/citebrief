@@ -51,6 +51,8 @@ The full report, with every metric against its target and the known limits, is i
 ## Limits
 
 - Synthetic data only. The rules and thresholds come from one invented business and have not met real data.
+- The design assumes that an owner wants one short brief each morning, not alerts during the day (charter A2).
+  Synthetic data cannot test this.
 - The sealed run found a wrong deadline that the date check passed (today's date with the item's time). The check
   now tests a date and the time after it as a pair (BRIEF-87, a development result); a time written before its date
   is still checked on its own.
