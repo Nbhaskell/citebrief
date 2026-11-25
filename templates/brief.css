@@ -193,7 +193,7 @@ h2, .card-title {
 .overflow { margin-top: 0.75rem; color: var(--muted); }
 .all-clear {
   padding: 0.85rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--cite-radius-md);
   background: var(--money-bg);
   color: var(--money-text);
   font-weight: 600;

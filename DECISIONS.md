@@ -258,3 +258,21 @@ reads that file, so the shared values are tested here. The main action color is 
 does not have: buttons, inputs, the detail panel, tabs, and empty and error states. Each app copies both files
 unchanged; a plain copy was chosen over a shared package because four small repositories do not need a release
 process. The `.impeccable/design.json` sidecar is not written.
+
+### D-035. Design system v1.1 from the Citetally pilot
+The Citetally pilot (2026-11-25) listed 26 gaps in `DESIGN.md` v1.0. Version 1.1 settles each one:
+- **Dark theme:** dark values for every color token, applied when the system asks for dark unless the page root has
+  `data-theme="light"`; `data-theme="dark"` forces them. The contrast test checks every pair in both themes and
+  checks that the two dark blocks hold the same values. Citebrief keeps `data-theme="light"`, because the approved
+  brief and its print copy are light.
+- **New patterns:** dialog, toast, toggle and filter buttons, small button, read-only input, upload drop zone,
+  bottom action bar, a list of items that need attention, and bar lists.
+- **New tokens:** neutral pill colors, a danger button hover, an overlay shadow and a scrim, type sizes, control
+  heights, and card, tile, and row padding.
+- **Rules made clear:** an icon from one inline SVG set may replace the status dot; a wide table may scroll in its
+  box or show rows as cards below 48rem; the top bar may hold up to 6 links; the demo notice may be a top-bar pill or
+  a footer sentence; merge counts as a danger action; a stripe in a bar is a data mark, not a decorative gradient;
+  print adds the address only to external links; an app may keep the breakpoints it already has; and where an app's
+  own rules require a text, link, or flow, the app's rules win, with the difference recorded in its decision log.
+- **Changed values:** the all-clear panel corner is 6px (a token), not 8px. "The One Shadow Rule" becomes "The Two
+  Shadows Rule" (card and overlay).

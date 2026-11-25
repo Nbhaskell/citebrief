@@ -135,9 +135,13 @@ PAIRS = [
     ("on-primary", "primary"),
     ("on-primary", "primary-hover"),
     ("on-primary", "danger-solid"),
+    ("on-primary", "danger-solid-hover"),
+    ("neutral-text", "neutral-bg"),
+    ("danger-text", "neutral-bg"),
+    ("link", "canvas"),
 ]
 # Non-text parts (input borders) need 3:1 (WCAG 1.4.11).
-UI_PAIRS = [("input-border", "surface")]
+UI_PAIRS = [("input-border", "surface"), ("focus", "surface"), ("focus", "canvas")]
 
 
 def luminance(hex_color: str) -> float:
@@ -151,14 +155,27 @@ def contrast(colors: dict[str, str], fg: str, bg: str) -> float:
     return (light + 0.05) / (dark + 0.05)
 
 
-def test_every_color_pair_has_a_contrast_of_4_5_or_more() -> None:
-    """The shared tokens (design/cite-tokens.css) hold every color; the page only names them."""
+def theme_colors() -> dict[str, dict[str, str]]:
+    """The hex tokens of each theme block in design/cite-tokens.css, in file order."""
     css = TOKENS.read_text(encoding="utf-8")
-    colors = dict(re.findall(r"--cite-([\w-]+): (#[0-9a-f]{6});", css))
-    for fg, bg in PAIRS:
-        assert contrast(colors, fg, bg) >= 4.5, f"{fg} on {bg}"
-    for fg, bg in UI_PAIRS:
-        assert contrast(colors, fg, bg) >= 3.0, f"{fg} on {bg}"
+    light, media_dark, forced_dark = re.split(r"\n@media|\n:root\[data-theme", css)[:3]
+    return {
+        name: dict(re.findall(r"--cite-([\w-]+): (#[0-9a-f]{6});", block))
+        for name, block in (("light", light), ("dark", media_dark), ("forced", forced_dark))
+    }
+
+
+def test_every_color_pair_has_a_contrast_of_4_5_or_more() -> None:
+    """The shared tokens hold every color in both themes; the page only names them."""
+    themes = theme_colors()
+    assert themes["dark"] == themes["forced"], "the two dark blocks must hold the same values"
+    assert themes["dark"].keys() == themes["light"].keys(), "each color needs a dark value"
+    for name in ("light", "dark"):
+        colors = themes[name]
+        for fg, bg in PAIRS:
+            assert contrast(colors, fg, bg) >= 4.5, f"{name}: {fg} on {bg}"
+        for fg, bg in UI_PAIRS:
+            assert contrast(colors, fg, bg) >= 3.0, f"{name}: {fg} on {bg}"
     page = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
     screen = page.split("@media print")[0]
     assert not re.search(r"#[0-9a-f]{6}", screen), "page colors must use the tokens"
@@ -169,4 +186,5 @@ def test_focus_is_visible_and_the_page_fits_a_phone() -> None:
     assert "a:focus-visible { outline: 3px solid" in css
     assert ".table-box { overflow-x: auto; }" in css
     html = (TEMPLATES / "brief.html.j2").read_text(encoding="utf-8")
-    assert 'name="viewport" content="width=device-width' in html and '<html lang="en">' in html
+    assert 'name="viewport" content="width=device-width' in html
+    assert '<html lang="en" data-theme="light">' in html  # the brief keeps the approved light look
