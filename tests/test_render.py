@@ -11,7 +11,7 @@ from citebrief.config import ModelSettings
 from citebrief.pipeline import write_checked
 from citebrief.providers import FakeProvider
 from citebrief.record import build_record
-from citebrief.render import TEMPLATES, render_brief, render_index
+from citebrief.render import TEMPLATES, TOKENS, render_brief, render_index
 from tests.test_compute import DAYS, SETTINGS, key_of
 
 ENV = {
@@ -122,17 +122,22 @@ def test_the_index_lists_every_brief_newest_first(tmp_path: Path) -> None:
 # --- REQ-28: contrast of each text color on its background (WCAG 2 formula) ---
 
 PAIRS = [
-    ("text", "page"),
-    ("muted", "page"),
+    ("text", "surface"),
+    ("muted", "surface"),
+    ("link", "surface"),
     ("text", "canvas"),
     ("muted", "canvas"),
-    ("link", "page"),
-    ("safety-text", "page"),
-    ("safety-text", "safety-bg"),
-    ("money-text", "money-bg"),
-    ("deadline-text", "deadline-bg"),
-    ("warn-text", "warn-bg"),
+    ("danger-text", "surface"),
+    ("danger-text", "danger-bg"),
+    ("success-text", "success-bg"),
+    ("info-text", "info-bg"),
+    ("warning-text", "warning-bg"),
+    ("on-primary", "primary"),
+    ("on-primary", "primary-hover"),
+    ("on-primary", "danger-solid"),
 ]
+# Non-text parts (input borders) need 3:1 (WCAG 1.4.11).
+UI_PAIRS = [("input-border", "surface")]
 
 
 def luminance(hex_color: str) -> float:
@@ -141,13 +146,22 @@ def luminance(hex_color: str) -> float:
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
 
+def contrast(colors: dict[str, str], fg: str, bg: str) -> float:
+    light, dark = sorted((luminance(colors[fg]), luminance(colors[bg])), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
 def test_every_color_pair_has_a_contrast_of_4_5_or_more() -> None:
-    css = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
-    colors = dict(re.findall(r"--([\w-]+): (#[0-9a-f]{6});", css))
+    """The shared tokens (design/cite-tokens.css) hold every color; the page only names them."""
+    css = TOKENS.read_text(encoding="utf-8")
+    colors = dict(re.findall(r"--cite-([\w-]+): (#[0-9a-f]{6});", css))
     for fg, bg in PAIRS:
-        light, dark = sorted((luminance(colors[fg]), luminance(colors[bg])), reverse=True)
-        ratio = (light + 0.05) / (dark + 0.05)
-        assert ratio >= 4.5, f"{fg} on {bg}: {ratio:.2f}"
+        assert contrast(colors, fg, bg) >= 4.5, f"{fg} on {bg}"
+    for fg, bg in UI_PAIRS:
+        assert contrast(colors, fg, bg) >= 3.0, f"{fg} on {bg}"
+    page = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
+    screen = page.split("@media print")[0]
+    assert not re.search(r"#[0-9a-f]{6}", screen), "page colors must use the tokens"
 
 
 def test_focus_is_visible_and_the_page_fits_a_phone() -> None:

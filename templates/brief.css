@@ -1,23 +1,24 @@
+/* Page names for the shared tokens in design/cite-tokens.css (put before this file by render.py). */
 :root {
-  --text: #1a1d21;
-  --muted: #565b62;
-  --page: #ffffff;
-  --canvas: #f3f4f6;
-  --link: #0b4fa3;
-  --border: #e1e4e8;
-  --rule: #eceef1;
-  --safety-text: #8a1c1c;
-  --safety-bg: #fdeeee;
-  --safety-line: #efc4c4;
-  --money-text: #1f5130;
-  --money-bg: #e6f3ea;
-  --deadline-text: #173f6b;
-  --deadline-bg: #e6eef8;
-  --warn-text: #5c3b00;
-  --warn-bg: #fff5d6;
-  --warn-line: #ecd48f;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 6px rgba(16, 24, 40, 0.05);
-  --radius: 10px;
+  --text: var(--cite-text);
+  --muted: var(--cite-muted);
+  --page: var(--cite-surface);
+  --canvas: var(--cite-canvas);
+  --link: var(--cite-link);
+  --border: var(--cite-border);
+  --rule: var(--cite-rule);
+  --safety-text: var(--cite-danger-text);
+  --safety-bg: var(--cite-danger-bg);
+  --safety-line: var(--cite-danger-line);
+  --money-text: var(--cite-success-text);
+  --money-bg: var(--cite-success-bg);
+  --deadline-text: var(--cite-info-text);
+  --deadline-bg: var(--cite-info-bg);
+  --warn-text: var(--cite-warning-text);
+  --warn-bg: var(--cite-warning-bg);
+  --warn-line: var(--cite-warning-line);
+  --shadow: var(--cite-shadow-card);
+  --radius: var(--cite-radius-lg);
 }
 * { box-sizing: border-box; }
 ::selection { background: var(--deadline-bg); color: var(--text); }
@@ -26,7 +27,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--text);
-  font: 0.9375rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 0.9375rem/1.55 var(--cite-font);
   -webkit-text-size-adjust: 100%;
 }
 p, li { text-wrap: pretty; }
@@ -48,7 +49,7 @@ p { margin: 0; }
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 6px;
-  background: var(--deadline-text);
+  background: var(--cite-primary);
   box-shadow: inset 0 -0.45rem 0 rgba(255, 255, 255, 0.18);
 }
 .topbar-end { display: inline-flex; align-items: center; gap: 1rem; font-size: 0.875rem; }

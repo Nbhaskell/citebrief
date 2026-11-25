@@ -248,3 +248,13 @@ pills. The aim is a clearer and more professional page for the demo. All values 
 tiles show "Missing", never 0, for a missing source. The rules stay: no script, no form, autoescape on, contrast of
 4.5:1 or more for each tested color pair, no horizontal scroll at 360 px, one-column print. No chart is added,
 because the brief has no time series.
+
+### D-034. One shared design system for the Cite apps
+On 2026-11-25 the approved brief page look (D-033) became the shared Cite design system: `DESIGN.md` (rules, named
+"The Calm Control Room") and `design/cite-tokens.css` (every color, radius, shadow, font, and space step as a
+`--cite-*` CSS variable). The brief page now takes all its screen colors from the tokens file, and the contrast test
+reads that file, so the shared values are tested here. The main action color is the deep navy of the brand mark
+(`#173f6b`); links stay the brighter blue. `DESIGN.md` also defines the parts the other apps need and the brief page
+does not have: buttons, inputs, the detail panel, tabs, and empty and error states. Each app copies both files
+unchanged; a plain copy was chosen over a shared package because four small repositories do not need a release
+process. The `.impeccable/design.json` sidecar is not written.

@@ -131,6 +131,7 @@ whole development set. [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) builds the thr
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | The three demo days and the recording script |
 | [docs/GO_LIVE.md](docs/GO_LIVE.md) | Go-live checklist |
 | [docs/CASE_STUDY.md](docs/CASE_STUDY.md) | Short case study: problem, approach, results, limits |
+| [DESIGN.md](DESIGN.md) | Shared Cite design system; tokens in `design/cite-tokens.css` |
 | [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md) | Retrospective, and the plan compared with the real dates |
 | [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | Data sent to the hosted model, logs, dependency audit, pre-publish checklist |
 | [DECISIONS.md](DECISIONS.md) | Decisions D-001 onward |

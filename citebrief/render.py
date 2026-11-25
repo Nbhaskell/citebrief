@@ -28,6 +28,7 @@ from citebrief.template import (
 from citebrief.writer import format_time
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+TOKENS = Path(__file__).resolve().parent.parent / "design" / "cite-tokens.css"
 LABELS = {"safety": "Safety", "money": "Money", "deadline": "Deadline"}
 
 _env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True, keep_trailing_newline=True)
@@ -38,8 +39,12 @@ def date_long(day: dt.date) -> str:
 
 
 def _css() -> Markup:
-    """Our own style sheet, not source data, so it is the one value that is not escaped."""
-    return Markup((TEMPLATES / "brief.css").read_text(encoding="utf-8"))
+    """Our own style sheets (shared tokens, then the page rules), not source data.
+
+    They are the one value that is not escaped.
+    """
+    sheets = (TOKENS, TEMPLATES / "brief.css")
+    return Markup("\n".join(p.read_text(encoding="utf-8") for p in sheets))
 
 
 def item_name(key: str) -> str:
