@@ -18,7 +18,7 @@ Status on 2026-11-25: in progress. Items that wait on other work name their bloc
 | 6 | User guide written | Done 2026-11-24 | `docs/USER_GUIDE.md` (BRIEF-78) |
 | 7 | Demo recorded: one normal day, one blocked wrong number, one quiet day | Open | Script and demo days ready: `docs/DEMO_SCRIPT.md`, `tests/test_demo.py`. Recording not made |
 | 8 | Recording checked frame by frame for paths, keys, email addresses, and real names | Open | After item 7 |
-| 9 | Decision on the project lead's name in `CHARTER.md` | Open | COMPLIANCE.md Section 5 "Real names" |
+| 9 | Decision on the project lead's name in `CHARTER.md` | Done 2026-11-25 | Removed; the charter names roles only (D-032). The name stays in `LICENSE` and in the git history |
 | 10 | Pre-publish checklist run again, with no FAIL | Open | Pre-check 2026-11-25: the two README FAILs from E9 are fixed by `README.md`; 0 broken relative links in 31 tracked Markdown files. Full run on the go-live day, after item 9 |
 | 11 | `python tools/secret_scan.py --history` and `python tools/check_personal_info.py --all` pass | Open | Pre-check 2026-11-25: no leaks in the history, no personal information in 307 files. Run again on the go-live day |
 

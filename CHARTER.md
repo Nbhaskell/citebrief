@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Working name** | Citebrief |
-| **Project manager and builder** | Nathan Haskell |
+| **Project manager and builder** | Project lead |
 | **Client (simulated)** | The owner of Kestrel Hollow Plumbing, the invented business used in Citedesk and Citebook |
 | **Charter version** | 1.2, 23 November 2026 |
 | **Status** | Approved, 23 November 2026 (D-016). Dates changed in v1.2 (D-017). |
@@ -153,11 +153,11 @@ If the project does not reach a target, the README reports the real number and t
 
 | Role | Who | Responsibility |
 |---|---|---|
-| Client (simulated) | Owner of Kestrel Hollow Plumbing | Gives requirements (written by Nathan in D1), approves scope |
-| Project manager | Nathan | Plan, Jira board, RAID log, status reports, decisions |
-| Builder | Nathan, with Claude Code as the coding agent | Code, tests, documentation |
+| Client (simulated) | Owner of Kestrel Hollow Plumbing | Gives requirements (written by the project lead in D1), approves scope |
+| Project manager | Project lead | Plan, Jira board, RAID log, status reports, decisions |
+| Builder | Project lead, with Claude Code as the coding agent | Code, tests, documentation |
 | Test-set author | A separate Claude session that does not see the code or prompts | Writes the sealed evaluation set |
-| Reviewer | Nathan | Reads every brief in the review trial |
+| Reviewer | Project lead | Reads every brief in the review trial |
 
 ## 7. Constraints
 
@@ -249,4 +249,4 @@ None at the start. (`RAID.md` is the live log.)
 | Role | Name | Date |
 |---|---|---|
 | Client (simulated) | Owner of Kestrel Hollow Plumbing (simulated) | 23 November 2026 |
-| Project manager | Nathan Haskell | 23 November 2026 |
+| Project manager | Project lead | 23 November 2026 |

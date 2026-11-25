@@ -64,7 +64,7 @@ The repository is private. The checklist was run so that the remaining work befo
 | `.env` ignored; `.env.example` placeholders only | PASS | `git check-ignore`: `.env`, `data/`, `out/`, `eval/runs/`, `.tools/`, `.claude/`, `CLAUDE.md`; `.env.example` has empty key and link bases | None |
 | Personal data and local paths | PASS | `python -m tools.check_personal_info --all`: none in 215 files; no home-directory path in tracked files | None |
 | Commit author email | PASS | All 31 commits use a GitHub no-reply address | None |
-| Real names | Explained | The project lead's name is in `LICENSE` (copyright) and `CHARTER.md` (roles), as intended. All business data uses invented names from `fixtures/names.json` | Decide before a public link whether the charter keeps the name |
+| Real names | Explained | The project lead's name is in `LICENSE` (copyright), as intended. `CHARTER.md` names roles only (D-032). All business data uses invented names from `fixtures/names.json` | Decide before a public link whether the charter keeps the name |
 | License | PASS | `LICENSE` (MIT). Runtime dependencies are MIT, BSD, or Apache-2.0 (D-019, D-024, D-029) | The README must name the license (E10) |
 | Third-party data | PASS | No third-party data. The snapshots come from the sister projects' own synthetic data (D-007) | None |
 | Synthetic data is labelled | PASS | Every source file has `"synthetic": true`; each page shows "Demo data" and "Synthetic data. This page takes no action." | The README must say it too (E10) |
@@ -76,7 +76,7 @@ The repository is private. The checklist was run so that the remaining work befo
 | Screenshots and recordings | PASS | None are tracked yet | Check each one when E10 adds them |
 
 Most important fixes: write the README (E10); set and confirm the hosted spend limit before the first hosted call;
-decide whether the charter keeps the project lead's name before any public link.
+decide whether the charter keeps the project lead's name before any public link (done: removed, D-032).
 
 Not checked: the hosted spend limit, the Data Processing Addendum, and the platforms other than Windows and Linux CI.
 

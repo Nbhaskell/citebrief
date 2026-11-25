@@ -234,3 +234,9 @@ The provider console has a monthly spend limit of $5 and $5 of prepaid credit (s
 hosted call). This is stricter than the $10 in D-015, so D-015 still holds as the upper bound. The first hosted call
 (BRIEF-44, one development day) used 1,506 input and 202 output tokens, about $0.0003, so the planned hosted runs
 (BRIEF-60, BRIEF-62) fit well inside $5. A need for more than $5 needs a new decision first.
+
+### D-032. The charter names roles, not the project lead
+`CHARTER.md` now says "Project lead" where it gave the project lead's name (header, Section 6, Section 13). Decided on
+2026-11-25, before the repository goes public (GO_LIVE item 9). The name stays in `LICENSE`, because an MIT copyright
+line needs a holder. Earlier versions of the charter and the commit author fields in the git history still hold the
+name; this change does not rewrite history.
