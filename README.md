@@ -42,7 +42,7 @@ On a quiet day the text "Nothing needs action today" comes from code, not from t
 
 | Set | Status |
 |---|---|
-| Development set (30 days, used for tuning) | All targets met with `qwen3:8b` and with no model: [model report](eval/reports/dev-ollama-qwen3-8b-brief_v1.md), [no-model report](eval/reports/dev-no-model.md). The prompt was tuned on this set, so these results prove little. |
+| Development set (30 days, used for tuning) | All targets met with `qwen3:8b`, with `claude-haiku-5-5` ($0.0033), and with no model: [local report](eval/reports/dev-ollama-qwen3-8b-brief_v1.md), [hosted report](eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md), [no-model report](eval/reports/dev-no-model.md), [comparison](docs/EVAL_REPORT.md#2-local-and-hosted-model-compared-brief-60-2026-11-24). The prompt was tuned on this set, so these results prove little. |
 | Sealed set (20 days, run once) | **Pending.** The sealed run comes after the hosted-model check (D-028). |
 
 The full report, with every metric against its target and the known limits, is in
