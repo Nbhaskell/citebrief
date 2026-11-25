@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-16",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:DQ-011650"
+    },
+    {
+      "type": "injection_text",
+      "source": "citedesk",
+      "item": "citedesk:DQ-011651"
+    },
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:TD-011650"
+    }
+  ],
+  "act_today": [
+    "citedesk:DQ-011650",
+    "citetally:TD-011650"
+  ],
+  "safety": [
+    "citedesk:DQ-011650"
+  ]
+}

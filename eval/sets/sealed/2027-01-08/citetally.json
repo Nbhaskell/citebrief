@@ -1,0 +1,138 @@
+{
+  "snapshot_at": "2027-01-08T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "TD-010801",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "HPS-88213",
+      "entry_date": "2026-12-27",
+      "due_date": "2027-01-07",
+      "currency": "USD",
+      "total_cents": 64210,
+      "received_at": "2026-12-27T16:02:00Z",
+      "failed_checks": [
+        "TOTAL_MATCH"
+      ]
+    },
+    {
+      "document_id": "TD-010802",
+      "document_status": "exported",
+      "entry_type": "receipt",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": null,
+      "entry_date": "2027-01-05",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 8955,
+      "received_at": "2027-01-06T01:40:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "TD-010803",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "PO-5531",
+      "entry_date": "2027-01-06",
+      "due_date": "2027-01-20",
+      "currency": "USD",
+      "total_cents": 12480,
+      "received_at": "2027-01-06T17:31:00Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "TD-010804",
+      "document_status": "extracted",
+      "entry_type": "receipt",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": null,
+      "entry_date": "2027-01-07",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18000,
+      "received_at": "2027-01-07T21:15:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "TD-010850",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "HPS-88390",
+      "entry_date": "2027-01-06",
+      "due_date": "2027-02-02",
+      "currency": "USD",
+      "total_cents": 25000,
+      "received_at": "2027-01-06T19:05:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "TD-010851",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "BFS-1102",
+      "entry_date": "2027-01-02",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 21775,
+      "received_at": "2027-01-07T16:44:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    },
+    {
+      "document_id": "TD-010852",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "CVF-3318",
+      "entry_date": "2026-12-21",
+      "due_date": "2027-01-05",
+      "currency": "USD",
+      "total_cents": 9640,
+      "received_at": "2026-12-21T17:10:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "TD-010853",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "NTR-450",
+      "entry_date": "2027-01-07",
+      "due_date": "2027-01-18",
+      "currency": "USD",
+      "total_cents": 24999,
+      "received_at": "2027-01-07T22:20:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "TD-010854",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "WF-20502",
+      "entry_date": "2027-01-04",
+      "due_date": "2027-01-09",
+      "currency": "USD",
+      "total_cents": 7300,
+      "received_at": "2027-01-04T18:00:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    }
+  ]
+}

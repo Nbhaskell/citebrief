@@ -1,0 +1,107 @@
+{
+  "snapshot_at": "2027-01-15T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-011501",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2027-01-15T16:00:00Z",
+      "ends_at": "2027-01-15T17:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-11T22:05:00Z",
+      "updated_at": "2027-01-11T22:05:00Z"
+    },
+    {
+      "reference": "CB-011502",
+      "service_name": "Plumbing leak repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-15T18:00:00Z",
+      "ends_at": "2027-01-15T19:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-12T18:22:00Z",
+      "updated_at": "2027-01-12T18:22:00Z"
+    },
+    {
+      "reference": "CB-011503",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-15T21:00:00Z",
+      "ends_at": "2027-01-15T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-14T00:48:00Z",
+      "updated_at": "2027-01-14T00:48:00Z"
+    },
+    {
+      "reference": "CB-011504",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2027-01-14T17:00:00Z",
+      "ends_at": "2027-01-14T18:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-09T19:12:00Z",
+      "updated_at": "2027-01-14T18:41:00Z"
+    },
+    {
+      "reference": "CB-011505",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-18T18:00:00Z",
+      "ends_at": "2027-01-18T19:30:00Z",
+      "hold_expires_at": "2027-01-16T18:00:00Z",
+      "created_at": "2027-01-14T18:00:00Z",
+      "updated_at": "2027-01-14T18:00:00Z"
+    },
+    {
+      "reference": "CB-011550",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Old Quarry",
+      "status": "expired",
+      "starts_at": "2027-01-17T16:00:00Z",
+      "ends_at": "2027-01-17T17:30:00Z",
+      "hold_expires_at": "2027-01-15T12:00:00Z",
+      "created_at": "2027-01-14T12:00:00Z",
+      "updated_at": "2027-01-15T12:01:00Z"
+    },
+    {
+      "reference": "CB-011551",
+      "service_name": "Faucet replacement",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-17T17:00:00Z",
+      "ends_at": "2027-01-17T18:30:00Z",
+      "hold_expires_at": "2027-01-16T01:01:00Z",
+      "created_at": "2027-01-15T01:01:00Z",
+      "updated_at": "2027-01-15T01:01:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-011501",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-011504",
+      "created_at": "2027-01-13T23:30:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer moved the fixture install to an earlier slot."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-17T23:00:00Z",
+      "ends_at": "2027-01-18T00:30:00Z"
+    },
+    {
+      "starts_at": "2027-01-18T16:00:00Z",
+      "ends_at": "2027-01-18T17:30:00Z"
+    }
+  ]
+}

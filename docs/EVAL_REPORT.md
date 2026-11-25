@@ -1,9 +1,57 @@
 # Evaluation report
 
-Status: **draft**. Development results only. The hosted comparison (BRIEF-60) is in Section 2. The sealed run
-(BRIEF-62) is not done yet. The plan is in `docs/EVAL_PLAN.md`.
+Status: **sealed results in** (Section 1). The sealed set was run once on 2026-11-24 (BRIEF-62). Development results
+and the hosted comparison follow in Sections 2 and 3. The plan is in `docs/EVAL_PLAN.md`.
 
-## 1. Development set results (2026-11-24, prompt `brief_v1`)
+## 1. Sealed set results (2026-11-24, run once)
+
+- **Frozen at:** commit `3e0e22a`, prompt `brief_v1`, settings from `.env.example` with demo link bases.
+- **Set:** `eval/sets/sealed` (20 days, 2027-01-04 to 2027-01-23), SHA-256
+  `c270cce7e5f9204ef424f91900a75374bc78fe2e3b60d9f61e8102b786a2bc7e`, the same hash as recorded before the run. The
+  set was copied into the repository at the run (`docs/EVAL_PLAN.md` Section 5).
+- **Runs as declared:** `qwen3:8b` 3 passes, `claude-haiku-5-5` 1 pass, no model 1 pass. Full reports:
+  `eval/reports/sealed-ollama-qwen3-8b-brief_v1.md`, `eval/reports/sealed-hosted-claude-haiku-5-5-brief_v1.md`,
+  `eval/reports/sealed-no-model.md`.
+
+| Metric | Target | `qwen3:8b` (3 passes) | `claude-haiku-5-5` | No model |
+|---|---|---|---|---|
+| Planted urgent items shown | 100% | 100% (99/99) | 100% (33/33) | 100% (33/33) |
+| Safety items shown first | 100% | 100% (27/27) | 100% (9/9) | 100% (9/9) |
+| Numbers and dates match, after checks (code checks) | 100% | 100% (99/99) | 100% (33/33) | 100% (33/33) |
+| Numbers and dates match, after checks (read by hand) | 100% | **Not met:** 98/99 (1 wrong in pass 1) | 100% (33/33) | 100% (33/33) |
+| False alarms for each brief | 1 or fewer | 0.00 | 0.00 | 0.00 |
+| Quiet days correct | 90% or more | 100% (30/30) | 100% (10/10) | 100% (10/10) |
+| Prose words, highest | 300 or fewer | 149 | 251 | 109 |
+| Hosted cost | Less than $10 | $0 | $0.0037 | $0 |
+
+Other measurements (no target):
+
+- First-pass accuracy: `qwen3:8b` 94% (93/99), `claude-haiku-5-5` 97% (32/33).
+- Template fallback with a warning: `qwen3:8b` 1 item in each pass (2027-01-16, NUMBER_MISMATCH); `claude-haiku-5-5`
+  1 item (2027-01-12, DATE_MISMATCH on both attempts).
+- Highest page word count: 272 (`qwen3:8b`), 377 (`claude-haiku-5-5`), 234 (no model). The charter target counts the
+  prose sections only.
+- One day (2027-01-08) has 2 safety items and 7 others: "Act today" shows the 2 safety items, then 5 others, and the
+  overflow line gives 2 more (charter: safety items do not count toward the maximum of 5).
+- Local stability: passes 2 and 3 are the same; pass 1 differs in 19 of 33 sentences, although temperature is 0 and
+  seed is 0.
+
+Found by reading every sealed sentence (no metric covers these):
+
+- **A wrong deadline passed the checks.** On 2027-01-08 (DQ-010851), pass 1 of `qwen3:8b` wrote "Reply by Fri 8 Jan,
+  09:00". The deadline was Thu 7 Jan, 09:00, and it had passed. The date check tests a date and a time one by one, so
+  today's date joined to the deadline's time passed. The code names this limit (`citebrief/checks/__init__.py`); the
+  sealed set is the first case that hits it. Risk R3 is not closed.
+- **Passed dates as current (R9).** `qwen3:8b` wrote "due by Tue 5 Jan" on 2027-01-08 in all 3 passes; hosted 0.
+- **Statements not in the data.** `qwen3:8b` pass 1 told the reader to reply "that it has been resolved"
+  (2027-01-04) for an inquiry with no reply. `claude-haiku-5-5` again adds advice, for example "send someone to the
+  home now".
+- Neither model gives the 911 text on gas or CO reports; only the template does.
+
+These results are final for `brief_v1`. Any fix after this run is a development result (`docs/EVAL_PLAN.md`
+Section 6).
+
+## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,
 and `eval/reports/dev-no-model.md`.
@@ -21,7 +69,7 @@ and `eval/reports/dev-no-model.md`.
 First-pass accuracy: 100% (21/21) for both models. The highest page word count is 158 (`qwen3:8b`), 185
 (`claude-haiku-5-5`), and 144 (no model). The local run of 30 days took about 20 seconds.
 
-## 2. Local and hosted model compared (BRIEF-60, 2026-11-24)
+## 3. Local and hosted model compared (BRIEF-60, 2026-11-24)
 
 Same set, same prompt (`brief_v1`), same checks, one pass each. The hosted run made 18 calls (the 19th day came from
 the cache of the BRIEF-44 check): 24,124 input and 2,267 output tokens in all, $0.0033 for the run.
@@ -50,16 +98,17 @@ Result: the local model stays the default (charter Section 7). It meets every ta
 the machine. The hosted model writes clearer sentences on deadlines, which is evidence for R9; its extra advice is a
 new point for the review trial. The hosted model runs one pass on the sealed set, as declared in `docs/EVAL_PLAN.md`.
 
-## 3. What the numbers do not say
+## 4. What the numbers do not say
 
-- **These are development results.** The development set comes from the same rules as the code, and prompt v1 was
-  tuned on it (D-025). A score of 100% here shows that the code follows its own rules. It does not show that the
-  rules or the sentences are right for the owner. The sealed set is the test.
-- **The development days are easy.** No day has more than 2 items, so the limit of 5, the overflow line, and the
-  order of several safety items are not tested by these runs. Unit tests cover them; the sealed set must too.
+- **The code checks score their own blind spot as a pass.** The "numbers and dates match" metric uses the same
+  checks as the pipeline, so the wrong deadline in Section 1 scored as correct. Only reading found it.
+- **The sealed set is synthetic too.** A separate session wrote it from the contract, so it tests the rules on new
+  days, not on real data. It does not show that the rules or the sentences are right for the owner.
+- **The development days are easy.** No day has more than 2 items. The sealed set has one day with 9 items, so the
+  limit of 5 and the overflow line were tested once.
 - **No metric scores the advice.** The checks prove that each number, date, and link is correct. A sentence can pass
   every check and still give weak advice or say "due by" a date that has passed (R9). Reading every brief in the
   review trial (E10) is the measure of this.
-- **The model output is the same at each run.** With temperature 0 and seed 0, one pass on the development set gives
-  no measure of variation; the sealed run uses 3 passes.
+- **Three passes are a small sample.** The local output changed between pass 1 and pass 2 with the same seed, so
+  one pass does not show what the model writes on a given day.
 - **Time to read is an estimate** from a word count, not a measured time.

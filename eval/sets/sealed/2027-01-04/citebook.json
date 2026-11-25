@@ -1,0 +1,96 @@
+{
+  "snapshot_at": "2027-01-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-010401",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T16:00:00Z",
+      "ends_at": "2027-01-04T17:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-31T22:05:00Z",
+      "updated_at": "2026-12-31T22:05:00Z"
+    },
+    {
+      "reference": "CB-010402",
+      "service_name": "Plumbing leak repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T18:00:00Z",
+      "ends_at": "2027-01-04T19:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-01T18:22:00Z",
+      "updated_at": "2027-01-01T18:22:00Z"
+    },
+    {
+      "reference": "CB-010403",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T21:00:00Z",
+      "ends_at": "2027-01-04T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-03T00:48:00Z",
+      "updated_at": "2027-01-03T00:48:00Z"
+    },
+    {
+      "reference": "CB-010404",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2027-01-03T17:00:00Z",
+      "ends_at": "2027-01-03T18:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-29T19:12:00Z",
+      "updated_at": "2027-01-03T18:41:00Z"
+    },
+    {
+      "reference": "CB-010405",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-07T18:00:00Z",
+      "ends_at": "2027-01-07T19:30:00Z",
+      "hold_expires_at": "2027-01-05T18:00:00Z",
+      "created_at": "2027-01-03T18:00:00Z",
+      "updated_at": "2027-01-03T18:00:00Z"
+    },
+    {
+      "reference": "CB-010450",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Old Quarry",
+      "status": "held",
+      "starts_at": "2027-01-06T16:00:00Z",
+      "ends_at": "2027-01-06T17:30:00Z",
+      "hold_expires_at": "2027-01-05T01:01:00Z",
+      "created_at": "2027-01-02T23:01:00Z",
+      "updated_at": "2027-01-02T23:01:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-010401",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010404",
+      "created_at": "2027-01-02T23:30:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer moved the fixture install to an earlier slot."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-06T23:00:00Z",
+      "ends_at": "2027-01-07T00:30:00Z"
+    },
+    {
+      "starts_at": "2027-01-07T16:00:00Z",
+      "ends_at": "2027-01-07T17:30:00Z"
+    }
+  ]
+}

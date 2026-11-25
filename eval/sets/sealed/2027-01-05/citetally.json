@@ -1,0 +1,81 @@
+{
+  "snapshot_at": "2027-01-05T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "TD-010501",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "HPS-88213",
+      "entry_date": "2026-12-24",
+      "due_date": "2027-01-04",
+      "currency": "USD",
+      "total_cents": 64210,
+      "received_at": "2026-12-24T16:02:00Z",
+      "failed_checks": [
+        "TOTAL_MATCH"
+      ]
+    },
+    {
+      "document_id": "TD-010502",
+      "document_status": "exported",
+      "entry_type": "receipt",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": null,
+      "entry_date": "2027-01-02",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 8955,
+      "received_at": "2027-01-03T01:40:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "TD-010503",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "PO-5531",
+      "entry_date": "2027-01-03",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 12480,
+      "received_at": "2027-01-03T17:31:00Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "TD-010504",
+      "document_status": "extracted",
+      "entry_type": "receipt",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": null,
+      "entry_date": "2027-01-04",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18000,
+      "received_at": "2027-01-04T21:15:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "TD-010550",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "WF-30011",
+      "entry_date": "2027-01-03",
+      "due_date": "2027-01-05",
+      "currency": "USD",
+      "total_cents": 26400,
+      "received_at": "2027-01-03T17:00:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT",
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

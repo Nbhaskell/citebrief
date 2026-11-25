@@ -42,8 +42,8 @@ On a quiet day the text "Nothing needs action today" comes from code, not from t
 
 | Set | Status |
 |---|---|
-| Development set (30 days, used for tuning) | All targets met with `qwen3:8b`, with `claude-haiku-5-5` ($0.0033), and with no model: [local report](eval/reports/dev-ollama-qwen3-8b-brief_v1.md), [hosted report](eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md), [no-model report](eval/reports/dev-no-model.md), [comparison](docs/EVAL_REPORT.md#2-local-and-hosted-model-compared-brief-60-2026-11-24). The prompt was tuned on this set, so these results prove little. |
-| Sealed set (20 days, run once) | **Pending.** The sealed run comes after the hosted-model check (D-028). |
+| Development set (30 days, used for tuning) | All targets met with `qwen3:8b`, with `claude-haiku-5-5` ($0.0033), and with no model: [local report](eval/reports/dev-ollama-qwen3-8b-brief_v1.md), [hosted report](eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md), [no-model report](eval/reports/dev-no-model.md), [comparison](docs/EVAL_REPORT.md#3-local-and-hosted-model-compared-brief-60-2026-11-24). The prompt was tuned on this set, so these results prove little. |
+| Sealed set (20 days, run once, not used for tuning) | Every target met by the code checks with `qwen3:8b` (3 passes), `claude-haiku-5-5` (1 pass, $0.0037), and no model: [local](eval/reports/sealed-ollama-qwen3-8b-brief_v1.md), [hosted](eval/reports/sealed-hosted-claude-haiku-5-5-brief_v1.md), [no model](eval/reports/sealed-no-model.md). A reading of every sentence found **1 wrong deadline in 99 local sentences** that passed the date check, so the 100% date target is not met by hand. Details: [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md#1-sealed-set-results-2026-11-24-run-once). |
 
 The full report, with every metric against its target and the known limits, is in
 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md).
@@ -51,6 +51,8 @@ The full report, with every metric against its target and the known limits, is i
 ## Limits
 
 - Synthetic data only. The rules and thresholds come from one invented business and have not met real data.
+- The date check tests a date and a time one by one, so a sentence that joins today's date to an item's time can
+  pass (found in the sealed run, RAID R3).
 - The model can still copy names or give a passed date as current (RAID R9). The checks catch wrong values, not
   every awkward sentence; a caught sentence becomes fixed text.
 - The brief can only show what the three tools recorded.

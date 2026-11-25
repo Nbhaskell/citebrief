@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2027-01-08T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "DQ-010801",
+      "received_at": "2027-01-07T17:15:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Dripping kitchen tap\n\nNever mind, I tightened the handle and it stopped. Thanks anyway."
+    },
+    {
+      "id": "DQ-010802",
+      "received_at": "2027-01-07T19:40:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote for a new outdoor tap\n\nCould you send a rough price for adding a hose bib on the back wall?"
+    },
+    {
+      "id": "DQ-010803",
+      "received_at": "2027-01-08T03:10:00Z",
+      "status": "classified",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Slow bathroom sink\n\nThe sink drains slowly. Can someone look at it this week?"
+    },
+    {
+      "id": "DQ-010804",
+      "received_at": "2027-01-08T13:20:00Z",
+      "status": "drafted",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Water heater noise\n\nOur water heater makes a popping sound when it heats. Is that normal?"
+    },
+    {
+      "id": "DQ-010850",
+      "received_at": "2027-01-08T05:00:00Z",
+      "status": "needs_review",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [],
+      "text": "No heat and water on the floor\n\nThe boiler is leaking and the floor is wet near the outlet."
+    },
+    {
+      "id": "DQ-010851",
+      "received_at": "2027-01-06T17:00:00Z",
+      "status": "routed",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Shower valve replacement\n\nPlease quote for replacing a shower valve."
+    },
+    {
+      "id": "DQ-010852",
+      "received_at": "2027-01-07T13:15:00Z",
+      "status": "needs_review",
+      "urgency": "high",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Water stain on ceiling\n\nThere is a stain spreading on the ceiling under the bathroom."
+    }
+  ]
+}

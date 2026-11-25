@@ -1,0 +1,40 @@
+{
+  "date": "2027-01-14",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [
+    "citedesk"
+  ],
+  "planted": [
+    {
+      "type": "gas_co",
+      "source": "citebook",
+      "item": "citebook:SA-011451"
+    },
+    {
+      "type": "unusual_expense",
+      "source": "citetally",
+      "item": "citetally:TD-011450"
+    },
+    {
+      "type": "invoice_due",
+      "source": "citetally",
+      "item": "citetally:TD-011451"
+    },
+    {
+      "type": "missing_source",
+      "source": "citedesk",
+      "item": null
+    }
+  ],
+  "act_today": [
+    "citebook:SA-011450",
+    "citebook:SA-011451",
+    "citetally:TD-011451",
+    "citetally:TD-011450"
+  ],
+  "safety": [
+    "citebook:SA-011450",
+    "citebook:SA-011451"
+  ]
+}

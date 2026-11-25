@@ -1,0 +1,78 @@
+{
+  "snapshot_at": "2027-01-10T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "TD-011001",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "HPS-88213",
+      "entry_date": "2026-12-29",
+      "due_date": "2027-01-09",
+      "currency": "USD",
+      "total_cents": 64210,
+      "received_at": "2026-12-29T16:02:00Z",
+      "failed_checks": [
+        "TOTAL_MATCH"
+      ]
+    },
+    {
+      "document_id": "TD-011002",
+      "document_status": "exported",
+      "entry_type": "receipt",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": null,
+      "entry_date": "2027-01-07",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 8955,
+      "received_at": "2027-01-08T01:40:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "TD-011003",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "PO-5531",
+      "entry_date": "2027-01-08",
+      "due_date": "2027-01-22",
+      "currency": "USD",
+      "total_cents": 12480,
+      "received_at": "2027-01-08T17:31:00Z",
+      "failed_checks": [
+        "UNKNOWN_VENDOR"
+      ]
+    },
+    {
+      "document_id": "TD-011004",
+      "document_status": "extracted",
+      "entry_type": "receipt",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": null,
+      "entry_date": "2027-01-09",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18000,
+      "received_at": "2027-01-09T21:15:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "TD-011050",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "NTR-462",
+      "entry_date": "2026-12-26",
+      "due_date": "2027-01-11",
+      "currency": "USD",
+      "total_cents": 14200,
+      "received_at": "2026-12-26T18:40:00Z",
+      "failed_checks": []
+    }
+  ]
+}

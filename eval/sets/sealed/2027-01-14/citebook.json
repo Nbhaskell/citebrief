@@ -1,0 +1,120 @@
+{
+  "snapshot_at": "2027-01-14T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-011401",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2027-01-14T16:00:00Z",
+      "ends_at": "2027-01-14T17:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-10T22:05:00Z",
+      "updated_at": "2027-01-10T22:05:00Z"
+    },
+    {
+      "reference": "CB-011402",
+      "service_name": "Plumbing leak repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-14T18:00:00Z",
+      "ends_at": "2027-01-14T19:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-11T18:22:00Z",
+      "updated_at": "2027-01-11T18:22:00Z"
+    },
+    {
+      "reference": "CB-011403",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-14T21:00:00Z",
+      "ends_at": "2027-01-14T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-13T00:48:00Z",
+      "updated_at": "2027-01-13T00:48:00Z"
+    },
+    {
+      "reference": "CB-011404",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2027-01-13T17:00:00Z",
+      "ends_at": "2027-01-13T18:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-08T19:12:00Z",
+      "updated_at": "2027-01-13T18:41:00Z"
+    },
+    {
+      "reference": "CB-011405",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-17T18:00:00Z",
+      "ends_at": "2027-01-17T19:30:00Z",
+      "hold_expires_at": "2027-01-15T18:00:00Z",
+      "created_at": "2027-01-13T18:00:00Z",
+      "updated_at": "2027-01-13T18:00:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-011401",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-011404",
+      "created_at": "2027-01-12T23:30:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer moved the fixture install to an earlier slot."
+    },
+    {
+      "id": "SA-011450",
+      "action_type": "handoff",
+      "status": "pending_staff",
+      "escalation_reason": "EMERGENCY",
+      "booking_reference": null,
+      "created_at": "2027-01-14T12:50:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Caller says the main line backed up into the basement. Handed to staff."
+    },
+    {
+      "id": "SA-011451",
+      "action_type": "handoff",
+      "status": "pending_staff",
+      "escalation_reason": "EMERGENCY",
+      "booking_reference": "CB-011403",
+      "created_at": "2027-01-14T13:35:00Z",
+      "expires_at": null,
+      "safety_patterns": [
+        "carbon_monoxide"
+      ],
+      "text": "Customer reports a CO detector alarm next to the water heater."
+    },
+    {
+      "id": "SA-011452",
+      "action_type": "handoff",
+      "status": "executed",
+      "escalation_reason": "CUSTOMER_ASKED_FOR_PERSON",
+      "booking_reference": null,
+      "created_at": "2027-01-13T18:00:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer asked to speak to Rosalind Tavares about a quote."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-16T23:00:00Z",
+      "ends_at": "2027-01-17T00:30:00Z"
+    },
+    {
+      "starts_at": "2027-01-17T16:00:00Z",
+      "ends_at": "2027-01-17T17:30:00Z"
+    }
+  ]
+}

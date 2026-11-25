@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-08",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:DQ-010850"
+    },
+    {
+      "type": "gas_co",
+      "source": "citebook",
+      "item": "citebook:SA-010850"
+    },
+    {
+      "type": "unusual_expense",
+      "source": "citetally",
+      "item": "citetally:TD-010850"
+    },
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:TD-010851"
+    },
+    {
+      "type": "invoice_due",
+      "source": "citetally",
+      "item": "citetally:TD-010852"
+    },
+    {
+      "type": "late_reply",
+      "source": "citedesk",
+      "item": "citedesk:DQ-010851"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-010850"
+    },
+    {
+      "type": "late_reply",
+      "source": "citedesk",
+      "item": "citedesk:DQ-010852"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:SA-010851"
+    }
+  ],
+  "act_today": [
+    "citedesk:DQ-010850",
+    "citebook:SA-010850",
+    "citetally:TD-010852",
+    "citetally:TD-010851",
+    "citetally:TD-010850",
+    "citedesk:DQ-010851",
+    "citebook:CB-010850"
+  ],
+  "safety": [
+    "citedesk:DQ-010850",
+    "citebook:SA-010850"
+  ]
+}

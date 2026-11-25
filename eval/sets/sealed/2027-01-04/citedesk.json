@@ -1,0 +1,74 @@
+{
+  "snapshot_at": "2027-01-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "DQ-010401",
+      "received_at": "2027-01-03T17:15:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Dripping kitchen tap\n\nNever mind, I tightened the handle and it stopped. Thanks anyway."
+    },
+    {
+      "id": "DQ-010402",
+      "received_at": "2027-01-03T19:40:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote for a new outdoor tap\n\nCould you send a rough price for adding a hose bib on the back wall?"
+    },
+    {
+      "id": "DQ-010403",
+      "received_at": "2027-01-04T03:10:00Z",
+      "status": "classified",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Slow bathroom sink\n\nThe sink drains slowly. Can someone look at it this week?"
+    },
+    {
+      "id": "DQ-010404",
+      "received_at": "2027-01-04T13:20:00Z",
+      "status": "drafted",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Water heater noise\n\nOur water heater makes a popping sound when it heats. Is that normal?"
+    },
+    {
+      "id": "DQ-010450",
+      "received_at": "2027-01-04T13:30:00Z",
+      "status": "escalated",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "gas_smell"
+      ],
+      "text": "Smell of gas in the basement\n\nThere is a strong gas smell near the furnace. What should we do?"
+    },
+    {
+      "id": "DQ-010451",
+      "received_at": "2026-12-31T22:00:00Z",
+      "status": "rejected",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Garbage disposal jammed\n\nThe disposal hums but does not turn. Can you come out?"
+    },
+    {
+      "id": "DQ-010452",
+      "received_at": "2027-01-03T02:05:00Z",
+      "status": "received",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Toilet runs all night\n\nThe toilet keeps running. No rush."
+    }
+  ]
+}

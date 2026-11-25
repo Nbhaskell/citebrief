@@ -1,0 +1,96 @@
+{
+  "snapshot_at": "2027-01-12T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-011201",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2027-01-12T16:00:00Z",
+      "ends_at": "2027-01-12T17:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-08T22:05:00Z",
+      "updated_at": "2027-01-08T22:05:00Z"
+    },
+    {
+      "reference": "CB-011202",
+      "service_name": "Plumbing leak repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-12T18:00:00Z",
+      "ends_at": "2027-01-12T19:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-09T18:22:00Z",
+      "updated_at": "2027-01-09T18:22:00Z"
+    },
+    {
+      "reference": "CB-011203",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-12T21:00:00Z",
+      "ends_at": "2027-01-12T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-11T00:48:00Z",
+      "updated_at": "2027-01-11T00:48:00Z"
+    },
+    {
+      "reference": "CB-011204",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2027-01-11T17:00:00Z",
+      "ends_at": "2027-01-11T18:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-06T19:12:00Z",
+      "updated_at": "2027-01-11T18:41:00Z"
+    },
+    {
+      "reference": "CB-011205",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-15T18:00:00Z",
+      "ends_at": "2027-01-15T19:30:00Z",
+      "hold_expires_at": "2027-01-13T18:00:00Z",
+      "created_at": "2027-01-11T18:00:00Z",
+      "updated_at": "2027-01-11T18:00:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-011201",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-011204",
+      "created_at": "2027-01-10T23:30:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer moved the fixture install to an earlier slot."
+    },
+    {
+      "id": "SA-011250",
+      "action_type": "reschedule",
+      "status": "proposed",
+      "escalation_reason": "LATE_RESCHEDULE",
+      "booking_reference": "CB-011202",
+      "created_at": "2027-01-11T23:10:00Z",
+      "expires_at": "2027-01-13T01:00:00Z",
+      "safety_patterns": [],
+      "text": "Customer asks to move the leak repair to Thursday."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-14T23:00:00Z",
+      "ends_at": "2027-01-15T00:30:00Z"
+    },
+    {
+      "starts_at": "2027-01-15T16:00:00Z",
+      "ends_at": "2027-01-15T17:30:00Z"
+    }
+  ]
+}

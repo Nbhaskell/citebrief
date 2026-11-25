@@ -12,8 +12,8 @@ Status on 2026-11-24: draft. Items that wait on other work name their blocker.
 | 1 | CI passes on `main` (ruff, format, mypy, pytest, personal-info check, secret scan) | Open | Check the last run on `main` on the go-live day |
 | 2 | The README setup works in a fresh clone on Windows 11, exactly as written | Done 2026-11-24 | Fresh clone, Python 3.13 venv: `pip install`, `.env` from `.env.example`, one build, `pytest`: 253 passed, 1 skipped (needs the Citedesk repository next to it) |
 | 3 | Hosted-model check done, with the spend limit set in the provider console | Done 2026-11-24 | BRIEF-44: one development day (2026-12-14), 0 check failures, about $0.0003; limit $5 (D-031). The API key expires on 2026-12-24 |
-| 4 | Sealed set run once, and its results in `docs/EVAL_REPORT.md` | Open | BRIEF-62, after item 3 (D-028) |
-| 5 | README "Results" shows the sealed results, with each number linked to its report | Open | After item 4 |
+| 4 | Sealed set run once, and its results in `docs/EVAL_REPORT.md` | Done 2026-11-24 | BRIEF-62, frozen at `3e0e22a`; `docs/EVAL_REPORT.md` Section 1 |
+| 5 | README "Results" shows the sealed results, with each number linked to its report | Done 2026-11-24 | README "Results", including the target missed by hand |
 | 6 | User guide written | Done 2026-11-24 | `docs/USER_GUIDE.md` (BRIEF-78) |
 | 7 | Demo recorded: one normal day, one blocked wrong number, one quiet day | Open | Script and demo days ready: `docs/DEMO_SCRIPT.md`, `tests/test_demo.py`. Recording not made |
 | 8 | Recording checked frame by frame for paths, keys, email addresses, and real names | Open | After item 7 |

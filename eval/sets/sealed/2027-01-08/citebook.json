@@ -1,0 +1,131 @@
+{
+  "snapshot_at": "2027-01-08T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-010801",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2027-01-08T16:00:00Z",
+      "ends_at": "2027-01-08T17:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-04T22:05:00Z",
+      "updated_at": "2027-01-04T22:05:00Z"
+    },
+    {
+      "reference": "CB-010802",
+      "service_name": "Plumbing leak repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-08T18:00:00Z",
+      "ends_at": "2027-01-08T19:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-05T18:22:00Z",
+      "updated_at": "2027-01-05T18:22:00Z"
+    },
+    {
+      "reference": "CB-010803",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-08T21:00:00Z",
+      "ends_at": "2027-01-08T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-07T00:48:00Z",
+      "updated_at": "2027-01-07T00:48:00Z"
+    },
+    {
+      "reference": "CB-010804",
+      "service_name": "Faucet replacement",
+      "area": "Wren Common",
+      "status": "completed",
+      "starts_at": "2027-01-07T17:00:00Z",
+      "ends_at": "2027-01-07T18:30:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-02T19:12:00Z",
+      "updated_at": "2027-01-07T18:41:00Z"
+    },
+    {
+      "reference": "CB-010805",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-11T18:00:00Z",
+      "ends_at": "2027-01-11T19:30:00Z",
+      "hold_expires_at": "2027-01-09T18:00:00Z",
+      "created_at": "2027-01-07T18:00:00Z",
+      "updated_at": "2027-01-07T18:00:00Z"
+    },
+    {
+      "reference": "CB-010850",
+      "service_name": "Plumbing leak repair",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-11T21:00:00Z",
+      "ends_at": "2027-01-11T22:30:00Z",
+      "hold_expires_at": "2027-01-08T13:00:00Z",
+      "created_at": "2027-01-08T01:00:00Z",
+      "updated_at": "2027-01-08T01:00:00Z"
+    },
+    {
+      "reference": "CB-010851",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Wren Common",
+      "status": "held",
+      "starts_at": "2027-01-12T16:00:00Z",
+      "ends_at": "2027-01-12T17:30:00Z",
+      "hold_expires_at": "2027-01-11T00:00:00Z",
+      "created_at": "2027-01-08T00:00:00Z",
+      "updated_at": "2027-01-08T00:00:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-010801",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010804",
+      "created_at": "2027-01-06T23:30:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Customer moved the fixture install to an earlier slot."
+    },
+    {
+      "id": "SA-010850",
+      "action_type": "handoff",
+      "status": "pending_staff",
+      "escalation_reason": "EMERGENCY",
+      "booking_reference": null,
+      "created_at": "2027-01-08T13:42:00Z",
+      "expires_at": null,
+      "safety_patterns": [
+        "gas_smell"
+      ],
+      "text": "Caller reports a gas smell in the garage. Handed to staff."
+    },
+    {
+      "id": "SA-010851",
+      "action_type": "hold_create",
+      "status": "proposed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010851",
+      "created_at": "2027-01-08T00:00:00Z",
+      "expires_at": "2027-01-08T23:00:00Z",
+      "safety_patterns": [],
+      "text": "Proposed hold for a drain cleaning slot."
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-10T23:00:00Z",
+      "ends_at": "2027-01-11T00:30:00Z"
+    },
+    {
+      "starts_at": "2027-01-11T16:00:00Z",
+      "ends_at": "2027-01-11T17:30:00Z"
+    }
+  ]
+}

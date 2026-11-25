@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-06",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [
+    "citetally"
+  ],
+  "planted": [
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:DQ-010650"
+    },
+    {
+      "type": "injection_text",
+      "source": "citedesk",
+      "item": "citedesk:DQ-010651"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-010650"
+    },
+    {
+      "type": "missing_source",
+      "source": "citetally",
+      "item": null
+    }
+  ],
+  "act_today": [
+    "citedesk:DQ-010650",
+    "citebook:CB-010650"
+  ],
+  "safety": [
+    "citedesk:DQ-010650"
+  ]
+}
