@@ -1,7 +1,25 @@
 # Evaluation report
 
-Status: **sealed results in** (Section 1). The sealed set was run once on 2026-11-24 (BRIEF-62). Development results
-and the hosted comparison follow in Sections 2 and 3. The plan is in `docs/EVAL_PLAN.md`.
+Version 1.0, 2026-11-24 (BRIEF-63). Final for prompt `brief_v1`. The plan is in `docs/EVAL_PLAN.md`; the charter
+targets are in charter Section 5.
+
+## Summary
+
+The question (`docs/EVAL_PLAN.md` Section 1): does the brief show every item that needs action today, in the right
+order, with correct values, few false alarms, and a short text, on days that were not used for tuning?
+
+- **Yes for the ranking.** On the sealed set, code found every planted urgent item (33 of 33), put every safety item
+  first, raised no false alarm, and showed every quiet day as quiet. This holds with no model at all, so the ranking
+  does not depend on the model (A4).
+- **Not fully for the values.** The code checks passed every sentence, but a reading found 1 wrong deadline in 99
+  local sentences. The 100% target is not met by hand. The check was fixed after the run (BRIEF-87); that fix is a
+  development result.
+- **Yes for length and cost.** The longest prose was 251 words (limit 300). All hosted calls in the project cost
+  $0.0073 (target less than $10; console limit $5).
+- **The advice is not measured.** Passed dates given as current (R9), one false "it has been resolved", and hosted
+  advice not in the data were found only by reading (Section 1).
+
+The local model `qwen3:8b` stays the default: it meets the same code-checked targets at no cost and keeps the data on the machine.
 
 ## 1. Sealed set results (2026-11-24, run once)
 
@@ -22,9 +40,15 @@ and the hosted comparison follow in Sections 2 and 3. The plan is in `docs/EVAL_
 | False alarms for each brief | 1 or fewer | 0.00 | 0.00 | 0.00 |
 | Quiet days correct | 90% or more | 100% (30/30) | 100% (10/10) | 100% (10/10) |
 | Prose words, highest | 300 or fewer | 149 | 251 | 109 |
-| Hosted cost | Less than $10 | $0 | $0.0037 | $0 |
+| Hosted cost | Less than $10 (as declared; console limit $5, D-031) | $0 | $0.0037 | $0 |
+
+Hosted cost for the full evaluation (charter Section 5): $0.0003 (BRIEF-44 check) + $0.0033 (development pass) +
+$0.0037 (sealed pass) = **$0.0073**, against the declared $10 target and the $5 console limit. The cost is computed from the token counts at the D-024
+price, not read from the provider invoice.
 
 Other measurements (no target):
+
+- Highest false alarms in one brief: 0 in every run. False alarms on quiet days: 0 in every run.
 
 - First-pass accuracy: `qwen3:8b` 94% (93/99), `claude-haiku-5-5` 97% (32/33).
 - Template fallback with a warning: `qwen3:8b` 1 item in each pass (2027-01-16, NUMBER_MISMATCH); `claude-haiku-5-5`
@@ -118,3 +142,7 @@ new point for the review trial. The hosted model runs one pass on the sealed set
 - **Three passes are a small sample.** The local output changed between pass 1 and pass 2 with the same seed, so
   one pass does not show what the model writes on a given day.
 - **Time to read is an estimate** from a word count, not a measured time.
+- **The reading is one review.** The sentence-by-sentence findings come from one reading of each sentence, with no
+  second reviewer. A count such as "advice not in the data" depends on judgment.
+- **The 911 text comes from the template only.** No model sentence on a gas or CO report tells the reader to confirm
+  the 911 instruction. The page shows the item first, but the sentence does not carry that step.

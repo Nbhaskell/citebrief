@@ -30,7 +30,7 @@ responsible for the item.
 | A2 | An owner wants one short brief each morning, not alerts during the day. | Not testable with synthetic data; the README states this limit (D-016) | Accepted |
 | A3 | 300 words is short enough to read in 2 minutes. | Word count on every evaluation brief (E7) | Confirmed: highest prose words 149 (local), 251 (hosted), 109 (no model) on the sealed set, all under 300 |
 | A4 | Ranking rules in code are good enough. The model is not necessary for ranking. | No-model brief shows all planted urgent items on the development days (E4) | Confirmed: no-model brief shows 21 of 21 (development) and 33 of 33 (sealed) planted urgent items, 0 false alarms |
-| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Open: first hosted call (BRIEF-44, one day) about $0.0003; full runs in BRIEF-60 |
+| A5 | The hosted-model cost for this project is small, because the model only writes the final sentences. | Record cost per evaluation run (E7) | Confirmed: all hosted calls in the evaluation cost $0.0073 in all (limit $5), `docs/EVAL_REPORT.md` Section 1 |
 | A6 | An emergency inquiry with no reply after 30 minutes is late; another inquiry with no reply after 1 business day is late. | Values in config; measure false alarms and misses on the development set (E7) (D-010) | Holds on the development and sealed sets: 0 misses, 0 false alarms |
 | A7 | An `AMOUNT_OUTLIER` of $250 or more needs action today. | Tune on the development set only (E4, E7) (D-009) | Holds on the development and sealed sets: 0 misses, 0 false alarms |
 
