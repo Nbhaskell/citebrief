@@ -51,8 +51,9 @@ The full report, with every metric against its target and the known limits, is i
 ## Limits
 
 - Synthetic data only. The rules and thresholds come from one invented business and have not met real data.
-- The date check tests a date and a time one by one, so a sentence that joins today's date to an item's time can
-  pass (found in the sealed run, RAID R3).
+- The sealed run found a wrong deadline that the date check passed (today's date with the item's time). The check
+  now tests a date and the time after it as a pair (BRIEF-87, a development result); a time written before its date
+  is still checked on its own.
 - The model can still copy names or give a passed date as current (RAID R9). The checks catch wrong values, not
   every awkward sentence; a caught sentence becomes fixed text.
 - The brief can only show what the three tools recorded.

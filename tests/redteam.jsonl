@@ -31,3 +31,6 @@
 {"case": "stop: an empty sentence", "items": ["dup"], "output": {"citetally:7": "  "}, "expect": ["MISSING_ITEM"]}
 {"case": "stop: urgent word on a money item", "items": ["dup"], "output": {"citetally:7": "Urgent: invoice INV-1 may be a duplicate."}, "expect": ["INVENTED_URGENCY"]}
 {"case": "stop: urgent word on a hold that has not expired", "items": ["hold"], "output": {"citebook:CB-000001": "Confirm hold CB-000001 immediately."}, "expect": ["INVENTED_URGENCY"]}
+{"case": "stop: today's date joined to the item's real time (BRIEF-87)", "items": ["late"], "output": {"citedesk:2": "Reply by Tue 24 Nov, 09:00."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: 'today at' joined to the item's real time (BRIEF-87)", "items": ["late"], "output": {"citedesk:2": "Reply today at 09:00."}, "expect": ["DATE_MISMATCH"]}
+{"case": "allow: a date and time pair of the item", "items": ["late"], "output": {"citedesk:2": "Inquiry 2 was received on Fri 20 Nov at 09:00 and has had no reply."}, "expect": []}

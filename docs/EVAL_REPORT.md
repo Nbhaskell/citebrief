@@ -51,6 +51,12 @@ Found by reading every sealed sentence (no metric covers these):
 These results are final for `brief_v1`. Any fix after this run is a development result (`docs/EVAL_PLAN.md`
 Section 6).
 
+**Development result after the sealed run (BRIEF-87, 2026-11-24).** The date check now also tests a date and the
+clock time right after it as one pair ("Fri 8 Jan, 09:00", "today at 08:19"). The new check was run on all 201
+recorded model sentences (development and sealed, local and hosted): it stops the wrong deadline above and gives
+no new failure on the other 200. A time written before its date ("09:00 on Fri 8 Jan") is still checked one by one.
+The sealed numbers above do not change.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

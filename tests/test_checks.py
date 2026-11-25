@@ -64,6 +64,7 @@ def test_the_parser_reads_each_value_format() -> None:
     assert p.cents == [125000] and p.numbers == [3]
     assert [d.isoformat() for d in p.dates] == ["2026-11-25", "2026-11-26"]
     assert [t.isoformat() for t in p.times] == ["17:00:00", "17:00:00"]
+    assert [(d.isoformat(), t.isoformat()) for d, t in p.pairs] == [("2026-11-25", "17:00:00")]
     late_year = parse("due 2 January", TODAY).dates[0]
     assert late_year.year == 2027  # the nearest 2 January to 24 Nov 2026
 

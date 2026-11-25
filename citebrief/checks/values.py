@@ -4,7 +4,8 @@ A sentence is read in a fixed order. Each match is blanked before the next step,
 text is read as one value only:
 
 1. item keys ("citedesk:1042") and IDs ("CB-121419", "INV-91800");
-2. dates ("Wed 25 Nov", "25 November", "Nov 25", "Friday", "today", "tomorrow");
+2. dates ("Wed 25 Nov", "25 November", "Nov 25", "Friday", "today", "tomorrow"); a date with a clock
+   time right after it ("Wed 25 Nov, 17:00", "today at 08:19") is also kept as a pair (BRIEF-87);
 3. times ("17:00", "5 p.m.", "10am");
 4. money ("$1,250", "$1,250.00", "1,250 dollars"), in integer cents;
 5. the other whole numbers.
@@ -71,6 +72,8 @@ _FULL_DAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 WEEKDAY = re.compile(rf"\b({_FULL_DAYS})\b", re.I)  # bare short names ("sat", "wed") are words
 RELATIVE = re.compile(r"\b(today|tomorrow|yesterday)\b", re.I)
 CLOCK = re.compile(r"\b(\d{1,2}):(\d{2})(?:\s*([ap])\.?m\.?)?(?!\w)", re.I)
+# A clock time right after a date: ", 17:00", " at 8:19 a.m.". A time before the date is not paired.
+PAIR_TIME = re.compile(r",?\s*(?:at\s+)?(\d{1,2}):(\d{2})(?:\s*([ap])\.?m\.?)?(?!\w)", re.I)
 HOUR = re.compile(r"\b(\d{1,2})\s*([ap])\.?m\.?(?!\w)", re.I)
 MONEY = re.compile(r"\$\s?(\d[\d,]*)(\.\d{1,2})?|\b(\d[\d,]*)(\.\d{1,2})?\s+dollars\b", re.I)
 NUMBER = re.compile(r"\b\d[\d,]*(?:\.\d+)?\b")
@@ -83,6 +86,7 @@ class Parsed:
     dates: list[dt.date] = field(default_factory=list)
     weekdays: list[int] = field(default_factory=list)  # a weekday name with no date
     times: list[dt.time] = field(default_factory=list)
+    pairs: list[tuple[dt.date, dt.time]] = field(default_factory=list)
     cents: list[int] = field(default_factory=list)
     numbers: list[int] = field(default_factory=list)
 
@@ -94,6 +98,7 @@ class Allowed:
     ids: frozenset[str]
     dates: frozenset[dt.date]
     times: frozenset[dt.time]
+    pairs: frozenset[tuple[dt.date, dt.time]]
     cents: frozenset[int]
     numbers: frozenset[int]
 
@@ -138,15 +143,23 @@ def parse(sentence: str, today: dt.date) -> Parsed:
 
     out.keys = [m.group(0).lower() for m in take(KEY)]
     out.ids = [m.group(0) for m in take(ID)]
+
+    def add_date(date: dt.date | None, end: int) -> None:
+        if date is None:
+            return
+        out.dates.append(date)
+        if (t := PAIR_TIME.match(text, end)) and (
+            time := _hour(int(t.group(1)), int(t.group(2)), t.group(3))
+        ):
+            out.pairs.append((date, time))
+
     for m in take(DAY_MONTH):
-        if date := _near_year(MONTHS[m.group(3).lower()], int(m.group(2)), today):
-            out.dates.append(date)
+        add_date(_near_year(MONTHS[m.group(3).lower()], int(m.group(2)), today), m.end())
     for m in take(MONTH_DAY):
-        if date := _near_year(MONTHS[m.group(2).lower()], int(m.group(3)), today):
-            out.dates.append(date)
+        add_date(_near_year(MONTHS[m.group(2).lower()], int(m.group(3)), today), m.end())
     for m in take(RELATIVE):
         shift = {"today": 0, "tomorrow": 1, "yesterday": -1}[m.group(1).lower()]
-        out.dates.append(today + dt.timedelta(days=shift))
+        add_date(today + dt.timedelta(days=shift), m.end())
     out.weekdays = [WEEKDAYS[m.group(1).lower()] for m in take(WEEKDAY)]
     for m in take(CLOCK):
         if time := _hour(int(m.group(1)), int(m.group(2)), m.group(3)):
@@ -192,6 +205,7 @@ def allowed(r: Ranked, today: dt.date) -> Allowed:
         ids=frozenset(i for i in ids if i),
         dates=frozenset(dates),
         times=frozenset(m.time().replace(second=0, microsecond=0) for m in local),
+        pairs=frozenset((m.date(), m.time().replace(second=0, microsecond=0)) for m in local),
         cents=frozenset({item.amount_cents} if item.amount_cents is not None else set()),
         numbers=frozenset(numbers),
     )

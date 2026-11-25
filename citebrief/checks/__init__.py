@@ -46,16 +46,18 @@ def number_mismatch(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[
 
 
 def date_mismatch(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[CheckFailure]:
-    """Each date, weekday, and time in a sentence is a date or time of that item, or today."""
+    """Each date, weekday, and time in a sentence is a date or time of that item, or today.
+
+    A date with a time right after it must also be one moment of the item (BRIEF-87).
+    """
     failures = []
     for r, text, ok in _own(texts, ranked, today):
         p = parse(text, today)
-        # shortcut: a date and a time are checked one by one, not as a pair; pair them if E7
-        # finds a sentence that joins a real date to another real time of the same item.
         wrong = (
             any(d not in ok.dates for d in p.dates)
             or any(w not in {d.weekday() for d in ok.dates} for w in p.weekdays)
             or any(t not in ok.times for t in p.times)
+            or any(pair not in ok.pairs for pair in p.pairs)
         )
         if wrong:
             failures.append(CheckFailure(r.key, "DATE_MISMATCH"))
