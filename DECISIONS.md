@@ -283,3 +283,11 @@ The Citedesk adoption (its D-118) found that `--cite-input-border` (#8a9099) on 
 v1.1.1 changes the light value to #858b94: 3.12:1 on Canvas and 3.43:1 on Surface. The dark value (#6f7782) already
 passes (4.07:1 on Canvas, 3.69:1 on Surface). The contrast test now checks Input Border on Canvas in both themes.
 No Citebrief page has an input, so the brief does not change. Each app copies the two files again.
+
+### D-037. Design system v1.1.2: a lighter dark primary
+The Citebook adoption (its D-098) found that the dark `--cite-primary` (#2f5f99) on `--cite-surface` has a contrast
+of 2.56:1. Primary is also a line color (the current tab, the primary button edge, a focused input), so it needs 3:1.
+The test checked Primary only as a background for white text. v1.1.2 changes the dark Primary to #376fb3 (3.25:1 on
+Surface, 3.59:1 on Canvas, white text 5.14:1) and the dark Primary Hover to #3b77bf (white text 4.59:1). The light
+values already pass. The contrast test now checks Primary on Surface and on Canvas in both themes. Citebrief pins the
+light theme, so the brief does not change. Each app copies the two files again.

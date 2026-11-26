@@ -144,6 +144,8 @@ PAIRS = [
 UI_PAIRS = [
     ("input-border", "surface"),
     ("input-border", "canvas"),
+    ("primary", "surface"),
+    ("primary", "canvas"),
     ("focus", "surface"),
     ("focus", "canvas"),
 ]
