@@ -6,7 +6,7 @@ Update this log each week. Record each change in the weekly status report.
 In this log, "owner" means the simulated business owner only. The "Lead" column shows the project role that is
 responsible for the item.
 
-**Last review:** 2026-11-24
+**Last review:** 2026-11-27
 
 ## Risks
 
@@ -21,6 +21,8 @@ responsible for the item.
 | R7 | The sister projects use different emergency lists (Citedesk counts electrical; Citebook counts uncontrolled leaks). The union rule can add false alarms. | Medium | Medium | Union of source flags so no flagged item is missed (D-008); measure false alarms per source in E7 | PM | Open |
 | R8 | The Atlassian connector uses the V1 endpoint, which Atlassian removes on 2027-03-01. | Low | Low | The project ends on 2027-01-10; move the connector to `https://mcp.atlassian.com/v2/mcp` if the board is used after that date | PM | Open |
 | R9 | The local model copies people's names from source text, and sometimes gives a passed date as "due by". The E6 checks do not look for names. | Medium | High | Prompt v1 forbids both (D-025); E7 measures them on the development set: 2 of 21 local sentences give a passed date as current, 0 of 21 hosted (BRIEF-60); sealed set: local gives a passed date as current in all 3 passes on one item and writes "it has been resolved" once, hosted 0 passed dates but adds advice; a prompt change is a ticket with the label `prompt` | PM | Open |
+| R10 | The hosted API key expires on 2026-12-24, before the project ends on 2027-01-10. Hosted runs after that date fail. | Low | High | The local model is the default and the evaluation is done; renew the key before 2026-12-24 only if a hosted run is needed after that date | PM | Open |
+| R11 | The copies of the design system in Citetally, Citedesk, and Citebook drift from the source in Citebrief. | Low | Medium | Copy `design/cite-tokens.css` and `DESIGN.md` unchanged; change a value in Citebrief first (D-034); the contrast test in Citebrief checks both themes. On 2026-11-27 all three copies are the same as v1.1.2 | PM | Open |
 
 ## Assumptions
 
