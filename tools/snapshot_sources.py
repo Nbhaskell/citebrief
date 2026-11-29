@@ -258,25 +258,36 @@ def build(source: str, conn: sqlite3.Connection, at: dt.datetime) -> dict[str, s
     return files
 
 
+def snapshot(paths: dict[str, Path], out: Path, at: dt.datetime) -> list[str]:
+    """Write the files of each source into `out`; return the sources that failed.
+
+    A failed source writes no file. The error class name is printed, not the error text, which
+    can hold source values (logs hold IDs and codes only).
+    """
+    failed = []
+    for source, path in paths.items():
+        try:
+            with closing(connect_ro(path)) as conn:
+                files = build(source, conn, at)
+        except (OSError, ImportError, sqlite3.Error, ValidationError) as error:
+            failed.append(source)
+            print(f"{source}: not written: {type(error).__name__}", file=sys.stderr)
+            continue
+        out.mkdir(parents=True, exist_ok=True)
+        for name, text in files.items():
+            (out / name).write_text(text, encoding="utf-8", newline="\n")
+            print(f"Wrote {(out / name).as_posix()}")
+    return failed
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.snapshot_sources")
     for source, default in DEFAULTS.items():
         parser.add_argument(f"--{source}", type=Path, default=default, metavar="PATH")
+    parser.add_argument("--out", type=Path, default=OUT, metavar="FOLDER")
     args = parser.parse_args(argv)
     at = dt.datetime.now(dt.UTC).replace(microsecond=0)
-    failed = []
-    for source in DEFAULTS:
-        try:
-            with closing(connect_ro(getattr(args, source))) as conn:
-                files = build(source, conn, at)
-        except (OSError, sqlite3.Error, ValidationError) as error:
-            failed.append(source)
-            print(f"{source}: not written: {error}", file=sys.stderr)
-            continue
-        OUT.mkdir(parents=True, exist_ok=True)
-        for name, text in files.items():
-            (OUT / name).write_text(text, encoding="utf-8", newline="\n")
-            print(f"Wrote {(OUT / name).relative_to(ROOT).as_posix()}")
+    failed = snapshot({s: getattr(args, s) for s in DEFAULTS}, args.out, at)
     return 1 if failed else 0
 
 

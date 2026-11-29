@@ -291,3 +291,17 @@ The test checked Primary only as a background for white text. v1.1.2 changes the
 Surface, 3.59:1 on Canvas, white text 5.14:1) and the dark Primary Hover to #3b77bf (white text 4.59:1). The light
 values already pass. The contrast test now checks Primary on Surface and on Canvas in both themes. Citebrief pins the
 light theme, so the brief does not change. Each app copies the two files again.
+
+### D-038. A live read-only snapshot is the input of today's brief
+Until 2026-11-29 the sister databases were read one time (BRIEF-23), and the brief was built only from frozen
+snapshots and generated days. `python -m citebrief live` now takes a new read-only snapshot of the three sister
+databases into `out/live/<date>/` (git-ignored) and builds that day's brief from it (BRIEF-93). This is still a
+read-only snapshot in the sense of the charter scope and D-007: each database opens with `mode=ro`, and the sister
+repositories do not change. The snapshot tool takes `--out`; its default stays `fixtures/snapshots/`.
+
+- **Old files:** before each live run, the source files in that day folder are removed, so a source that fails
+  reads as missing in the brief, not as an older snapshot.
+- **Failures:** a missing database, a read error, a contract error, or a missing Citedesk safety module skips that
+  source. Only the error class name is printed (logs hold IDs and codes only).
+- **Date:** the brief date is today on the machine's clock unless `--date` gives one. The sister apps keep their own
+  demo clocks; one clock for all four apps is a later step.

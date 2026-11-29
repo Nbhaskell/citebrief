@@ -21,6 +21,9 @@ from citebrief.score import report_markdown, score_day
 from citebrief.template import item_sentence
 from citebrief.writer import PROMPT_VERSION
 from tools.hash_set import hash_set
+from tools.snapshot_sources import CSV_NAME, DEFAULTS, snapshot
+
+LIVE = Path("out/live")
 
 
 def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) -> Path:
@@ -53,6 +56,26 @@ def build(day_dir: Path, out_dir: Path, *, no_model: bool, env: dict[str, str]) 
     (out_dir / "index.html").write_text(render_index(out_dir), encoding="utf-8", newline="\n")
     event("brief_written", date=record.brief_date.isoformat(), warning=record.warning)
     return path
+
+
+def live(
+    brief_date: dt.date,
+    out_dir: Path,
+    *,
+    no_model: bool,
+    env: dict[str, str],
+    paths: dict[str, Path] | None = None,
+    live_root: Path = LIVE,
+) -> Path:
+    """Snapshot the sister databases (read-only) into a day folder, then build its brief (D-038)."""
+    day_dir = live_root / brief_date.isoformat()
+    for name in ("citedesk.json", "citebook.json", "citetally.json", CSV_NAME):
+        (day_dir / name).unlink(missing_ok=True)  # a failed source reads as missing, not stale
+    at = dt.datetime.now(dt.UTC).replace(microsecond=0)
+    day_dir.mkdir(parents=True, exist_ok=True)
+    for source in snapshot(paths or DEFAULTS, day_dir, at):
+        event("snapshot_failed", name=source)
+    return build(day_dir, out_dir, no_model=no_model, env=env)
 
 
 def evaluate(set_dir: Path, name: str, *, passes: int, no_model: bool, env: dict[str, str]) -> Path:
@@ -92,6 +115,10 @@ def main(argv: list[str] | None = None) -> int:
     build_cmd.add_argument("--day", type=Path, required=True)
     build_cmd.add_argument("--out", type=Path, default=Path("out/briefs"))
     build_cmd.add_argument("--no-model", action="store_true")
+    live_cmd = commands.add_parser("live", help="snapshot the sister apps, then build the brief")
+    live_cmd.add_argument("--date", type=dt.date.fromisoformat, default=dt.date.today())
+    live_cmd.add_argument("--out", type=Path, default=Path("out/briefs"))
+    live_cmd.add_argument("--no-model", action="store_true")
     eval_cmd = commands.add_parser("eval", help="build, score, and report a whole set")
     eval_cmd.add_argument("--set", type=Path, required=True, dest="set_dir")
     eval_cmd.add_argument("--name", required=True, help="the run and report name")
@@ -107,6 +134,9 @@ def main(argv: list[str] | None = None) -> int:
                 args.set_dir, args.name, passes=args.passes, no_model=args.no_model, env=load_env()
             )
             print(report)
+            return 0
+        if args.command == "live":
+            print(live(args.date, args.out, no_model=args.no_model, env=load_env()))
             return 0
         path = build(args.day, args.out, no_model=args.no_model, env=load_env())
     except ConfigError as exc:

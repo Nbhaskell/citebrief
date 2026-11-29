@@ -287,9 +287,10 @@ All model calls go through `ModelProvider`. Tests use `FakeProvider`, which retu
 |---|---|
 | `python -m citebrief build --day eval/sets/dev/2026-12-01` | Build one brief into `out/briefs/` |
 | `python -m citebrief build --day ... --no-model` | Build the template-only brief (E4 baseline) |
+| `python -m citebrief live [--date YYYY-MM-DD] [--no-model]` | Take a read-only snapshot of the sister databases into `out/live/<date>/`, then build that day's brief (D-038) |
 | `python -m citebrief eval --set eval/sets/dev --name dev-ollama --passes 1 [--no-model]` | Build and score every day of a set into `eval/runs/<name>/`, and write `eval/reports/<name>.md`; the provider comes from `CITEBRIEF_MODEL_PROVIDER` |
 | `python tools/generate_days.py --set dev --seed 1` | Write the development days and answer keys |
-| `python tools/snapshot_sources.py` | Write read-only snapshots into `fixtures/snapshots/` |
+| `python tools/snapshot_sources.py [--out FOLDER]` | Write read-only snapshots into `fixtures/snapshots/` (or `FOLDER`) |
 | `python tools/extract_business.py` | Write `fixtures/business/kestrel_hollow.json` |
 | `python tools/export_schemas.py` | Write `schemas/` from the contract models |
 | `python -m tools.hash_set <folder>` | Print the SHA-256 of a set |

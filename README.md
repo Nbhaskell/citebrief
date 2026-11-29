@@ -116,6 +116,13 @@ Run the tests (no model, GPU, or network needed):
 pytest
 ```
 
+Build today's brief from the sister apps' own databases (read-only, D-038). The apps are expected in folders
+next to this one (`citedesk`, `citebook`, `citetally`); a missing database shows as missing in the brief:
+
+```powershell
+python -m citebrief live
+```
+
 More commands: `python -m citebrief eval --set eval/sets/dev --name dev-check --no-model` builds and scores the
 whole development set. [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) builds the three demo days. All settings are in
 [docs/TRD.md](docs/TRD.md) Section 8.
