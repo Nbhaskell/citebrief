@@ -119,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     live_cmd.add_argument("--date", type=dt.date.fromisoformat, default=dt.date.today())
     live_cmd.add_argument("--out", type=Path, default=Path("out/briefs"))
     live_cmd.add_argument("--no-model", action="store_true")
+    for source, default in DEFAULTS.items():
+        live_cmd.add_argument(f"--{source}", type=Path, default=default, metavar="PATH")
     eval_cmd = commands.add_parser("eval", help="build, score, and report a whole set")
     eval_cmd.add_argument("--set", type=Path, required=True, dest="set_dir")
     eval_cmd.add_argument("--name", required=True, help="the run and report name")
@@ -136,7 +138,8 @@ def main(argv: list[str] | None = None) -> int:
             print(report)
             return 0
         if args.command == "live":
-            print(live(args.date, args.out, no_model=args.no_model, env=load_env()))
+            paths = {s: getattr(args, s) for s in DEFAULTS}
+            print(live(args.date, args.out, no_model=args.no_model, env=load_env(), paths=paths))
             return 0
         path = build(args.day, args.out, no_model=args.no_model, env=load_env())
     except ConfigError as exc:

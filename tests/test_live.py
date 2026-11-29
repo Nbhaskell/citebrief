@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import tools.snapshot_sources as snapshot_sources
-from citebrief.__main__ import live
+from citebrief.__main__ import live, main
 from tests.test_render import ENV
 from tests.test_snapshots import AT, CITEBOOK, CITEDESK, CITETALLY
 from tools.snapshot_sources import CSV_NAME, snapshot
@@ -88,3 +88,17 @@ def test_a_failed_source_shows_as_missing_not_as_an_old_snapshot(
     assert not (tmp_path / "live" / "2026-11-24" / "citebook.json").exists()
     html = path.with_suffix(".html").read_text("utf-8")
     assert "<li>Citebook data is missing.</li>" in html
+
+
+def test_the_live_command_reads_the_database_paths_it_is_given(
+    sisters: dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """BRIEF-94: a demo week uses its own databases; the defaults stay as in BRIEF-93."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("citebrief.__main__.load_env", lambda: ENV)
+    args = ["live", "--date", "2026-11-24", "--no-model", "--out", "briefs"]
+    for source, path in sisters.items():
+        args += [f"--{source}", str(path)]
+    assert main(args) == 0
+    record = json.loads((tmp_path / "briefs" / "2026-11-24.json").read_text("utf-8"))
+    assert {s["state"] for s in record["sources"]} == {"ok"}

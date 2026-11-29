@@ -117,7 +117,8 @@ pytest
 ```
 
 Build today's brief from the sister apps' own databases (read-only, D-038). The apps are expected in folders
-next to this one (`citedesk`, `citebook`, `citetally`); a missing database shows as missing in the brief:
+next to this one (`citedesk`, `citebook`, `citetally`); `--citedesk`, `--citebook`, and `--citetally` choose other database files. A missing database shows as missing in
+the brief:
 
 ```powershell
 python -m citebrief live

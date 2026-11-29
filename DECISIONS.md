@@ -305,3 +305,18 @@ repositories do not change. The snapshot tool takes `--out`; its default stays `
   source. Only the error class name is printed (logs hold IDs and codes only).
 - **Date:** the brief date is today on the machine's clock unless `--date` gives one. The sister apps keep their own
   demo clocks; one clock for all four apps is a later step.
+
+### D-039. The four-app demo uses the real clock
+For the demo in which Citedesk, Citebook, Citetally, and the brief run together (BRIEF-94, BRIEF-95), each app needs
+the same "now". Citedesk and Citetally always stamp records with the real time, and only Citebook has a demo clock
+(`CITEBOOK_DEMO_START`). A demo clock in the other two apps would change two sister repositories, against D-007.
+The demo therefore uses the real clock in all four apps: the events are entered on one day, and the brief is built
+for the next morning with `python -m citebrief live --date <next day>`.
+
+- **Time limit:** the Citebook calendar has open slots only from 2026-11-09 to 2026-12-05, so the demo must be
+  recorded by 2026-12-05. After that date, the recording remains; a new run needs a new Citebook calendar.
+- **Own databases:** `live` takes `--citedesk`, `--citebook`, and `--citetally` paths, so the demo week uses its own
+  database files and the existing app data does not change.
+- **Links:** Citedesk opens the inquiry (`/inquiries/<id>`) and Citetally opens the document review
+  (`#/review/<id>`). A Citebook link opens the staff console only: the console routes by conversation, and the brief
+  holds the booking reference or the action id.
