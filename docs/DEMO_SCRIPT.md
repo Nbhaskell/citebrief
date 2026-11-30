@@ -43,7 +43,7 @@ normal day; say so in the recording.
 | Time | Screen | Words |
 |---|---|---|
 | 0:00 to 0:10 | The list of briefs (`index.html`) | "Citebrief answers one question for a small plumbing business: what needs attention today? It reads three synthetic snapshots and writes a one-page brief each morning." |
-| 0:10 to 0:30 | Monday 14 December 2026 | "Code ranks the items: safety first, then money, then deadlines. Here two deadlines need action: a quote reply that is late, and a booking hold that expires at 08:19. A local model writes the sentences. Each link opens the item in its own app. Below are today's jobs and the counts since yesterday." |
+| 0:10 to 0:30 | Monday 14 December 2026 | "Code ranks the items: safety first, then money, then deadlines. Here two deadlines need action: a quote reply that is late, and a booking hold that expires at 8:19 in the morning. A local model writes the sentences. Each link opens the item in its own app. Below are today's jobs and the counts since yesterday." |
 | 0:30 to 0:48 | Tuesday 24 November 2026 | "Code checks every number, date, and link in each sentence. Here the model gave an invoice amount that is wrong. The check found it, the retry gave the same error, so the page uses a fixed template sentence and shows this warning." Point to the banner, then to the sentence. |
 | 0:48 to 0:58 | Thursday 26 November 2026 | "On a quiet day the text comes from code, not from a model: nothing needs action today." |
 | 0:58 to 1:00 | The page footer | "The brief takes no action. It sends nothing and changes nothing." |
@@ -147,9 +147,9 @@ and `http://127.0.0.1:5176/console/#/calendar`.
 | Time | Screen | Words |
 |---|---|---|
 | 0:00 to 0:15 | The brief for 2026-11-30 | "Four apps run on this machine. Yesterday a customer reported a ceiling leak, a customer booked a drain cleaning, and nine invoices came in. This morning's brief reads all three apps, read-only." |
-| 0:15 to 0:30 | "Act today", first item; then **Open in Citedesk** | "Safety comes first. The leak report has had no reply for longer than 30 minutes. The link opens the inquiry in Citedesk." Go back. |
+| 0:15 to 0:30 | "Act today", first item; then **Open in Citedesk** | "Safety comes first. The leak report has had no reply for longer than 30 minutes. The link opens the report in Citedesk." Go back. |
 | 0:30 to 0:45 | An invoice item; then **Open in Citetally** | "Then money: five invoices are past due. Code ranks them and checks every date; a model writes the sentences. The link opens the review in Citetally." Go back. |
-| 0:45 to 1:05 | "Today's schedule"; then the Citebook console calendar | "The booking from yesterday is on today's schedule, at 08:00 in Millrace." Go back. |
+| 0:45 to 1:05 | "Today's schedule"; then the Citebook console calendar | "The booking from yesterday is on today's schedule, at 8 in the morning in Millrace." Go back. |
 | 1:05 to 1:15 | The page footer | "The brief takes no action. It sends nothing and changes nothing." |
 
 Stop each app with Ctrl+C after the recording. The "After recording" checks above apply to this recording too.
