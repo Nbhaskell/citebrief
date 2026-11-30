@@ -1,7 +1,8 @@
 # Retrospective
 
-Draft, 2026-11-25 (BRIEF-83, BRIEF-84). The final version follows go-live (BRIEF-79 to BRIEF-81). Sources: git log,
-Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and `docs/EVAL_REPORT.md` v1.0.
+Draft, updated 2026-11-30 (BRIEF-83, BRIEF-84); first draft 2026-11-25. The final version follows go-live (BRIEF-79
+to BRIEF-81). Sources: git log, Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and
+`docs/EVAL_REPORT.md` v1.0.
 
 ## 1. What went well
 
@@ -17,7 +18,12 @@ Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and `docs/EVAL_REPORT.
   console limit noted beside it (D-031).
 - **Small risk from the hosted model.** All hosted calls in the project cost $0.0073. The hosted model is off by
   default, turned on per command, and the key is only in `.env`.
-- **Decisions in writing.** Each choice that the charter does not cover has a D-number (D-016 to D-031). Two
+- **The safety net worked on live data.** In the four-app demo (D-039), the date check stopped all 5 invoice
+  sentences twice. The page used the fixed template text and showed the warning, so no wrong date reached the reader.
+  The cause was a fault in the check, not in the model (BRIEF-96), but the fallback behaved as designed.
+- **Live snapshots without changes to the sister apps.** `python -m citebrief live` reads the three sister databases
+  read-only (D-038). The four-app demo ran with 0 changed files in the sister repositories.
+- **Decisions in writing.** Each choice that the charter does not cover has a D-number (D-016 to D-040). Two
   documents that disagreed (the Sprint 1 end date: Jira 30 Nov, charter 29 Nov) were found and corrected, not
   silently picked.
 
@@ -35,6 +41,14 @@ Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and `docs/EVAL_REPORT.
 - **Commits and Jira moves were batched.** Some commits cover several stories (for example BRIEF-29 with BRIEF-30 to
   BRIEF-34), against the rule "one commit per task". Many Jira tasks moved to Done in the same minute, so Jira times
   show the batch update, not the work. The git log is the better record of when work was done.
+- **Synthetic days missed two faults that live data found.** In every development and sealed day, the due dates are
+  near the brief date. The four-app demo used Citetally invoices that were due 8 months earlier. This found two
+  faults: the parser gave a date with no year the nearest year, so a past due date read as next year (BRIEF-96), and
+  the facts gave the same "due by the deadline" reason for an overdue invoice (BRIEF-97). Neither the 50 generated
+  days nor the red-team cases had a due date more than a few days in the past.
+- **Scope grew after the build.** The brief page layout and a shared design system for the four Cite apps (BRIEF-88
+  to BRIEF-92, D-033 to D-037) were not in the charter. They were recorded as decisions, but they added work and a
+  new risk: copies of the design system can drift (RAID R11).
 - **The approvals are simulated.** The charter and the requirements were "approved" by a recorded decision (D-018),
   not by a separate person. The business is invented, so no real owner reviewed the brief.
 
@@ -50,6 +64,9 @@ Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and `docs/EVAL_REPORT.
    reviewer for a sample.
 5. **One commit per task and one Jira move per task, at the time of the work.**
 6. **Plan from measured velocity, not from points alone** (Section 4).
+7. **Run the whole chain with live source data before the sealed run.** A live snapshot of the real sister apps finds
+   faults that generated days do not, such as old due dates and vendor-name variants.
+8. **Generate edge dates on purpose:** dates months in the past, dates in the next year, and year boundaries.
 
 ## 4. Plan and real dates (BRIEF-84)
 
@@ -70,12 +87,17 @@ The charter (v1.2, D-017) planned 6 one-week sprints from 23 Nov 2026 to 3 Jan 2
 | E8 Web page | 5 (21 – 27 Dec) | 24 Nov | 4 weeks early |
 | E9 Compliance | 5 (21 – 27 Dec) | 24 Nov | 4 weeks early |
 | E10 Go-live: README, user guide | 6 (28 Dec – 3 Jan) | 24 Nov | 5 weeks early |
-| E10 Go-live: checklist, demo, public repo | 6 (28 Dec – 3 Jan) | Open | Waits for the demo recording and the approval to publish |
+| E10 Go-live: checklist, demo, public repo | 6 (28 Dec – 3 Jan) | Open | Waits for the demo recordings and the approval to publish |
+| Added: page layout, shared design system (BRIEF-88 to BRIEF-92) | Not planned | 25 Nov | Added scope (D-033 to D-037) |
+| Added: live brief, four-app demo (BRIEF-93 to BRIEF-95) | Not planned | 29 Nov | Added scope (D-038, D-039) |
+| Added: fixes found by the four-app demo (BRIEF-96, BRIEF-97) | Not planned | 30 Nov | Added scope; prompt `brief_v2` (D-040) |
 | E11 Resume bullets, case study | 6 (28 Dec – 3 Jan) | 24 Nov | 5 weeks early |
-| E11 Retrospective, plan and real dates | 6 (28 Dec – 3 Jan) | Draft 25 Nov | Final after go-live |
+| E11 Retrospective, plan and real dates | 6 (28 Dec – 3 Jan) | Draft 25 Nov, updated 30 Nov | Final after go-live |
 
 Points done by 25 Nov: 131 of 143. Open: BRIEF-79 (1), BRIEF-80 (2), BRIEF-81 (1), BRIEF-83 (2), BRIEF-84 (1), and
-the optional BRIEF-64 (5). One task was added (BRIEF-87, date pairs, no points).
+the optional BRIEF-64 (5). Tasks added with no points: BRIEF-87 (date pairs, 24 Nov), BRIEF-88 to BRIEF-92 (page
+layout and design system, 25 Nov), BRIEF-93 to BRIEF-95 (live brief and four-app demo, 29 Nov), and BRIEF-96 and
+BRIEF-97 (fixes from the demo, 30 Nov). On 30 Nov the open points are the same as on 25 Nov.
 
 Why the dates differ:
 
@@ -86,9 +108,10 @@ Why the dates differ:
    (D-028), so E8 came before the end of E7. This made the sealed run cover the page that ships.
 3. **The one external dependency set the pace inside the day.** The hosted check (BRIEF-44), the comparison
    (BRIEF-60), and the sealed run (BRIEF-62) waited about 8 hours for the API key and the console spend limit (DP5).
-4. **Human steps set the go-live date, not the build work.** The demo recording, the approval to make the repository
-   public, and the decision on the name in `CHARTER.md` are open. The plan gave them no special place; they are now
-   the critical path.
+4. **Human steps set the go-live date, not the build work.** The demo recordings and the approval to make the
+   repository public are open (the name in `CHARTER.md` was decided on 25 Nov, D-032). The plan gave them no special
+   place; they are now the critical path. The four-app demo adds a fixed date: the Citebook calendar has open slots
+   only to 2026-12-05, so that recording must be made by then (D-039).
 5. **R5 (holidays) and the buffer week (D-017) no longer apply** to the build work. They apply only if the open human
    steps move into the holidays.
 
