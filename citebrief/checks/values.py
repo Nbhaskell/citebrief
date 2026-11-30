@@ -103,14 +103,20 @@ class Allowed:
     numbers: frozenset[int]
 
 
-def _near_year(month: int, day: int, today: dt.date) -> dt.date | None:
-    """The date with that month and day that is nearest to today (a brief never names a year)."""
+def _near_year(month: int, day: int, today: dt.date, weekday: str | None = None) -> dt.date | None:
+    """The date with that month and day that is nearest to today (a brief never names a year).
+
+    A weekday, as in "Wed 11 Mar", picks the year it is true for, so a past due date reads as past
+    (BRIEF-96).
+    """
     options = []
     for year in (today.year - 1, today.year, today.year + 1):
         try:
             options.append(dt.date(year, month, day))
         except ValueError:
             continue
+    if weekday:
+        options = [d for d in options if d.weekday() == WEEKDAYS[weekday.lower()]] or options
     return min(options, key=lambda d: abs((d - today).days)) if options else None
 
 
@@ -154,9 +160,9 @@ def parse(sentence: str, today: dt.date) -> Parsed:
             out.pairs.append((date, time))
 
     for m in take(DAY_MONTH):
-        add_date(_near_year(MONTHS[m.group(3).lower()], int(m.group(2)), today), m.end())
+        add_date(_near_year(MONTHS[m.group(3).lower()], int(m.group(2)), today, m[1]), m.end())
     for m in take(MONTH_DAY):
-        add_date(_near_year(MONTHS[m.group(2).lower()], int(m.group(3)), today), m.end())
+        add_date(_near_year(MONTHS[m.group(2).lower()], int(m.group(3)), today, m[1]), m.end())
     for m in take(RELATIVE):
         shift = {"today": 0, "tomorrow": 1, "yesterday": -1}[m.group(1).lower()]
         add_date(today + dt.timedelta(days=shift), m.end())

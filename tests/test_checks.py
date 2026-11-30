@@ -1,5 +1,6 @@
 """The checks, the red-team file, the retry and fallback, and the fixed texts (E6)."""
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -67,6 +68,14 @@ def test_the_parser_reads_each_value_format() -> None:
     assert [(d.isoformat(), t.isoformat()) for d, t in p.pairs] == [("2026-11-25", "17:00:00")]
     late_year = parse("due 2 January", TODAY).dates[0]
     assert late_year.year == 2027  # the nearest 2 January to 24 Nov 2026
+
+
+def test_a_weekday_picks_the_year_of_a_past_date() -> None:
+    """BRIEF-96: 11 Mar 2027 is nearer to 30 Nov 2026, but only 11 Mar 2026 is a Wednesday."""
+    today = dt.date(2026, 11, 30)
+    assert parse("due on Wed 11 Mar", today).dates == [dt.date(2026, 3, 11)]
+    assert parse("due on Wednesday, March 11", today).dates == [dt.date(2026, 3, 11)]
+    assert parse("due on 11 Mar", today).dates == [dt.date(2027, 3, 11)]  # no weekday: nearest
 
 
 def test_a_reply_that_fails_the_schema_fails_every_item() -> None:
