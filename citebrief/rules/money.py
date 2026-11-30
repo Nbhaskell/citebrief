@@ -41,4 +41,5 @@ def m3_due(item: BriefItem, ctx: Context) -> Hit | None:
     tomorrow = ctx.clock.brief_date + dt.timedelta(days=1)
     if e.due_date > tomorrow:
         return None
-    return Hit(rule="M3", group="money", deadline=_due_deadline(e, ctx))
+    late = e.due_date < ctx.clock.brief_date  # overdue (BRIEF-97); no rule ranks by it
+    return Hit(rule="M3", group="money", deadline=_due_deadline(e, ctx), late=late)

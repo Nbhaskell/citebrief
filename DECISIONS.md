@@ -320,3 +320,12 @@ for the next morning with `python -m citebrief live --date <next day>`.
 - **Links:** Citedesk opens the inquiry (`/inquiries/<id>`) and Citetally opens the document review
   (`#/review/<id>`). A Citebook link opens the staff console only: the console routes by conversation, and the brief
   holds the booking reference or the action id.
+
+### D-040. An overdue invoice has the "late" fact
+
+Rule M3 includes overdue entries, but the facts gave the same reason ("due by the deadline") for every M3 item. The
+model therefore wrote "is due on Wed 11 Mar" for an invoice that was due 8 months earlier. Rule M3 now sets
+`late` when the due date is before the brief date, the facts give the reason "The invoice is past its due date.",
+and the template sentence says "overdue". The prompt already allows "overdue" only when `late` is true. No rule
+ranks by `late`, so the order of "Act today" does not change. The facts change, so the prompt version is now
+`brief_v2` (the prompt file text is the same as `brief_v1`). The sealed results stay final for `brief_v1`.

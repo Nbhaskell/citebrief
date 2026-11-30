@@ -181,6 +181,13 @@ def test_m3_due_on_or_before_tomorrow(due: str | None, hit: bool) -> None:
     assert (m3_due(entry(due_date=due), ctx()) is not None) is hit
 
 
+@pytest.mark.parametrize(("due", "late"), [("2026-11-23", True), ("2026-11-24", False)])
+def test_m3_is_late_only_when_the_due_date_is_before_today(due: str, late: bool) -> None:
+    """BRIEF-97: an overdue invoice carries the late fact, so its sentence can say "overdue"."""
+    hit = m3_due(entry(due_date=due), ctx())
+    assert hit is not None and hit.late is late
+
+
 def test_m3_skips_a_handled_entry() -> None:
     assert m3_due(entry(due_date="2026-11-24", document_status="exported"), ctx()) is None
 

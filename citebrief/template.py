@@ -59,7 +59,9 @@ def item_sentence(item: BriefItem, hit: Hit) -> str:
     if hit.rule == "M2":
         return f"Invoice {ident} is much higher than usual: check it before it is approved."
     if hit.rule == "M3":
-        return f"Invoice {ident} is due soon or overdue: check its due date in Citetally."
+        if hit.late:
+            return f"Invoice {ident} is overdue: check it in Citetally."
+        return f"Invoice {ident} is due soon: check its due date in Citetally."
     if hit.rule == "D2":
         return f"Inquiry {ident} has had no reply: reply in Citedesk."
     when = "has expired" if hit.expired else "expires today"

@@ -107,7 +107,7 @@ date, "end of today" is 23:59:59.
 |---|---|---|
 | M1 | A Citetally entry with a `DUPLICATE_SUSPECT` check that is not handled goes to "Act today", at any amount. Deadline: its due date, or none. | An unhandled duplicate of 1 cent goes in; a handled duplicate does not. |
 | M2 | A Citetally entry that is not handled, with an `AMOUNT_OUTLIER` check and a total of 25000 cents or more, goes to "Act today" (A7, D-023). Deadline: its due date, or none. | 25000 cents goes in; 24999 cents does not; a handled entry of any amount does not. |
-| M3 | A Citetally entry that is not handled and has a due date on or before tomorrow goes to "Act today". This includes overdue entries. An entry with no due date never matches this rule. Deadline: the due date at 17:00. | Due yesterday, today, and tomorrow go in; due in 2 days and no due date do not. |
+| M3 | A Citetally entry that is not handled and has a due date on or before tomorrow goes to "Act today". This includes overdue entries; an overdue entry (due before the brief date) has the "late" fact, and its sentence says "overdue" (BRIEF-97). An entry with no due date never matches this rule. Deadline: the due date at 17:00. | Due yesterday, today, and tomorrow go in; due in 2 days and no due date do not. |
 
 "Handled" is defined in the data contract (Q-02). Other money items go to "Since yesterday" totals only.
 

@@ -81,6 +81,12 @@ recorded model sentences (development and sealed, local and hosted): it stops th
 no new failure on the other 200. A time written before its date ("09:00 on Fri 8 Jan") is still checked one by one.
 The sealed numbers above do not change.
 
+**Development results after the sealed run (BRIEF-96 and BRIEF-97, 2026-11-30).** BRIEF-96: the date check now uses
+the weekday to pick the year of a date that has no year, so "Wed 11 Mar" seen from 30 Nov 2026 reads as a past date.
+BRIEF-97 (D-040, prompt `brief_v2`): an overdue invoice has the "late" fact and an overdue reason. The development
+set run again with `qwen3:8b` meets every target, with the same results as `brief_v1`
+(`eval/reports/dev-ollama-qwen3-8b-brief_v2.md`). The sealed numbers above do not change.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

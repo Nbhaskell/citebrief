@@ -13,6 +13,7 @@ from citebrief.pipeline import write_checked
 from citebrief.providers import FakeProvider
 from citebrief.record import build_record
 from citebrief.rules.order import rank
+from citebrief.template import item_sentence
 from citebrief.writer import (
     PROMPT_VERSION,
     PROMPTS_DIR,
@@ -63,6 +64,23 @@ def test_facts_carry_formatted_values_and_no_source_text() -> None:
     assert "vendor" not in facts[0] and "invoice_number" not in facts[0]
 
 
+@pytest.mark.parametrize(
+    ("due", "reason", "sentence"),
+    [
+        ("2026-11-23", "The invoice is past its due date.", "Invoice 7 is overdue"),
+        ("2026-11-25", "The invoice is due by the deadline.", "Invoice 7 is due soon"),
+    ],
+)
+def test_an_overdue_invoice_gets_the_overdue_reason_and_sentence(
+    due: str, reason: str, sentence: str
+) -> None:
+    """BRIEF-97: code, not the model, says that an invoice is overdue."""
+    (r,) = rank([entry(due_date=due)], ctx()).act_today
+    _, user = build_prompt([r], ctx().clock.as_of)
+    assert json.loads(user.split("FACTS:\n")[1].split("\n\nDATA:\n")[0])[0]["reason"] == reason
+    assert item_sentence(r.item, r.hit).startswith(sentence)
+
+
 def test_write_maps_the_sentences_to_item_keys() -> None:
     ranked = rank([action(escalation_reason="EMERGENCY")], ctx()).act_today
     fake = FakeProvider([{"items": [{"item": "citebook:A1", "text": "Call the customer."}]}])
@@ -80,7 +98,7 @@ def test_the_record_names_prompt_model_and_settings() -> None:
     fake = FakeProvider([{"items": [{"item": k, "text": "Do it."} for k in keys]}])
     outcome = write_checked(day.ranking.act_today, day.clock, fake)
     record = build_record(day, SETTINGS, ModelSettings(), outcome)
-    assert record.prompt_version == "brief_v1"
+    assert record.prompt_version == PROMPT_VERSION
     assert (record.provider, record.model) == ("ollama", "qwen3:8b")
     assert record.settings["rules"]["outlier_cents"] == 25000
     assert record.settings["model"] == {
@@ -101,7 +119,7 @@ def test_build_writes_the_record_and_skips_the_model_when_told(tmp_path: Path, q
     env = {f"CITEBRIEF_LINK_BASE_{s}": "x/" for s in ("CITEDESK", "CITEBOOK", "CITETALLY")}
     path = build(day_dir, tmp_path, no_model=True, env=env)
     saved = json.loads(path.read_text(encoding="utf-8"))
-    assert saved["model_called"] is False and saved["prompt_version"] == "brief_v1"
+    assert saved["model_called"] is False and saved["prompt_version"] == PROMPT_VERSION
     assert saved["quiet"] is quiet and saved["warning"] is False
     if quiet:  # REQ-16: the quiet-day text comes from code
         assert saved["act_today_empty_text"] == "Nothing needs action today"

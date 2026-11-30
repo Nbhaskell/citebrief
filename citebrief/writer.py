@@ -23,7 +23,7 @@ from citebrief.providers import ModelProvider, ModelResult
 from citebrief.rules.order import Ranked
 
 PROMPT_VERSION = (
-    "brief_v1"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
+    "brief_v2"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
 )
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 TEMPERATURE = 0.0
@@ -77,6 +77,7 @@ REASONS = {
     "M1": "Possible duplicate invoice: check it before it is paid.",
     "M2": "The invoice amount is much higher than usual: check it before it is approved.",
     "M3": "The invoice is due by the deadline.",
+    "M3_late": "The invoice is past its due date.",
     "D2": "The customer has had no reply. The reply was due at the deadline, which has passed.",
     "D3": "The hold or staff action expires at the deadline.",
 }
@@ -90,7 +91,7 @@ def facts(r: Ranked) -> dict[str, Any]:
         "source": item.source,
         "kind": item.kind,
         "group": hit.group,
-        "reason": REASONS[hit.rule],
+        "reason": REASONS[f"{hit.rule}_late" if hit.rule == "M3" and hit.late else hit.rule],
         "late": hit.late,
         "expired": hit.expired,
         "deadline": format_time(hit.deadline) if hit.deadline else None,

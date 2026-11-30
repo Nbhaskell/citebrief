@@ -10,7 +10,7 @@ request holds exactly these parts (`citebrief/writer.py`):
 
 | Part | Content | From |
 |---|---|---|
-| System message | The prompt file `prompts/brief_v1.md` | Repository |
+| System message | The prompt file `prompts/brief_v2.md` (earlier versions stay in `prompts/`) | Repository |
 | `NOW:` line | The as-of time, for example "Tue 24 Nov, 06:00" | Code |
 | FACTS, for each "Act today" item | Item key, source, kind, group, the plain-words reason, late and expired flags, deadline, amount, received time | Code, computed from the record |
 | FACTS, by kind | Inquiry: urgency, status. Booking: reference, status, start. Staff action: action type, status, booking reference. Invoice: entry type, status, due date, failed check codes | Source record fields (codes, dates, IDs) |
