@@ -43,6 +43,8 @@ def test_each_item_link_is_the_base_url_plus_the_id(tmp_path: Path) -> None:
     expected = []
     for key in key_of(BUSY).act_today:
         source, ident = key.split(":", 1)
+        if source == "citebook":  # the conversation ID; the generated days have none (BRIEF-98)
+            ident = ""
         expected.append(ENV[f"CITEBRIEF_LINK_BASE_{source.upper()}"] + ident)
     assert sorted(links) == sorted(expected)
 

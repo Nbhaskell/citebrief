@@ -75,7 +75,7 @@ def citebook_items(data: CitebookFile, settings: Settings) -> list[BriefItem]:
             flags=[],
             record=b,
             text=None,
-            link=settings.link("citebook", b.reference),
+            link=settings.link("citebook", b.conversation_id or ""),
         )
         for b in data.bookings
     ]
@@ -89,7 +89,7 @@ def citebook_items(data: CitebookFile, settings: Settings) -> list[BriefItem]:
             flags=[a.escalation_reason] if a.escalation_reason else [],
             record=a,
             text=a.text,
-            link=settings.link("citebook", a.id),
+            link=settings.link("citebook", a.conversation_id or ""),
         )
         for a in data.actions
     ]

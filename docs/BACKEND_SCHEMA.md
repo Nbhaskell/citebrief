@@ -62,6 +62,7 @@ Status sets used by the rules (Q-01):
 | `bookings[].starts_at`, `ends_at` | UTC timestamp or null | `slots.starts_at`, `slots.ends_at` via `slot_id` |
 | `bookings[].hold_expires_at` | UTC timestamp or null | `bookings.hold_expires_at` |
 | `bookings[].created_at`, `updated_at` | UTC timestamp | `bookings.created_at`, `bookings.updated_at` |
+| `bookings[].conversation_id` | string or null (optional) | `actions.conversation_id` of the booking's latest action (D-042) |
 
 **Staff actions**
 
@@ -76,6 +77,7 @@ Status sets used by the rules (Q-01):
 | `actions[].expires_at` | UTC timestamp or null | `actions.expires_at` |
 | `actions[].safety_patterns` | list of pattern names | `screen_flags.detail` where `flag = 'EMERGENCY'`, for the action's conversation |
 | `actions[].text` | string or null | `actions.summary` |
+| `actions[].conversation_id` | string or null (optional) | `actions.conversation_id` (D-042) |
 
 **Open slots:** `open_slots[]` with `starts_at` and `ends_at`, from `slots` where `status = 'open'`.
 

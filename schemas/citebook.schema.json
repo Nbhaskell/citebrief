@@ -14,6 +14,18 @@
           ],
           "title": "Area"
         },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversation Id"
+        },
         "created_at": {
           "format": "date-time",
           "title": "Created At",
@@ -141,6 +153,18 @@
             }
           ],
           "title": "Booking Reference"
+        },
+        "conversation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversation Id"
         },
         "created_at": {
           "format": "date-time",

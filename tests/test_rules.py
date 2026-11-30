@@ -68,6 +68,13 @@ def booking(**over: Any) -> BriefItem:
     return citebook_items(data, SETTINGS)[0]
 
 
+def test_a_citebook_link_opens_the_conversation_or_the_queue() -> None:
+    """BRIEF-98: the link base ends with the console's conversation route."""
+    assert action(conversation_id="v1").link == "b/v1"
+    assert booking(conversation_id="v2").link == "b/v2"
+    assert action().link == "b/"  # no conversation: the base alone opens the console queue
+
+
 def action(**over: Any) -> BriefItem:
     a = {
         "id": "A1",

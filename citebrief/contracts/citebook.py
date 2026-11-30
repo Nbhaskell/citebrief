@@ -57,6 +57,7 @@ class Booking(Contract):
     hold_expires_at: AwareDatetime | None  # set while status is "held"
     created_at: AwareDatetime
     updated_at: AwareDatetime
+    conversation_id: str | None = None  # of its latest action; for the link (BRIEF-98)
 
 
 class StaffAction(Contract):
@@ -69,6 +70,7 @@ class StaffAction(Contract):
     expires_at: AwareDatetime | None  # Citebook sets it only for "proposed" actions
     safety_patterns: list[str]  # screening pattern names of the conversation (Q-04)
     text: str | None  # action summary; untrusted
+    conversation_id: str | None = None  # for the link (BRIEF-98)
 
 
 class OpenSlot(Contract):

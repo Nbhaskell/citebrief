@@ -49,7 +49,7 @@ All times are America/Los_Angeles unless a UTC value is given.
 | REQ-17 | Send all model calls through `ModelProvider`. Support the local model (Ollama `qwen3:8b`, the default) and one hosted model. Hosted mode fails at startup unless `CITEBRIEF_ALLOW_HOSTED=true`. | Hosted provider with the switch off fails at startup; the test suite runs with a fake provider and no network. |
 | REQ-18 | Record the prompt version, the model, and the settings with each brief. | Each saved brief has these three fields. |
 | REQ-19 | Logs hold IDs and codes only, not source text. | Run a day with planted text; no log line contains the planted text. |
-| REQ-20 | Show the brief as a web page. Each item has a link made from the base URL of its source and the item ID. The page has no control that sends a message or changes data. | Each link equals base URL + ID; a scan of the page finds no form, no POST, and no send or change button. |
+| REQ-20 | Show the brief as a web page. Each item has a link made from the base URL of its source and the item ID (for Citebook, the conversation ID; D-042). The page has no control that sends a message or changes data. | Each link equals base URL + ID; a scan of the page finds no form, no POST, and no send or change button. |
 | REQ-21 | Render model text and source-derived text as text, never as HTML. | Planted HTML in a source shows as plain characters on the page. |
 | REQ-22 | A print style for the page: no navigation, black text, links printed with their target. | Print preview of a normal day shows the three sections and the link targets. |
 

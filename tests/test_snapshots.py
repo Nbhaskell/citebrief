@@ -145,6 +145,9 @@ def test_citebook_rows_map_to_bookings_actions_and_slots() -> None:
     assert handoff["booking_reference"] is None
     assert hold["safety_patterns"] == []
     assert hold["booking_reference"] == "CB-AAAAAA"
+    assert (handoff["conversation_id"], hold["conversation_id"]) == ("v1", "v2")  # BRIEF-98
+    assert held["conversation_id"] == "v2"  # from its hold action
+    assert cancelled["conversation_id"] is None  # no action names it
     assert records["open_slots"] == [
         {"starts_at": "2026-11-24T18:00:00Z", "ends_at": "2026-11-24T20:00:00Z"}
     ]

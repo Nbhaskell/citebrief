@@ -208,7 +208,8 @@ values of its own item.
   model, and the settings.
 - "Today's schedule" and "Since yesterday" are rendered from the compute values and `template.py` texts only.
 - `out/briefs/index.html` lists the past briefs by date (REQ-27).
-- Each item link is the base URL of its source plus the item ID (REQ-20).
+- Each item link is the base URL of its source plus the item ID (REQ-20). For Citebook it is the conversation ID,
+  or nothing when the item has none, so the link opens the console queue (D-042).
 - `brief.css` meets the E8 accessibility check: visible keyboard focus, text contrast of 4.5:1 or more, and no
   horizontal scroll at 360 px. Its `@media print` rules hide navigation and print link targets (REQ-22). The CSS
   is put inside each page, so one page is one file (D-029).

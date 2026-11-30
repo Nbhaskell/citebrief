@@ -318,8 +318,7 @@ for the next morning with `python -m citebrief live --date <next day>`.
 - **Own databases:** `live` takes `--citedesk`, `--citebook`, and `--citetally` paths, so the demo week uses its own
   database files and the existing app data does not change.
 - **Links:** Citedesk opens the inquiry (`/inquiries/<id>`) and Citetally opens the document review
-  (`#/review/<id>`). A Citebook link opens the staff console only: the console routes by conversation, and the brief
-  holds the booking reference or the action id.
+  (`#/review/<id>`). A Citebook link opened the staff console only; D-042 changes it to open the conversation.
 
 ### D-040. An overdue invoice has the "late" fact
 
@@ -335,3 +334,12 @@ BRIEF-64 (E7, optional, 5 points) would have added a CiteCheck adapter for the b
 The brief already checks every number, date, and link in code against the computed data (rule 5), and the
 evaluation is final for `brief_v1`. An adapter would add a second check path with no new check and more code to
 keep. With BRIEF-64 dropped, epic E7 has no open story.
+
+### D-042. A Citebook link opens the conversation
+The Citebook staff console routes by conversation (`#/conversation/<id>`), but the brief held only the booking
+reference or the action id, so a link opened the console and not the item (D-039). The contract now has an optional
+`conversation_id` on bookings and actions (BRIEF-98). The snapshot reads `actions.conversation_id`; a booking takes
+the conversation of its latest action. The Citebook link is the base URL plus the conversation ID, with the base
+`.../console/#/conversation/`. An item with no conversation (for example a booking from the Citebook seed data) gets
+the base alone, which opens the console queue. The field is optional, so the committed snapshots and the generated
+days stay valid and the sealed set does not change. The sister repositories do not change (D-007).

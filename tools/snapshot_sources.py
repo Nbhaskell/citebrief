@@ -114,10 +114,13 @@ def citebook_records(conn: sqlite3.Connection) -> Record:
             "hold_expires_at": row["hold_expires_at"],
             "created_at": row["created_at"],
             "updated_at": row["updated_at"],
+            "conversation_id": row["conversation_id"],
         }
         for row in conn.execute(
             "SELECT b.reference, s.name AS service_name, c.zip_code, b.status, sl.starts_at,"
-            " sl.ends_at, b.hold_expires_at, b.created_at, b.updated_at"
+            " sl.ends_at, b.hold_expires_at, b.created_at, b.updated_at,"
+            " (SELECT a.conversation_id FROM actions a WHERE a.booking_id = b.id"
+            "  ORDER BY a.created_at DESC, a.id DESC LIMIT 1) AS conversation_id"
             " FROM bookings b JOIN services s ON s.code = b.service_code"
             " JOIN customers c ON c.id = b.customer_id LEFT JOIN slots sl ON sl.id = b.slot_id"
             " ORDER BY b.created_at, b.reference"
@@ -141,6 +144,7 @@ def citebook_records(conn: sqlite3.Connection) -> Record:
             "expires_at": row["expires_at"],
             "safety_patterns": patterns.get(row["conversation_id"], []),
             "text": row["summary"],
+            "conversation_id": row["conversation_id"],
         }
         for row in conn.execute(
             "SELECT a.id, a.conversation_id, a.action_type, a.status, a.escalation_reason,"
