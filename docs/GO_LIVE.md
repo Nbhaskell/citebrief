@@ -16,8 +16,8 @@ Status on 2026-11-25: in progress. Items that wait on other work name their bloc
 | 4 | Sealed set run once, and its results in `docs/EVAL_REPORT.md` | Done 2026-11-24 | BRIEF-62, frozen at `3e0e22a`; `docs/EVAL_REPORT.md` Section 1 |
 | 5 | README "Results" shows the sealed results, with each number linked to its report | Done 2026-11-24 | README "Results", including the target missed by hand |
 | 6 | User guide written | Done 2026-11-24 | `docs/USER_GUIDE.md` (BRIEF-78) |
-| 7 | Demo recorded: one normal day, one blocked wrong number, one quiet day | Open | Script and demo days ready: `docs/DEMO_SCRIPT.md`, `tests/test_demo.py`. Recording not made |
-| 8 | Recording checked frame by frame for paths, keys, email addresses, and real names | Open | After item 7 |
+| 7 | Demo recorded: one normal day, one blocked wrong number, one quiet day | Done 2026-11-30 | Recorded from `docs/DEMO_SCRIPT.md` (pages built with prompt `brief_v2`), 1 min 6 s, with narration. Stored outside the repository. The four-app recording (BRIEF-95, D-039) is still to do, by 2026-12-05 |
+| 8 | Recording checked frame by frame for paths, keys, email addresses, and real names | Done 2026-11-30 (three-brief recording) | No path, key, email address, real name, notification, or other window found. Repeat for the four-app recording |
 | 9 | Decision on the project lead's name in `CHARTER.md` | Done 2026-11-25 | Removed; the charter names roles only (D-032). The name stays in `LICENSE` and in the git history |
 | 10 | Pre-publish checklist run again, with no FAIL | Open | Pre-check 2026-11-25: the two README FAILs from E9 are fixed by `README.md`; 0 broken relative links in 31 tracked Markdown files. Full run on the go-live day, after item 9 |
 | 11 | `python tools/secret_scan.py --history` and `python tools/check_personal_info.py --all` pass | Open | Pre-check 2026-11-25: no leaks in the history, no personal information in 307 files. Run again on the go-live day |
