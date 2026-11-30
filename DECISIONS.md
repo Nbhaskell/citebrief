@@ -329,3 +329,9 @@ model therefore wrote "is due on Wed 11 Mar" for an invoice that was due 8 month
 and the template sentence says "overdue". The prompt already allows "overdue" only when `late` is true. No rule
 ranks by `late`, so the order of "Act today" does not change. The facts change, so the prompt version is now
 `brief_v2` (the prompt file text is the same as `brief_v1`). The sealed results stay final for `brief_v1`.
+
+### D-041. The optional CiteCheck adapter is dropped
+BRIEF-64 (E7, optional, 5 points) would have added a CiteCheck adapter for the brief. It was dropped on 2026-11-30.
+The brief already checks every number, date, and link in code against the computed data (rule 5), and the
+evaluation is final for `brief_v1`. An adapter would add a second check path with no new check and more code to
+keep. With BRIEF-64 dropped, epic E7 has no open story.

@@ -368,7 +368,7 @@ and the duration of each stage. The evaluation reads these records.
 - The local and hosted comparison uses the same development set with `--provider ollama` and `--provider hosted`.
 - Conventions: a held-out set, a declared number of passes, and known-bad checks (wrong sentences that the checks must
   stop).
-- The CiteCheck adapter (E7, optional) is not designed. It is built only if time is left.
+- The CiteCheck adapter (E7, optional) is not designed. It was dropped on 2026-11-30 (D-041).
 
 ## 13. Performance
 

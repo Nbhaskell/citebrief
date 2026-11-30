@@ -192,7 +192,7 @@ Use this list to set up the Jira board. Each epic has its stories (or tasks) and
 | Have a separate Claude session write the sealed set; seal it with a hash | Task | 3 |
 | Run the sealed set once, with the number of passes declared first | Task | 2 |
 | Write the evaluation report, including "What the numbers do not say" | Task | 3 |
-| Optional: add a CiteCheck adapter for the brief | Story | 5 |
+| Optional: add a CiteCheck adapter for the brief (dropped 2026-11-30, D-041) | Story | 5 |
 
 **Acceptance criteria**
 

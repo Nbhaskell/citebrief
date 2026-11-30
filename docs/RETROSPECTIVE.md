@@ -97,7 +97,7 @@ The charter (v1.2, D-017) planned 6 one-week sprints from 23 Nov 2026 to 3 Jan 2
 Points done by 25 Nov: 131 of 143. Open: BRIEF-79 (1), BRIEF-80 (2), BRIEF-81 (1), BRIEF-83 (2), BRIEF-84 (1), and
 the optional BRIEF-64 (5). Tasks added with no points: BRIEF-87 (date pairs, 24 Nov), BRIEF-88 to BRIEF-92 (page
 layout and design system, 25 Nov), BRIEF-93 to BRIEF-95 (live brief and four-app demo, 29 Nov), and BRIEF-96 and
-BRIEF-97 (fixes from the demo, 30 Nov). On 30 Nov the open points are the same as on 25 Nov.
+BRIEF-97 (fixes from the demo, 30 Nov). On 30 Nov the optional BRIEF-64 was dropped (D-041); the other open points are the same as on 25 Nov.
 
 Why the dates differ:
 
