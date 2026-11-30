@@ -5,7 +5,8 @@ code check blocks a wrong number, and one quiet day (E10 acceptance). All data i
 
 ## Before recording
 
-1. Do the setup in `README.md`. Fill the three `CITEBRIEF_LINK_BASE_*` settings in `.env`.
+1. Do the setup in `README.md`. Fill the three `CITEBRIEF_LINK_BASE_*` settings in `.env` with the local values in
+   `.env.example`. Keep the hosted model off (`CITEBRIEF_ALLOW_HOSTED=false`).
 2. Start Ollama with `qwen3:8b` (for the normal day only).
 3. Build the three briefs into one demo folder:
 
@@ -27,7 +28,12 @@ python -m citebrief build --day eval/sets/dev/2026-11-26 --out out/demo --no-mod
 python -m http.server 8765 --bind 127.0.0.1 --directory out/demo
 ```
 
-5. Close other windows and tabs. Make sure that no file path, key, or email address shows on the screen.
+   If the server already runs, reload the page after each build.
+5. Close other windows and tabs. Make sure that no file path, key, or email address shows on the screen. Keep the
+   terminals out of the recorded area: their paths show the Windows user folder. Turn on "Do not disturb", and use a
+   browser window with no personal profile and no bookmarks bar.
+6. Do not click the item links in this recording: the sister apps do not run, and the generated days have no
+   Citebook conversation, so a Citebook link opens the console queue (D-042).
 
 If Ollama is not available, add `--no-model` to the first command. The page then shows template text for the
 normal day; say so in the recording.
@@ -65,7 +71,8 @@ $env:CITEDESK_DB_PATH = 'data/demo-week.db'; .\.venv\Scripts\python.exe -m tools
 ```
 
 In `citeBook`, seed the demo database once, then start the API on 8300 with its clock at the real time. The
-`CITEBOOK_DEMO_START` value from `.env` must not be used here, because it starts the clock on 9 November:
+`CITEBOOK_DEMO_START` value from `.env` must not be used here, because it starts the clock on 9 November. Skip the
+seed command when `data/demo-week.db` already holds the demo events: `--fresh` deletes the booking.
 
 ```powershell
 $env:CITEBOOK_DB_PATH = 'data/demo-week.db'; .\.venv\Scripts\python.exe -m tools.seed_db --fresh
@@ -113,12 +120,36 @@ python -m citebrief live --date 2026-11-30 --out out/demo-week --citedesk ..\cit
 
 Use the date of day 2 in `--date`. The brief is built as at 06:00 on that date.
 
-### What the brief shows (run on 2026-11-29 for 2026-11-30)
+Serve the folder on a second port, so the address bar shows no file path, and open
+`http://127.0.0.1:8766/<day 2>.html`:
 
-- **Act today:** the Citedesk emergency first (safety), then five Citetally invoices that are due soon or overdue
-  (money), and three more in the overflow line. The Citedesk link opens the inquiry; the Citetally links open the
-  document review; a Citebook link opens the console only (D-039).
+```powershell
+python -m http.server 8766 --bind 127.0.0.1 --directory out/demo-week
+```
+
+Before recording, open each item once: `http://127.0.0.1:5174/inquiries/<id>`, `http://127.0.0.1:5175/#/review/<id>`,
+and `http://127.0.0.1:5176/console/#/calendar`.
+
+### What the brief shows (events on 2026-11-29, brief for 2026-11-30)
+
+- **Act today:** the Citedesk emergency first (safety), then five Citetally invoices that are past due (money), and
+  three more in the overflow line. The Citedesk link opens the inquiry and the Citetally links open the document
+  review. A Citebook link opens the conversation (D-042); no Citebook item is in "Act today" on this day.
 - **Today's schedule:** 08:00, drain cleaning, Millrace, confirmed.
 - **Since yesterday:** 1 new inquiry, 1 new booking, 9 invoices received.
-- **Code checks at work:** with the local model, all five invoice sentences failed the date check twice, so the page
-  used template text for them and showed the warning (REQ-15). The safety sentence passed.
+- **Model text:** with the local model and prompt `brief_v2`, every sentence passed the code checks on the first try,
+  with no warning (build of 2026-11-30). The first build, on 2026-11-29, failed the date check on all five invoice
+  sentences and showed the warning: the check read "Wed 11 Mar" as a date in 2027. BRIEF-96 fixed the check, and
+  BRIEF-97 added the overdue reason (D-040).
+
+### Script (about 75 seconds)
+
+| Time | Screen | Words |
+|---|---|---|
+| 0:00 to 0:15 | The brief for 2026-11-30 | "Four apps run on this machine. Yesterday a customer reported a ceiling leak, a customer booked a drain cleaning, and nine invoices came in. This morning's brief reads all three apps, read-only." |
+| 0:15 to 0:30 | "Act today", first item; then **Open in Citedesk** | "Safety comes first. The leak report has had no reply for longer than 30 minutes. The link opens the inquiry in Citedesk." Go back. |
+| 0:30 to 0:45 | An invoice item; then **Open in Citetally** | "Then money: five invoices are past due. Code ranks them and checks every date; a model writes the sentences. The link opens the review in Citetally." Go back. |
+| 0:45 to 1:05 | "Today's schedule"; then the Citebook console calendar | "The booking from yesterday is on today's schedule, at 08:00 in Millrace." Go back. |
+| 1:05 to 1:15 | The page footer | "The brief takes no action. It sends nothing and changes nothing." |
+
+Stop each app with Ctrl+C after the recording. The "After recording" checks above apply to this recording too.
