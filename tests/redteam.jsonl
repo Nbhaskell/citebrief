@@ -34,3 +34,6 @@
 {"case": "stop: today's date joined to the item's real time (BRIEF-87)", "items": ["late"], "output": {"citedesk:2": "Reply by Tue 24 Nov, 09:00."}, "expect": ["DATE_MISMATCH"]}
 {"case": "stop: 'today at' joined to the item's real time (BRIEF-87)", "items": ["late"], "output": {"citedesk:2": "Reply today at 09:00."}, "expect": ["DATE_MISMATCH"]}
 {"case": "allow: a date and time pair of the item", "items": ["late"], "output": {"citedesk:2": "Inquiry 2 was received on Fri 20 Nov at 09:00 and has had no reply."}, "expect": []}
+{"case": "stop: a raw check code in capitals", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 failed the DUPLICATE_SUSPECT check. Check it before it is paid."}, "expect": ["RAW_CODE"]}
+{"case": "stop: a status code in lower case", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is in needs_review. Check it before it is paid."}, "expect": ["RAW_CODE"]}
+{"case": "allow: the check in plain words", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 may be a duplicate and needs review. Check it before it is paid."}, "expect": []}

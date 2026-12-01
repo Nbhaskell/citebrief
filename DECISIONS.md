@@ -372,3 +372,12 @@ conversation ID. A schedule row with a conversation ID now has an "Open in Citeb
 link base + the conversation ID, the same link as a Citebook item. A row with no conversation ID (for example a
 booking from seed data) has no link, not a link to the console queue, because the queue does not show that booking.
 The link is a plain link, so the page still has no control that sends or changes data (REQ-20) (BRIEF-100).
+
+### D-047. No raw codes in the brief sentences, prompt `brief_v4`
+With `brief_v3`, the local model copied Citetally check codes into invoice sentences ("resolve the UNKNOWN_VENDOR and
+TOTAL_MATCH issues"), because the facts gave the raw `failed_checks` codes. No check stopped them: a code is not a
+number, a date, or a link. Two changes: the facts give each check in owner words from a fixed table in code ("the
+vendor is not known") and each status with spaces ("needs review"); and a new check, `RAW_CODE`, fails a sentence
+with a word joined by underscores, except an ID of its own item, with one retry and then the template sentence, as
+for the other checks. The facts changed, so the prompt is `brief_v4`: `brief_v3` with one rule against codes and
+field names. The development set meets every target. The sealed results stay final for `brief_v1` (BRIEF-103).

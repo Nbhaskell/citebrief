@@ -38,7 +38,7 @@ All times are America/Los_Angeles unless a UTC value is given.
 
 | ID | Requirement | Test idea |
 |---|---|---|
-| REQ-14 | Check every number, date, and link in the model text against the computed data. Also check that every "Act today" item is present and that no urgent word is on an item that is not urgent. | The red-team file has one stopped case for each of: a wrong number, a wrong date, a link to an unknown ID, a missing "Act today" item, and an urgent word on a non-urgent item. It also has a correct sentence for each case, which passes. |
+| REQ-14 | Check every number, date, and link in the model text against the computed data. Also check that every "Act today" item is present and that no urgent word is on an item that is not urgent, and that no raw code is in a sentence (D-047). | The red-team file has one stopped case for each of: a wrong number, a wrong date, a link to an unknown ID, a missing "Act today" item, an urgent word on a non-urgent item, and a raw code. It also has a correct sentence for each case, which passes. |
 | REQ-15 | On a failed check, retry once. If the retry fails, replace each failed sentence with the fixed template text for its item, and show a warning banner. | A fake provider that returns a wrong number twice gives the template sentence and the banner; one that is wrong once and correct on the retry gives no banner. |
 | REQ-16 | On a quiet day, show "Nothing needs action today" (E6) from code. If a source is missing, show "Nothing urgent in the sources that loaded. <Source> data is missing." instead, and do not count the day as a quiet day. | A quiet day shows the first text, and the model is not called for "Act today"; a quiet day with Citetally missing shows the second text and is scored as not quiet. |
 

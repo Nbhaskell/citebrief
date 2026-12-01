@@ -62,6 +62,8 @@ def test_facts_carry_formatted_values_and_no_source_text() -> None:
     assert user.startswith("NOW: Tue 24 Nov, 6:00 a.m.\n")
     facts = json.loads(user.split("FACTS:\n")[1].split("\n\nDATA:\n")[0])
     assert facts[0]["reason"].startswith("Possible duplicate invoice")
+    assert facts[0]["failed_checks"] == ["it may be a duplicate"]  # words, not codes (BRIEF-103)
+    assert "_" not in json.dumps(list(facts[0].values()))  # no raw code or status value
     assert facts[0]["amount"] == "$312.50"
     assert facts[0]["due_date"] == "Wed 25 Nov"
     assert facts[0]["deadline"] == "Wed 25 Nov, 5:00 p.m."

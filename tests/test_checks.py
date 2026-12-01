@@ -14,6 +14,7 @@ from citebrief.items import BriefItem
 from citebrief.pipeline import write_checked
 from citebrief.providers import FakeProvider
 from citebrief.rules.order import Ranked, rank
+from citebrief.writer import RETRY_HINTS
 from tests.test_compute import DAYS, SETTINGS, key_of
 from tests.test_rules import at, booking, ctx, entry, inquiry
 
@@ -48,8 +49,10 @@ def test_the_red_team_file_covers_every_check_with_stops_and_allows() -> None:
         "UNKNOWN_LINK",
         "MISSING_ITEM",
         "INVENTED_URGENCY",
+        "RAW_CODE",
     }
     assert sum(1 for c in CASES if not c["expect"]) >= 10
+    assert codes <= RETRY_HINTS.keys()  # each failure can be retried with a fix hint
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["case"] for c in CASES])

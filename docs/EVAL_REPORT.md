@@ -94,6 +94,14 @@ every target, with 100% first-pass accuracy (21/21), the same as `brief_v2`
 of the sentences found one that names a customer ("A customer named …"), against the prompt rule; `brief_v2` did not
 write that name on the same day. The names are synthetic, but no code check stops a name, and no metric counts it.
 
+**Development results with no raw codes (BRIEF-103, D-047, prompt `brief_v4`, 2026-12-01).** In the four-app demo
+brief built with `brief_v3`, three invoice sentences named Citetally check codes ("resolve the UNKNOWN_VENDOR and
+TOTAL_MATCH issues"). The facts gave the raw codes, and no check stopped them. The facts now give each check and
+status in plain words, and the `RAW_CODE` check stops a word joined by underscores. The development set run again with
+`qwen3:8b` meets every target, with 100% first-pass accuracy (21/21) and no code in any sentence
+(`eval/reports/dev-ollama-qwen3-8b-brief_v4.md`). The demo brief has no code and no warning. The sentence that names a
+customer is still in this run.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

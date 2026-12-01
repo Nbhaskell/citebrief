@@ -14,6 +14,8 @@ from citebrief.rules.order import Ranked
 
 URGENT = re.compile(r"\b(urgent|emergency|immediately|asap)\b", re.I)
 URL = re.compile(r"https?://|www\.", re.I)
+# A word joined by underscores is a raw code ("TOTAL_MATCH", "needs_review"), not owner words.
+RAW_CODE = re.compile(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b")
 
 
 @dataclass(frozen=True, order=True)
@@ -91,12 +93,22 @@ def invented_urgency(texts: Texts, ranked: list[Ranked], today: dt.date) -> list
     return failures
 
 
+def raw_code(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[CheckFailure]:
+    """A sentence has no raw code, except an ID of its own item (BRIEF-103, D-047)."""
+    return [
+        CheckFailure(r.key, "RAW_CODE")
+        for r, text, ok in _own(texts, ranked, today)
+        if any(m.group(0) not in ok.ids for m in RAW_CODE.finditer(text))
+    ]
+
+
 CHECKS: tuple[Check, ...] = (
     number_mismatch,
     date_mismatch,
     unknown_link,
     missing_item,
     invented_urgency,
+    raw_code,
 )
 
 

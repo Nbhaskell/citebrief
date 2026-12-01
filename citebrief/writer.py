@@ -23,7 +23,7 @@ from citebrief.providers import ModelProvider, ModelResult
 from citebrief.rules.order import Ranked
 
 PROMPT_VERSION = (
-    "brief_v3"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
+    "brief_v4"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
 )
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 TEMPERATURE = 0.0
@@ -89,6 +89,30 @@ REASONS = {
 }
 
 
+# Citetally check codes in owner words: the model copies what it is given (BRIEF-103, D-047).
+CHECK_WORDS = {
+    "REQUIRED_FIELDS": "a required field is missing",
+    "VALUE_IN_DOCUMENT": "a value was not found in the document",
+    "LINE_MATH": "the line amounts do not add up",
+    "SUBTOTAL_MATCH": "the subtotal does not match",
+    "TAX_MATCH": "the tax does not match",
+    "TOTAL_MATCH": "the total does not match",
+    "DUPLICATE_SUSPECT": "it may be a duplicate",
+    "UNKNOWN_VENDOR": "the vendor is not known",
+    "AMOUNT_OUTLIER": "the amount is much higher than usual",
+    "DATE_SANITY": "a date looks wrong",
+    "CURRENCY_CHECK": "the currency needs a check",
+    "LOW_READ_QUALITY": "the document was hard to read",
+    "AMBIGUOUS_FORMAT": "the document layout is unclear",
+    "SUSPICIOUS_TEXT": "the document has unusual text",
+}
+
+
+def _words(value: str | None) -> str | None:
+    """A status such as "needs_review" as words, so no code reaches the model."""
+    return value.replace("_", " ") if value else value
+
+
 def facts(r: Ranked) -> dict[str, Any]:
     """The computed facts for one item. No source text: that goes in the data block."""
     item, hit = r.item, r.hit
@@ -106,23 +130,23 @@ def facts(r: Ranked) -> dict[str, Any]:
     }
     record = item.record
     if isinstance(record, Inquiry):
-        out |= {"urgency": record.urgency, "status": record.status}
+        out |= {"urgency": record.urgency, "status": _words(record.status)}
     elif isinstance(record, Booking):
         starts = format_time(record.starts_at) if record.starts_at else None
-        out |= {"reference": record.reference, "status": record.status, "starts": starts}
+        out |= {"reference": record.reference, "status": _words(record.status), "starts": starts}
     elif isinstance(record, StaffAction):
         out |= {
-            "action_type": record.action_type,
-            "status": record.status,
+            "action_type": _words(record.action_type),
+            "status": _words(record.status),
             "booking_reference": record.booking_reference,
         }
     elif isinstance(record, Entry):
         due = format_date(record.due_date) if record.due_date else None
         out |= {
-            "entry_type": record.entry_type,
-            "status": record.document_status,
+            "entry_type": _words(record.entry_type),
+            "status": _words(record.document_status),
             "due_date": due,
-            "failed_checks": list(record.failed_checks),
+            "failed_checks": [CHECK_WORDS[c] for c in record.failed_checks],
         }
     return out
 
@@ -162,6 +186,7 @@ RETRY_HINTS = {
     "UNKNOWN_LINK": "use only the item keys in FACTS, and write no web addresses",
     "MISSING_ITEM": "write a sentence for every item",
     "INVENTED_URGENCY": "remove urgent words: this item is not safety, late, or expired",
+    "RAW_CODE": "write plain words, not codes or words joined by underscores",
     "INVALID_OUTPUT": "return JSON in the required format",
     "MODEL_ERROR": "return JSON in the required format",
 }
