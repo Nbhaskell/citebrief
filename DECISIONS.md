@@ -263,8 +263,8 @@ process. The `.impeccable/design.json` sidecar is not written.
 The Citetally pilot (2026-11-25) listed 26 gaps in `DESIGN.md` v1.0. Version 1.1 settles each one:
 - **Dark theme:** dark values for every color token, applied when the system asks for dark unless the page root has
   `data-theme="light"`; `data-theme="dark"` forces them. The contrast test checks every pair in both themes and
-  checks that the two dark blocks hold the same values. Citebrief keeps `data-theme="light"`, because the approved
-  brief and its print copy are light.
+  checks that the two dark blocks hold the same values. Citebrief kept `data-theme="light"`, because the approved
+  brief and its print copy are light (changed by D-043).
 - **New patterns:** dialog, toast, toggle and filter buttons, small button, read-only input, upload drop zone,
   bottom action bar, a list of items that need attention, and bar lists.
 - **New tokens:** neutral pill colors, a danger button hover, an overlay shadow and a scrim, type sizes, control
@@ -343,3 +343,9 @@ the conversation of its latest action. The Citebook link is the base URL plus th
 `.../console/#/conversation/`. An item with no conversation (for example a booking from the Citebook seed data) gets
 the base alone, which opens the console queue. The field is optional, so the committed snapshots and the generated
 days stay valid and the sealed set does not change. The sister repositories do not change (D-007).
+
+### D-043. The brief page follows the system theme
+Before the four-app recording, the brief page was the only light page next to three sister apps in the dark theme.
+The page root no longer has `data-theme="light"`, so the page uses the dark token values when the system asks for
+dark, the same as the sister apps. The contrast test already checks every pair in both themes. The print rules set
+every element to black text on no background, so the print copy stays light in both themes.

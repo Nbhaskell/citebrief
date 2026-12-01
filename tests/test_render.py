@@ -196,4 +196,5 @@ def test_focus_is_visible_and_the_page_fits_a_phone() -> None:
     assert ".table-box { overflow-x: auto; }" in css
     html = (TEMPLATES / "brief.html.j2").read_text(encoding="utf-8")
     assert 'name="viewport" content="width=device-width' in html
-    assert '<html lang="en" data-theme="light">' in html  # the brief keeps the approved light look
+    assert "data-theme" not in html  # follows the system theme (D-043)
+    assert "body * { background-color: transparent !important; color: #000 !important; }" in css
