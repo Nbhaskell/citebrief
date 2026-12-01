@@ -147,7 +147,7 @@ and `http://127.0.0.1:5176/console/#/calendar`.
 | Time | Screen | Words |
 |---|---|---|
 | 0:00 to 0:15 | The brief for 2026-11-30 | "Four apps run on this machine. Yesterday a customer reported a ceiling leak, a customer booked a drain cleaning, and nine invoices came in. This morning's brief reads all three apps, read-only." |
-| 0:15 to 0:30 | "Act today", first item; then **Open in Citedesk** | "Safety comes first. The leak report has had no reply for longer than 30 minutes. The link opens the report in Citedesk." Go back. |
+| 0:15 to 0:30 | "Act today", first item; then **Open in Citedesk** | "Safety comes first. The leak report hasn't had a reply in over 30 minutes. The link opens the report in Citedesk." Go back. |
 | 0:30 to 0:45 | An invoice item; then **Open in Citetally** | "Then money: five invoices are past due. Code ranks them and checks every date; a model writes the sentences. The link opens the review in Citetally." Go back. |
 | 0:45 to 1:05 | "Today's schedule"; then the Citebook console calendar | "The booking from yesterday is on today's schedule, at 8 in the morning in Millrace." Go back. |
 | 1:05 to 1:15 | The page footer | "The brief takes no action. It sends nothing and changes nothing." |
