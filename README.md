@@ -108,7 +108,8 @@ Copy-Item .env.example .env
 ```
 
 Open `.env` and fill the three `CITEBRIEF_LINK_BASE_*` settings. Each is the start of the item link in a sister
-app, for example `http://127.0.0.1:8002/documents/`. Any address works for a demo; the build stops if one is empty.
+app, for example `http://127.0.0.1:5174/inquiries/` (the comment in `.env.example` has all three local values). Any
+address works for a demo; the build stops if one is empty.
 
 ```powershell
 ollama pull qwen3:8b

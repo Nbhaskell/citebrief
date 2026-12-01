@@ -381,3 +381,10 @@ vendor is not known") and each status with spaces ("needs review"); and a new ch
 with a word joined by underscores, except an ID of its own item, with one retry and then the template sentence, as
 for the other checks. The facts changed, so the prompt is `brief_v4`: `brief_v3` with one rule against codes and
 field names. The development set meets every target. The sealed results stay final for `brief_v1` (BRIEF-103).
+
+### D-048. Go-live on 2026-12-01; a README link in a sister repository is allowed
+The repository was made public on 2026-12-01 at `8d2a053`, after go-live items 1 to 11 passed (BRIEF-81). Go-live
+item 14 asks each sister project to link to Citebrief, but D-007 says that the sister repositories do not change.
+D-007 is about code and data: Citebrief reads the sister databases read-only and needs no export. A one-line link
+in a sister README changes no code, data, or behavior, so it is allowed. Each sister repository gets the line in its
+own commit on a branch, merged by pull request.

@@ -54,7 +54,7 @@ reply, and checks every log line (REQ-19).
 
 ## 5. Pre-publish checklist (BRIEF-75)
 
-The repository is private. The checklist was run so that the remaining work before any public link is known.
+The checklist was first run on 2026-11-24, while the repository was private, so that the remaining work before any public link was known. It was run again before the repository was made public on 2026-12-01 (`docs/GO_LIVE.md` item 10).
 
 | Item | Status | Evidence | Fix |
 |---|---|---|---|
