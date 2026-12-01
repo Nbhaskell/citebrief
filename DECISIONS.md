@@ -388,3 +388,9 @@ item 14 asks each sister project to link to Citebrief, but D-007 says that the s
 D-007 is about code and data: Citebrief reads the sister databases read-only and needs no export. A one-line link
 in a sister README changes no code, data, or behavior, so it is allowed. Each sister repository gets the line in its
 own commit on a branch, merged by pull request.
+
+### D-049. The final status report is written on the go-live day
+`CLAUDE.md` asks for a status report each Friday, and go-live item 16 asked for one on the Friday after go-live
+(2026-12-04). Go-live was on 2026-12-01, and no work is left in that week. The final report is therefore
+`status/2026-12-01.md`, with its real date, and `RAID.md` was reviewed the same day. A Friday report is written again
+only if work starts again.
