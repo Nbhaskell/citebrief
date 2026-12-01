@@ -1,6 +1,8 @@
 """The brief page and the list of briefs (E8: REQ-08, REQ-20 to REQ-22, REQ-27, REQ-28)."""
 
+import json
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -47,6 +49,38 @@ def test_each_item_link_is_the_base_url_plus_the_id(tmp_path: Path) -> None:
             ident = ""
         expected.append(ENV[f"CITEBRIEF_LINK_BASE_{source.upper()}"] + ident)
     assert sorted(links) == sorted(expected)
+
+
+def test_a_schedule_row_links_to_its_conversation_and_a_row_without_one_has_no_link(
+    tmp_path: Path,
+) -> None:
+    """BRIEF-100 (D-046): the link is the Citebook base + the conversation ID, or no link."""
+    day_dir = tmp_path / DAYS[0].name
+    shutil.copytree(DAYS[0], day_dir)
+    book = json.loads((day_dir / "citebook.json").read_text(encoding="utf-8"))
+    job = {
+        "service_name": "Drain cleaning",
+        "area": "Millrace",
+        "status": "confirmed",
+        "hold_expires_at": None,
+        "created_at": "2026-11-20T18:00:00Z",
+        "updated_at": "2026-11-20T18:00:00Z",
+    }
+    book["bookings"] = [
+        job
+        | {"reference": "CB-900001", "conversation_id": "conv-1"}
+        | {"starts_at": "2026-11-24T17:00:00Z", "ends_at": "2026-11-24T19:00:00Z"},
+        job
+        | {"reference": "CB-900002"}
+        | {"starts_at": "2026-11-24T20:00:00Z", "ends_at": "2026-11-24T22:00:00Z"},
+    ]
+    (day_dir / "citebook.json").write_text(json.dumps(book), encoding="utf-8")
+    html = page(day_dir, tmp_path / "out")
+    table = html.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    first, second = table.split("</tr>")[:2]
+    link = ENV["CITEBRIEF_LINK_BASE_CITEBOOK"] + "conv-1"
+    assert f'<a href="{link}">Open in Citebook (CB-900001)</a>' in first
+    assert "<a " not in second
 
 
 def test_the_page_has_no_control_that_sends_or_changes_anything(tmp_path: Path) -> None:

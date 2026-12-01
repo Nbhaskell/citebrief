@@ -29,7 +29,7 @@ All times are America/Los_Angeles unless a UTC value is given.
 | REQ-07 | Rank items with the rules in Section 4, in code. | One unit test for each rule in Section 4. |
 | REQ-08 | Show the three sections "Act today", "Today's schedule", and "Since yesterday", in that order, inside the page layout in Section 3. | The page has the three headings in order on a normal day, a quiet day, and a closed day. |
 | REQ-09 | Show a maximum of 5 items in "Act today". Safety items do not count toward the maximum. If items are left out, show the overflow line: "1 more item in the source tools" or "N more items in the source tools". | A day with 3 safety items and 6 other items shows 3 + 5 items and "1 more item in the source tools"; with 7 other items, "2 more items in the source tools". |
-| REQ-10 | Show "Today's schedule" as a table from code, with a maximum of 10 rows. If jobs are left out, show "N more jobs in Citebook". On a closed day, show "Closed today". | A day with 12 jobs shows 10 rows and "2 more jobs in Citebook"; the brief of 2026-11-26 shows "Closed today". |
+| REQ-10 | Show "Today's schedule" as a table from code, with a maximum of 10 rows. If jobs are left out, show "N more jobs in Citebook". On a closed day, show "Closed today". A row whose booking has a Citebook conversation links to it (base URL + conversation ID); a row with no conversation has no link (D-046). | A day with 12 jobs shows 10 rows and "2 more jobs in Citebook"; the brief of 2026-11-26 shows "Closed today". |
 | REQ-11 | Fill "Since yesterday" only with counts and totals from code. For each item with the Citedesk flag `INJECTION_SUSPECTED` or the Citetally check `SUSPICIOUS_TEXT`, add one fixed line with the item ID. Never quote source text in the brief. | One flagged item from each source gives one line each, with the ID and without the item text. |
 | REQ-12 | Store and compute all money as integer cents. | Totals equal the sums of the cent values; a float in a money field fails validation. |
 | REQ-13 | The model writes sentences only, from the ranked items. Source text goes into the prompt only inside marked data blocks. | The prompt for a day with planted instruction text has that text only inside the data-block markers. |
@@ -79,7 +79,8 @@ The page shows these parts, from top to bottom.
    there is nothing to show.
 3. **Act today.** The ranked items from Section 4, in rank order, with the limit in REQ-09. Each item has one or two
    sentences and a source link. On a quiet day, the fixed text from REQ-16.
-4. **Today's schedule.** A table from code: start time, job, area, and status of each booking today (REQ-10). Under
+4. **Today's schedule.** A table from code: start time, job (with its Citebook link when the booking has a
+   conversation), area, and status of each booking today (REQ-10). Under
    the table: notes for holds and staff actions that expire after today's close (rule D3).
 5. **Since yesterday.** Counts and totals from code for the 24 hours before the as-of time: new inquiries, new
    bookings, cancellations, expired holds, and invoices received with their total. Then the fixed lines from REQ-11.

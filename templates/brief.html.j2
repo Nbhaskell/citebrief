@@ -62,7 +62,7 @@
 <caption>Jobs today, by start time</caption>
 <thead><tr><th scope="col">Start</th><th scope="col">Job</th><th scope="col">Area</th><th scope="col">Status</th></tr></thead>
 <tbody>
-{% for r in rows %}<tr><td>{{ r.start }}</td><td>{{ r.job }}</td><td>{{ r.area }}</td><td><span class="pill">{{ r.status }}</span></td></tr>
+{% for r in rows %}<tr><td>{{ r.start }}</td><td>{{ r.job }}{% if r.link %}<br><a href="{{ r.link }}">{{ r.link_text }}</a>{% endif %}</td><td>{{ r.area }}</td><td><span class="pill">{{ r.status }}</span></td></tr>
 {% else %}<tr><td colspan="4">No jobs booked</td></tr>
 {% endfor %}</tbody>
 </table>

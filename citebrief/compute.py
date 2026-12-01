@@ -27,6 +27,7 @@ class ScheduleRow:
     area: str | None
     status: str
     reference: str
+    conversation_id: str | None = None  # the chat that made the booking, for its link (D-046)
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,9 @@ def schedule(collected: Collected, clock: Clock) -> Schedule:
     ]
     rows = sorted(
         (
-            ScheduleRow(b.starts_at, b.service_name, b.area, b.status, b.reference)
+            ScheduleRow(
+                b.starts_at, b.service_name, b.area, b.status, b.reference, b.conversation_id
+            )
             for b in today
             if b.starts_at
         ),

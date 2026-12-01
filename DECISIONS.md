@@ -365,3 +365,10 @@ The facts given to the model changed, so the prompt is a new version: `brief_v3`
 keeps "a.m." or "p.m." with each time. The date and time check already read both forms; a unit test now covers the
 12-hour pairs. The development set meets every target with `brief_v3`. The sealed results stay final for `brief_v1`
 (BRIEF-101).
+
+### D-046. A schedule row links to its Citebook conversation
+"Today's schedule" had no links; only "Act today" items had them. Since D-042, a booking made in a chat carries a
+conversation ID. A schedule row with a conversation ID now has an "Open in Citebook (reference)" link: the Citebook
+link base + the conversation ID, the same link as a Citebook item. A row with no conversation ID (for example a
+booking from seed data) has no link, not a link to the console queue, because the queue does not show that booking.
+The link is a plain link, so the page still has no control that sends or changes data (REQ-20) (BRIEF-100).

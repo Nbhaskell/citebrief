@@ -35,7 +35,8 @@ the list gives the number of other items, for example "2 more items in the sourc
 When nothing needs action, the page says "Nothing needs action today". This text comes from fixed rules, not from
 the writing model.
 
-**Today's schedule.** The jobs today, by start time, with the area and the status. "Closed today" on a closed day.
+**Today's schedule.** The jobs today, by start time, with the area and the status. A job booked in a Citebook chat
+has an "Open in Citebook" link to that conversation. "Closed today" on a closed day.
 
 **Since yesterday.** Counts only: new inquiries, new bookings, cancellations, expired holds, and the invoices
 received with their total.

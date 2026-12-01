@@ -137,7 +137,8 @@ of the stage before it. Only stage 4 calls a model.
 - Item facts: deadline, `late`, `expired`, and the typed values (cents, counts, local date-times) that a sentence about
   the item may use.
 - Schedule rows for "Today's schedule": start time, job, area, and status of each Citebook booking today, sorted by
-  start time, a maximum of 10 rows, then the overflow count. Also the count of open slots today, and the D3 notes for
+  start time, a maximum of 10 rows, then the overflow count. A row carries the booking's conversation ID, if any,
+  for its link (D-046). Also the count of open slots today, and the D3 notes for
   holds and actions that expire after today's close (REQ-10).
 - "Since yesterday" values for the 24 hours before the as-of time: new inquiries, new bookings, cancellations, expired
   holds, invoices received, and their total in cents (REQ-11).

@@ -124,6 +124,11 @@ def brief_context(record: BriefRecord, day: DayResult) -> dict[str, Any]:
                 "job": r.service_name,
                 "area": r.area or "",
                 "status": r.status,
+                # no conversation, no link: the console queue would not show this booking (D-046)
+                "link": rules["link_base_citebook"] + r.conversation_id
+                if r.conversation_id
+                else None,
+                "link_text": link_text(f"citebook:{r.reference}"),
             }
             for r in day.schedule.rows
         ],
