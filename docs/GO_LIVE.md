@@ -3,8 +3,8 @@
 Go-live means: the repository is public, CI passes, and the README, the user guide, and the demo recording are in
 place (charter D8, Sprint 6). Latest date: 10 January 2027. Each item needs evidence before it is ticked.
 
-Go-live day: 2026-12-01. The repository was made public on that day (BRIEF-81). Item 14 waits for the sister
-repository pull requests to be merged.
+Go-live day: 2026-12-01. The repository was made public on that day (BRIEF-81), and items 1 to 15 are done. Items 16
+and 17 follow go-live.
 
 ## Before going public
 
@@ -28,7 +28,7 @@ repository pull requests to be merged.
 |---|---|---|---|
 | 12 | Repository visibility set to public on GitHub | Done 2026-12-01 | BRIEF-81; private vulnerability reporting turned on (`SECURITY.md`) |
 | 13 | Description and topics set on GitHub | Done 2026-12-01 | Topics: evaluation, human-in-the-loop, llm, ollama, python, small-business, synthetic-data |
-| 14 | The sister projects (Citedesk, Citebook, Citetally) link to Citebrief | Open | One README line in each, on branch `docs/link-citebrief` (D-048); done when the three pull requests are merged |
+| 14 | The sister projects (Citedesk, Citebook, Citetally) link to Citebrief | Done 2026-12-01 | One README line in each (D-048), merged by pull request: citedesk #48, citebook #3, citetally #59 |
 | 15 | A fresh clone from GitHub builds one brief | Done 2026-12-01 | Clone with no credentials, Python 3.13 venv, `pip install`, `.env` from `.env.example` with the three link bases filled as the README says: one brief built with `qwen3:8b` and `brief_v4`, no warning; `pytest`: 274 passed, 1 skipped |
 
 ## After going public
