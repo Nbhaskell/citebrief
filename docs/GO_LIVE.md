@@ -3,8 +3,8 @@
 Go-live means: the repository is public, CI passes, and the README, the user guide, and the demo recording are in
 place (charter D8, Sprint 6). Latest date: 10 January 2027. Each item needs evidence before it is ticked.
 
-Go-live day: 2026-12-01. The repository was made public on that day (BRIEF-81), and items 1 to 15 are done. Items 16
-and 17 follow go-live.
+Go-live day: 2026-12-01. The repository was made public on that day (BRIEF-81), and items 1 to 15 and 17 are done. Item 16
+follows on Friday 2026-12-04.
 
 ## Before going public
 
@@ -36,4 +36,4 @@ and 17 follow go-live.
 | # | Item | Status | Evidence or blocker |
 |---|---|---|---|
 | 16 | Weekly status and `RAID.md` updated with the go-live date | Open | Friday after go-live |
-| 17 | Retrospective written | Open | Draft 2026-11-25: `docs/RETROSPECTIVE.md` (BRIEF-83, BRIEF-84); final after go-live |
+| 17 | Retrospective written | Done 2026-12-01 | `docs/RETROSPECTIVE.md`, final version (BRIEF-83, BRIEF-84) |
