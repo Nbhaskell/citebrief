@@ -52,6 +52,8 @@ development result; the sealed numbers did not change.
 ## Limits
 
 - Synthetic data only; the rules have not met real data.
+- One trade only. The ranking and the checks are not specific to plumbing, but the safety patterns, the rule limits,
+  and all test data are; another trade would need its own (README, "Other trades").
 - No metric scores the advice in a sentence. Passed dates given as current and advice not in the data were found
   only by reading.
 - The assumption that an owner wants one morning brief, not alerts during the day, is not tested (charter A2).

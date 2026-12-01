@@ -61,6 +61,20 @@ The full report, with every metric against its target and the known limits, is i
 - The brief can only show what the three tools recorded.
 - Tested on Windows 11 (Python 3.14) and on Linux in CI (Python 3.13). Not tested on macOS.
 
+## Other trades (future work)
+
+The ranking and the checks are not specific to plumbing; another trade would need its own safety patterns and its
+own test data. This has not been tried, and no result applies to another trade.
+
+- **Not specific to plumbing:** the ranking order (safety, then money, then deadlines), the three source types
+  (inquiries, bookings, invoices), the code checks on numbers, dates, links, and raw codes, and the template fallback.
+- **Specific to plumbing:** the emergency patterns that the source apps find in the text (for example a gas smell or
+  carbon monoxide) and the fixed 911 line for those two; the prompt, which names a plumbing
+  business; the rule limits (a 30-minute reply for a safety item, the $250 amount outlier); the business calendar;
+  and all test data. Every result in this README is for one invented plumbing business.
+- **What another trade would need:** its own safety patterns with unit tests, its own rule limits, and its own
+  development and sealed test sets, run as described in `docs/EVAL_REPORT.md`.
+
 ## Run it on Windows 11
 
 Needs: Python 3.13 (`py -3.13`), Git, and (for model-written sentences) [Ollama](https://ollama.com) with `qwen3:8b`.
