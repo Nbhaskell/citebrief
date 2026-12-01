@@ -1,6 +1,6 @@
 # Retrospective
 
-Draft, updated 2026-11-30 (BRIEF-83, BRIEF-84); first draft 2026-11-25. The final version follows go-live (BRIEF-79
+Draft, updated 2026-12-01 (BRIEF-83, BRIEF-84); first draft 2026-11-25. The final version follows go-live (BRIEF-79
 to BRIEF-81). Sources: git log, Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `status/`, and
 `docs/EVAL_REPORT.md` v1.0.
 
@@ -23,7 +23,7 @@ to BRIEF-81). Sources: git log, Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `
   The cause was a fault in the check, not in the model (BRIEF-96), but the fallback behaved as designed.
 - **Live snapshots without changes to the sister apps.** `python -m citebrief live` reads the three sister databases
   read-only (D-038). The four-app demo ran with 0 changed files in the sister repositories.
-- **Decisions in writing.** Each choice that the charter does not cover has a D-number (D-016 to D-040). Two
+- **Decisions in writing.** Each choice that the charter does not cover has a D-number (D-016 to D-047). Two
   documents that disagreed (the Sprint 1 end date: Jira 30 Nov, charter 29 Nov) were found and corrected, not
   silently picked.
 
@@ -49,6 +49,11 @@ to BRIEF-81). Sources: git log, Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `
 - **Scope grew after the build.** The brief page layout and a shared design system for the four Cite apps (BRIEF-88
   to BRIEF-92, D-033 to D-037) were not in the charter. They were recorded as decisions, but they added work and a
   new risk: copies of the design system can drift (RAID R11).
+- **A prompt change passed the development set and failed on live data.** The change to 12-hour times (`brief_v3`,
+  BRIEF-101) met every development target. On the four-app demo data, the local model then copied raw check codes
+  ("UNKNOWN_VENDOR and TOTAL_MATCH") into invoice sentences, and no check stopped them. Only a reading of the live
+  brief found this; `brief_v4` fixed it (BRIEF-103, D-047). The same runs wrote a customer name that `brief_v2` did
+  not, and no check looks for names (RAID R9).
 - **The approvals are simulated.** The charter and the requirements were "approved" by a recorded decision (D-018),
   not by a separate person. The business is invented, so no real owner reviewed the brief.
 
@@ -67,6 +72,8 @@ to BRIEF-81). Sources: git log, Jira project BRIEF, `RAID.md`, `DECISIONS.md`, `
 7. **Run the whole chain with live source data before the sealed run.** A live snapshot of the real sister apps finds
    faults that generated days do not, such as old due dates and vendor-name variants.
 8. **Generate edge dates on purpose:** dates months in the past, dates in the next year, and year boundaries.
+9. **Read a live brief after each prompt change,** not only the development report. Give the model no raw codes or
+   field values that it can copy; give it words from code (RAID R12).
 
 ## 4. Plan and real dates (BRIEF-84)
 
@@ -87,17 +94,21 @@ The charter (v1.2, D-017) planned 6 one-week sprints from 23 Nov 2026 to 3 Jan 2
 | E8 Web page | 5 (21 – 27 Dec) | 24 Nov | 4 weeks early |
 | E9 Compliance | 5 (21 – 27 Dec) | 24 Nov | 4 weeks early |
 | E10 Go-live: README, user guide | 6 (28 Dec – 3 Jan) | 24 Nov | 5 weeks early |
-| E10 Go-live: checklist, demo, public repo | 6 (28 Dec – 3 Jan) | Open | Waits for the demo recordings and the approval to publish |
+| E10 Go-live: checklist, public repo | 6 (28 Dec – 3 Jan) | Open | Waits for the approval to publish |
 | Added: page layout, shared design system (BRIEF-88 to BRIEF-92) | Not planned | 25 Nov | Added scope (D-033 to D-037) |
 | Added: live brief, four-app demo (BRIEF-93 to BRIEF-95) | Not planned | 29 Nov | Added scope (D-038, D-039) |
 | Added: fixes found by the four-app demo (BRIEF-96, BRIEF-97) | Not planned | 30 Nov | Added scope; prompt `brief_v2` (D-040) |
+| E10 Go-live: demo recordings (BRIEF-80, BRIEF-95) | 6 (28 Dec – 3 Jan) | 30 Nov (three briefs), 1 Dec (four apps) | 4 weeks early |
+| Added: page and prompt changes after the recordings (BRIEF-99 to BRIEF-103) | Not planned | 1 Dec | Added scope; dark theme, short footer, 12-hour times, schedule links, no raw codes (D-043 to D-047); prompts `brief_v3`, `brief_v4` |
 | E11 Resume bullets, case study | 6 (28 Dec – 3 Jan) | 24 Nov | 5 weeks early |
 | E11 Retrospective, plan and real dates | 6 (28 Dec – 3 Jan) | Draft 25 Nov, updated 30 Nov | Final after go-live |
 
 Points done by 25 Nov: 131 of 143. Open: BRIEF-79 (1), BRIEF-80 (2), BRIEF-81 (1), BRIEF-83 (2), BRIEF-84 (1), and
 the optional BRIEF-64 (5). Tasks added with no points: BRIEF-87 (date pairs, 24 Nov), BRIEF-88 to BRIEF-92 (page
 layout and design system, 25 Nov), BRIEF-93 to BRIEF-95 (live brief and four-app demo, 29 Nov), and BRIEF-96 and
-BRIEF-97 (fixes from the demo, 30 Nov). On 30 Nov the optional BRIEF-64 was dropped (D-041); the other open points are the same as on 25 Nov.
+BRIEF-97 (fixes from the demo, 30 Nov), and BRIEF-98 to BRIEF-103 (Citebook links and page and prompt changes,
+30 Nov to 1 Dec). On 30 Nov the optional BRIEF-64 was dropped (D-041). BRIEF-80 (2 points) was done on 30 Nov; the
+open points on 1 Dec are BRIEF-79 (1), BRIEF-81 (1), BRIEF-83 (2), and BRIEF-84 (1).
 
 Why the dates differ:
 
@@ -109,9 +120,9 @@ Why the dates differ:
 3. **The one external dependency set the pace inside the day.** The hosted check (BRIEF-44), the comparison
    (BRIEF-60), and the sealed run (BRIEF-62) waited about 8 hours for the API key and the console spend limit (DP5).
 4. **Human steps set the go-live date, not the build work.** The demo recordings and the approval to make the
-   repository public are open (the name in `CHARTER.md` was decided on 25 Nov, D-032). The plan gave them no special
-   place; they are now the critical path. The four-app demo adds a fixed date: the Citebook calendar has open slots
-   only to 2026-12-05, so that recording must be made by then (D-039).
+   repository public were the critical path (the name in `CHARTER.md` was decided on 25 Nov, D-032); the plan gave
+   them no special place. The four-app demo had a fixed date, because the Citebook calendar has open slots only to
+   2026-12-05 (D-039); it was recorded on 1 Dec. The approval to make the repository public is the one open step.
 5. **R5 (holidays) and the buffer week (D-017) no longer apply** to the build work. They apply only if the open human
    steps move into the holidays.
 
