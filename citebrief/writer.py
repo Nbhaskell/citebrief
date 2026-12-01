@@ -23,7 +23,7 @@ from citebrief.providers import ModelProvider, ModelResult
 from citebrief.rules.order import Ranked
 
 PROMPT_VERSION = (
-    "brief_v2"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
+    "brief_v3"  # the file name in prompts/; each change is a Jira ticket labelled "prompt"
 )
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 TEMPERATURE = 0.0
@@ -62,9 +62,15 @@ def format_date(day: dt.date) -> str:
     return f"{day:%a} {day.day} {day:%b}"
 
 
+def clock_12(moment: dt.datetime | dt.time) -> str:
+    """A 12-hour time, "8:19 a.m.", so morning cannot be read as evening (BRIEF-101)."""
+    half = "a.m." if moment.hour < 12 else "p.m."
+    return f"{moment.hour % 12 or 12}:{moment.minute:02d} {half}"
+
+
 def format_time(moment: dt.datetime) -> str:
     local = moment.astimezone(TZ)
-    return f"{format_date(local.date())}, {local:%H:%M}"
+    return f"{format_date(local.date())}, {clock_12(local)}"
 
 
 def _clean(text: str) -> str:

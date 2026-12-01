@@ -70,6 +70,16 @@ def test_the_parser_reads_each_value_format() -> None:
     assert late_year.year == 2027  # the nearest 2 January to 24 Nov 2026
 
 
+def test_the_parser_reads_the_12_hour_facts_as_date_and_time_pairs() -> None:
+    """BRIEF-101: the facts give "Wed 25 Nov, 5:00 p.m."; noon and midnight keep their hour."""
+    p = parse("Reply by Wed 25 Nov, 5:00 p.m. or today at 12:05 a.m.", TODAY)
+    assert [(d.isoformat(), t.isoformat()) for d, t in p.pairs] == [
+        ("2026-11-25", "17:00:00"),
+        (TODAY.isoformat(), "00:05:00"),
+    ]
+    assert parse("at 12:00 p.m.", TODAY).times == [dt.time(12, 0)]
+
+
 def test_a_weekday_picks_the_year_of_a_past_date() -> None:
     """BRIEF-96: 11 Mar 2027 is nearer to 30 Nov 2026, but only 11 Mar 2026 is a Wednesday."""
     today = dt.date(2026, 11, 30)

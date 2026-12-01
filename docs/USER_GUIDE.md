@@ -8,7 +8,7 @@ an item, open it in its own tool with the link under the item.
 
 ## The page, from top to bottom
 
-**Header.** The date of the brief and "As of 06:00". The brief shows the data as it was at that time. "All briefs"
+**Header.** The date of the brief and "As of 6:00 a.m.". The brief shows the data as it was at that time. "All briefs"
 opens the list of earlier briefs.
 
 **Warnings.** This part shows only when there is a problem:

@@ -87,6 +87,13 @@ BRIEF-97 (D-040, prompt `brief_v2`): an overdue invoice has the "late" fact and 
 set run again with `qwen3:8b` meets every target, with the same results as `brief_v1`
 (`eval/reports/dev-ollama-qwen3-8b-brief_v2.md`). The sealed numbers above do not change.
 
+**Development results with 12-hour times (BRIEF-101, D-045, prompt `brief_v3`, 2026-12-01).** The facts, the `NOW:`
+line, and the page give times as "8:19 a.m." in place of "08:19". The development set run again with `qwen3:8b` meets
+every target, with 100% first-pass accuracy (21/21), the same as `brief_v2`
+(`eval/reports/dev-ollama-qwen3-8b-brief_v3.md`). Every time in the model sentences has "a.m." or "p.m.". A reading
+of the sentences found one that names a customer ("A customer named …"), against the prompt rule; `brief_v2` did not
+write that name on the same day. The names are synthetic, but no code check stops a name, and no metric counts it.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

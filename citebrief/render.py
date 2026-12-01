@@ -25,7 +25,7 @@ from citebrief.template import (
     since_lines,
     source_line,
 )
-from citebrief.writer import format_time
+from citebrief.writer import clock_12, format_time
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 TOKENS = Path(__file__).resolve().parent.parent / "design" / "cite-tokens.css"
@@ -120,7 +120,7 @@ def brief_context(record: BriefRecord, day: DayResult) -> dict[str, Any]:
         "closed_text": CLOSED_TODAY,
         "rows": [
             {
-                "start": r.starts_at.astimezone(TZ).strftime("%H:%M"),
+                "start": clock_12(r.starts_at.astimezone(TZ)),
                 "job": r.service_name,
                 "area": r.area or "",
                 "status": r.status,

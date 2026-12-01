@@ -357,3 +357,11 @@ sentence (REQ-18). The footer now shows one short line ("Sentences by qwen3:8b (
 "Sentences from fixed templates, no model"). The full line is in a closed HTML `<details>` element, which needs no
 script, so REQ-20 still holds. A printed page cannot open Details, so a print-only copy of the full line shows on
 paper. The saved record does not change (BRIEF-102).
+
+### D-045. Times in 12-hour form, prompt `brief_v3`
+A reader can take "08:19" for morning or evening. The time facts, the `NOW:` line, the schedule table, the expiry
+notes, and the "As of" line now give 12-hour times: "8:19 a.m.", "12:00 p.m." for noon, "12:05 a.m." after midnight.
+The facts given to the model changed, so the prompt is a new version: `brief_v3` is `brief_v2` with one rule that
+keeps "a.m." or "p.m." with each time. The date and time check already read both forms; a unit test now covers the
+12-hour pairs. The development set meets every target with `brief_v3`. The sealed results stay final for `brief_v1`
+(BRIEF-101).

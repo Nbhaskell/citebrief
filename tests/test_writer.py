@@ -18,6 +18,7 @@ from citebrief.writer import (
     PROMPT_VERSION,
     PROMPTS_DIR,
     build_prompt,
+    clock_12,
     format_money,
     format_time,
     write,
@@ -36,7 +37,10 @@ def test_money_and_times_are_formatted_by_code() -> None:
     assert format_money(123456) == "$1,234.56"
     assert format_money(5) == "$0.05"
     assert format_money(-2500) == "-$25.00"
-    assert format_time(dt.datetime.fromisoformat(at("2026-11-24", "17:00"))) == "Tue 24 Nov, 17:00"
+    evening, morning = (dt.datetime.fromisoformat(at("2026-11-24", t)) for t in ("17:00", "08:19"))
+    assert format_time(evening) == "Tue 24 Nov, 5:00 p.m."
+    assert format_time(morning) == "Tue 24 Nov, 8:19 a.m."
+    assert clock_12(dt.time(0, 5)) == "12:05 a.m." and clock_12(dt.time(12, 0)) == "12:00 p.m."
 
 
 def test_source_text_is_only_inside_data_blocks_and_cannot_close_one() -> None:
@@ -55,12 +59,12 @@ def test_source_text_is_only_inside_data_blocks_and_cannot_close_one() -> None:
 def test_facts_carry_formatted_values_and_no_source_text() -> None:
     items = [entry(failed_checks=["DUPLICATE_SUSPECT"], total_cents=31250, due_date="2026-11-25")]
     _, user = build_prompt(rank(items, ctx()).act_today, ctx().clock.as_of)
-    assert user.startswith("NOW: Tue 24 Nov, 06:00\n")
+    assert user.startswith("NOW: Tue 24 Nov, 6:00 a.m.\n")
     facts = json.loads(user.split("FACTS:\n")[1].split("\n\nDATA:\n")[0])
     assert facts[0]["reason"].startswith("Possible duplicate invoice")
     assert facts[0]["amount"] == "$312.50"
     assert facts[0]["due_date"] == "Wed 25 Nov"
-    assert facts[0]["deadline"] == "Wed 25 Nov, 17:00"
+    assert facts[0]["deadline"] == "Wed 25 Nov, 5:00 p.m."
     assert "vendor" not in facts[0] and "invoice_number" not in facts[0]
 
 
