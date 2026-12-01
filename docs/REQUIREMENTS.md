@@ -83,7 +83,8 @@ The page shows these parts, from top to bottom.
    the table: notes for holds and staff actions that expire after today's close (rule D3).
 5. **Since yesterday.** Counts and totals from code for the 24 hours before the as-of time: new inquiries, new
    bookings, cancellations, expired holds, and invoices received with their total. Then the fixed lines from REQ-11.
-6. **Footer.** The prompt version, the model, and the settings (REQ-18).
+6. **Footer.** One short line that names the model and the prompt version (or says that no model was used). The
+   prompt version, the model, and the settings (REQ-18) are in a closed "Details" element and in the print copy (D-044).
 
 ## 4. Ranking rules
 

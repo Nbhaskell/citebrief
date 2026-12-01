@@ -95,7 +95,11 @@
 </main>
 <footer>
 <p>Synthetic data. This page takes no action.</p>
+<p>{{ made_by }}</p>
+<details class="footer-details"><summary>Details</summary>
 <p>Prompt {{ prompt_version }} · Model {{ model }} · Settings: {{ settings }}</p>
+</details>
+<p class="print-only">Prompt {{ prompt_version }} · Model {{ model }} · Settings: {{ settings }}</p>
 </footer>
 </div>
 </body>

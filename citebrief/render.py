@@ -134,6 +134,11 @@ def brief_context(record: BriefRecord, day: DayResult) -> dict[str, Any]:
         "since": since_lines(day.since, day.missing_sources),
         "prompt_version": record.prompt_version,
         "model": f"{record.provider} {record.model}" if record.model_called else "none",
+        "made_by": (  # the short footer line; the full line is in Details (D-044)
+            f"Sentences by {record.model} ({record.provider}), prompt {record.prompt_version}"
+            if record.model_called
+            else "Sentences from fixed templates, no model"
+        ),
         "settings": ", ".join(f"{k}={v}" for k, v in rules.items() if not k.startswith("link_")),
     }
 

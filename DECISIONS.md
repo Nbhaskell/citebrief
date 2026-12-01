@@ -349,3 +349,11 @@ Before the four-app recording, the brief page was the only light page next to th
 The page root no longer has `data-theme="light"`, so the page uses the dark token values when the system asks for
 dark, the same as the sister apps. The contrast test already checks every pair in both themes. The print rules set
 every element to black text on no background, so the print copy stays light in both themes.
+
+### D-044. A short footer, with the full settings in Details
+The footer showed the prompt version, the model, and every rule setting on one line, for example
+`outlier_cents=25000`. A reader of the brief does not need the settings each morning; a reviewer needs them to trace a
+sentence (REQ-18). The footer now shows one short line ("Sentences by qwen3:8b (ollama), prompt brief_v2", or
+"Sentences from fixed templates, no model"). The full line is in a closed HTML `<details>` element, which needs no
+script, so REQ-20 still holds. A printed page cannot open Details, so a print-only copy of the full line shows on
+paper. The saved record does not change (BRIEF-102).

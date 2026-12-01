@@ -204,8 +204,9 @@ values of its own item.
 
 - Jinja2 (`autoescape=True`) writes `out/briefs/YYYY-MM-DD.html` and `out/briefs/YYYY-MM-DD.json` (the `BriefRecord`).
 - Page layout, from top to bottom (requirements Section 3, REQ-08): header with the date, the as-of time, and the "Demo
-  data" label; warnings; "Act today"; "Today's schedule"; "Since yesterday"; footer with the prompt version, the
-  model, and the settings.
+  data" label; warnings; "Act today"; "Today's schedule"; "Since yesterday"; footer with one short line (model and
+  prompt version), and the prompt version, the model, and the settings in a closed `<details>` element and in a
+  print-only line (D-044).
 - "Today's schedule" and "Since yesterday" are rendered from the compute values and `template.py` texts only.
 - `out/briefs/index.html` lists the past briefs by date (REQ-27).
 - Each item link is the base URL of its source plus the item ID (REQ-20). For Citebook it is the conversation ID,

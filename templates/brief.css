@@ -84,6 +84,7 @@ header h1 {
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 
 /* Warnings */
 .warnings {
@@ -247,7 +248,9 @@ td:last-child, th:last-child { padding-right: 0; }
 
 /* Footer */
 footer { margin-top: 1.75rem; color: var(--muted); font-size: 0.8rem; }
-footer p + p { margin-top: 0.2rem; }
+footer p + p, .footer-details { margin-top: 0.2rem; }
+.footer-details summary { cursor: pointer; width: fit-content; }
+.print-only { display: none; }
 
 /* All briefs */
 .briefs { margin: 0; padding: 0; list-style: none; }
@@ -282,6 +285,8 @@ footer p + p { margin-top: 0.2rem; }
   body * { background-color: transparent !important; color: #000 !important; }  /* a dark-theme screen still prints light */
   body { color: #000; font-size: 10.5pt; }
   nav, .demo { display: none; }
+  .footer-details { display: none; }
+  .print-only { display: block; }  /* a printed page cannot open Details */
   .topbar { border-bottom: 1px solid #000; }
   .topbar-inner, .page { max-width: none; padding-left: 0; padding-right: 0; }
   .page { padding-top: 0.75rem; }

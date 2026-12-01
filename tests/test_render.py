@@ -102,6 +102,26 @@ def test_the_quiet_day_text_comes_from_code(tmp_path: Path) -> None:
     assert "<p>Nothing needs action today</p>" in page(QUIET, tmp_path)
 
 
+def test_the_footer_is_short_and_the_full_settings_are_in_details(tmp_path: Path) -> None:
+    """BRIEF-102 (D-044): one short line on screen; Details and print hold REQ-18's fields."""
+    day = compute_day(BUSY, key_of(BUSY).date, SETTINGS)
+    reply = {"items": [{"item": r.key, "text": "Check it."} for r in day.ranking.act_today]}
+    outcome = write_checked(day.ranking.act_today, day.clock, FakeProvider([reply]))
+    record = build_record(day, SETTINGS, ModelSettings(), outcome)
+    footer = render_brief(record, day).split("<footer>", 1)[1]
+    v = record.prompt_version
+    short = f"<p>Sentences by {record.model} ({record.provider}), prompt {v}</p>"
+    full = f"Prompt {record.prompt_version} · Model {record.provider} {record.model} · Settings: "
+    assert short in footer
+    details = footer.split('<details class="footer-details"><summary>Details</summary>', 1)[1]
+    assert full + "reply_minutes_emergency=" in details.split("</details>", 1)[0]
+    assert f'<p class="print-only">{full}reply_minutes_emergency=' in footer
+    assert "<p>Sentences from fixed templates, no model</p>" in page(BUSY, tmp_path)
+    printed = (TEMPLATES / "brief.css").read_text(encoding="utf-8").split("@media print", 1)[1]
+    assert ".footer-details { display: none; }" in printed
+    assert ".print-only { display: block; }" in printed
+
+
 def test_print_style_hides_navigation_and_prints_link_targets() -> None:
     """REQ-22: the print rules are in the page's style sheet."""
     css = (TEMPLATES / "brief.css").read_text(encoding="utf-8")
