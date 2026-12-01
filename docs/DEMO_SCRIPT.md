@@ -29,7 +29,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory out/demo
 ```
 
    If the server already runs, reload the page after each build.
-5. Close other windows and tabs. Make sure that no file path, key, or email address shows on the screen. Keep the
+5. Close other windows and tabs. Hide the browser bookmarks bar (Ctrl+Shift+B). Make sure that no file path, key, or email address shows on the screen. Keep the
    terminals out of the recorded area: their paths show the Windows user folder. Turn on "Do not disturb", and use a
    browser window with no personal profile and no bookmarks bar.
 6. Do not click the item links in this recording: the sister apps do not run, and the generated days have no
@@ -81,6 +81,10 @@ $env:CITEBOOK_DB_PATH = 'data/demo-week.db'; .\.venv\Scripts\python.exe -m tools
 ```powershell
 $env:CITEBOOK_DB_PATH = 'data/demo-week.db'; $env:CITEBOOK_DEMO_START = (Get-Date).ToString('o'); .\.venv\Scripts\python.exe -m citebook
 ```
+
+If the recording is made after day 2, set the clock to 07:00 on day 2 in place of the real time (for example
+`$env:CITEBOOK_DEMO_START = '2026-11-30T07:00:00-08:00'`), so the console calendar shows the booking as today's job.
+The 2026-12-01 recording used this value.
 
 ```powershell
 npm --prefix web run dev
