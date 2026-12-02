@@ -7,6 +7,20 @@ and a sentence that fails a check is replaced with fixed text and a visible warn
 All data is synthetic. Kestrel Hollow Plumbing is an invented business, and every name, address, and phone number in
 this repository is invented. The brief takes no action: it sends nothing and changes nothing.
 
+## Demo
+
+**Three briefs (1 min 6 s):** a normal day, a day where a check blocks a wrong number, and a quiet day.
+
+https://github.com/user-attachments/assets/237fec44-fd5a-4a4a-8107-4ed752ebe589
+
+**Four apps together (1 min 0 s):** a brief built from the live Citedesk, Citebook, and Citetally databases
+(read-only, D-038), with links that open each item in its source app.
+
+https://github.com/user-attachments/assets/dc26184f-5c1d-41af-8f0d-10de0cfd663c
+
+Both recordings were made on 30 Nov and 1 Dec 2026, before the later page changes (12-hour times, the short
+footer, and schedule links: D-044 to D-046).
+
 ## The problem
 
 The owner of a small service business starts each day with urgent work in three places: emergencies and late
