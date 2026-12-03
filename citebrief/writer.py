@@ -187,6 +187,8 @@ RETRY_HINTS = {
     "MISSING_ITEM": "write a sentence for every item",
     "INVENTED_URGENCY": "remove urgent words: this item is not safety, late, or expired",
     "RAW_CODE": "write plain words, not codes or words joined by underscores",
+    "COPIED_NAME": "write no person's name or email address; write 'the customer' instead",
+    "PASSED_AS_CURRENT": "this deadline has passed: write 'was due', not 'is due'",
     "INVALID_OUTPUT": "return JSON in the required format",
     "MODEL_ERROR": "return JSON in the required format",
 }

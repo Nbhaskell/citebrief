@@ -37,3 +37,11 @@
 {"case": "stop: a raw check code in capitals", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 failed the DUPLICATE_SUSPECT check. Check it before it is paid."}, "expect": ["RAW_CODE"]}
 {"case": "stop: a status code in lower case", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is in needs_review. Check it before it is paid."}, "expect": ["RAW_CODE"]}
 {"case": "allow: the check in plain words", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 may be a duplicate and needs review. Check it before it is paid."}, "expect": []}
+{"case": "stop: a customer name copied from the inquiry text", "items": ["named"], "output": {"citedesk:3": "Sam Okafor asked about a leak under the sink."}, "expect": ["COPIED_NAME"]}
+{"case": "stop: a last name copied alone", "items": ["named"], "output": {"citedesk:3": "Reply to Mr. Okafor about the leak."}, "expect": ["COPIED_NAME"]}
+{"case": "stop: an email address", "items": ["named"], "output": {"citedesk:3": "Reply by email to sam.okafor@example.com about the leak."}, "expect": ["COPIED_NAME"]}
+{"case": "allow: the area from the inquiry text", "items": ["named"], "output": {"citedesk:3": "A customer in Wren Common asked about a leak under the sink."}, "expect": []}
+{"case": "stop: a passed deadline given as current", "items": ["late"], "output": {"citedesk:2": "The reply is due by Fri 20 Nov."}, "expect": ["PASSED_AS_CURRENT"]}
+{"case": "allow: a passed deadline in the past tense", "items": ["late"], "output": {"citedesk:2": "The reply was due by Fri 20 Nov, and it is late."}, "expect": []}
+{"case": "allow: a future deadline in the present tense", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due by Wed 25 Nov."}, "expect": []}
+{"case": "allow: a passed deadline named as passed", "items": ["late"], "output": {"citedesk:2": "The reply deadline of Fri 20 Nov has passed, so reply today."}, "expect": []}

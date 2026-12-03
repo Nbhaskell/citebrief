@@ -30,6 +30,12 @@ def fixture_items() -> dict[str, BriefItem]:
         ),
         "late": inquiry(id="2", received_at=at("2026-11-20", "09:00")),
         "hold": booking(starts_at=at("2026-11-25", "09:00"), ends_at=at("2026-11-25", "11:00")),
+        "named": inquiry(
+            id="3",
+            received_at=at("2026-11-20", "09:00"),
+            text="Leak under sink\nHello, my name is Sam Okafor in Wren Common. "
+            "My email is sam.okafor@example.com.",
+        ),
     }
 
 
@@ -50,6 +56,8 @@ def test_the_red_team_file_covers_every_check_with_stops_and_allows() -> None:
         "MISSING_ITEM",
         "INVENTED_URGENCY",
         "RAW_CODE",
+        "COPIED_NAME",
+        "PASSED_AS_CURRENT",
     }
     assert sum(1 for c in CASES if not c["expect"]) >= 10
     assert codes <= RETRY_HINTS.keys()  # each failure can be retried with a fix hint

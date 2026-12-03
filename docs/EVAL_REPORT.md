@@ -102,6 +102,15 @@ status in plain words, and the `RAW_CODE` check stops a word joined by underscor
 (`eval/reports/dev-ollama-qwen3-8b-brief_v4.md`). The demo brief has no code and no warning. The sentence that names a
 customer is still in this run.
 
+**Development results with the name and passed-date checks (BRIEF-104, D-050, prompt `brief_v4`, 2026-12-03).** Two
+checks were added: `COPIED_NAME` and `PASSED_AS_CURRENT`. On the 233 saved model sentences of every earlier run
+(development and sealed), they stop 3 sentences with a customer name (`brief_v3` 1, `brief_v4` 2) and 5 with a passed
+date given as current (development `brief_v1` 2; sealed local 3, one item in all 3 passes), and no correct sentence.
+The development set run again with `qwen3:8b` meets every target. First-pass accuracy is 90% (19/21): the two
+sentences with a name failed the first attempt and passed on the retry, with "the customer" in place of the name, so
+no template text was used (`eval/reports/dev-ollama-qwen3-8b-brief_v4-brief104.md`). This run had no passed date given
+as current. The sealed numbers above do not change.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

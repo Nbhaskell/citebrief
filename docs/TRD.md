@@ -194,6 +194,8 @@ values of its own item.
 | `MISSING_ITEM` | Each "Act today" item has a sentence. |
 | `INVENTED_URGENCY` | An urgent word ("urgent", "emergency", "immediately", "asap"; whole words, any case) is only on a safety, late, or expired item. |
 | `RAW_CODE` | A sentence has no word joined by underscores ("TOTAL_MATCH", "needs_review"), except an ID of its own item (D-047). |
+| `COPIED_NAME` | A sentence has no email address and no word of a person's name that its own source text introduces ("my name is …", "this is …", "moved by …", a sign-off sentence that is only a name, or an email address) (D-050). |
+| `PASSED_AS_CURRENT` | A present-tense deadline ("due by", "due on", "expires at", "ends at", "until", not after "was", "were", or "past") is not followed by a date before the brief date (D-050). |
 
 - A reply that fails the schema (`INVALID_OUTPUT`) or a model error (`MODEL_ERROR`) fails every item.
 - On any failure: one retry, with the item keys, failure codes, and a fix hint added to the prompt; never the failed

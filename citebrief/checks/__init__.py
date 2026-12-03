@@ -9,13 +9,28 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from citebrief.checks.values import Allowed, allowed, parse
+from citebrief.checks.values import DAY_MONTH, MONTH_DAY, RELATIVE, Allowed, allowed, parse
+from citebrief.contracts.citebook import StaffAction
+from citebrief.contracts.citedesk import Inquiry
 from citebrief.rules.order import Ranked
 
 URGENT = re.compile(r"\b(urgent|emergency|immediately|asap)\b", re.I)
 URL = re.compile(r"https?://|www\.", re.I)
 # A word joined by underscores is a raw code ("TOTAL_MATCH", "needs_review"), not owner words.
 RAW_CODE = re.compile(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# How source text introduces a person (BRIEF-104): "my name is Sam Okafor", "This is ...",
+# "moved by ...", or a sign-off sentence that is only a name ("... send someone. Ruth Okonjo.").
+_NAME = r"([A-Z][a-z'-]+(?: [A-Z][a-z'-]+){0,2})"
+NAME_CUE = re.compile(rf"(?i:\b(?:my name is|this is|i am|i'm|moved by))\s+{_NAME}")
+SIGN_OFF = re.compile(r"(?:^|[.?!]\s+)([A-Z][a-z'-]+(?: [A-Z][a-z'-]+){1,2})\.(?=\s|$)", re.M)
+# A deadline in the present tense ("is due by", "expires at", "until"), not "was due by".
+# "The deadline of Tue 8 Dec has passed" is correct, so "deadline of" is not a cue.
+CURRENT_DEADLINE = re.compile(
+    r"(?<!\bwas )(?<!\bpast )(?<!\bwere )"
+    r"\b(?:due(?: by| on)?|expires?(?: on| at)?|ends?(?: on| at)?|until)\s+",
+    re.I,
+)
 
 
 @dataclass(frozen=True, order=True)
@@ -102,6 +117,41 @@ def raw_code(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[CheckFa
     ]
 
 
+def source_names(r: Ranked) -> set[str]:
+    """The words of each person's name that the item's own source text introduces."""
+    record = r.item.record
+    text = record.text if isinstance(record, Inquiry | StaffAction) else None
+    if not text:
+        return set()
+    found = [m.group(1) for m in NAME_CUE.finditer(text)]
+    found += [m.group(1) for m in SIGN_OFF.finditer(text)]
+    found += [e.split("@")[0].replace("_", ".").replace("-", ".") for e in EMAIL.findall(text)]
+    return {w.capitalize() for name in found for w in name.replace(".", " ").split() if len(w) > 1}
+
+
+def copied_name(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[CheckFailure]:
+    """A sentence names no person from its source text and has no email address (BRIEF-104)."""
+    failures = []
+    for r, text, _ in _own(texts, ranked, today):
+        names = source_names(r)
+        if EMAIL.search(text) or any(re.search(rf"\b{re.escape(n)}\b", text) for n in names):
+            failures.append(CheckFailure(r.key, "COPIED_NAME"))
+    return failures
+
+
+def passed_as_current(texts: Texts, ranked: list[Ranked], today: dt.date) -> list[CheckFailure]:
+    """A present-tense deadline ("is due by Tue 8 Dec") is not before today (BRIEF-104, R9)."""
+    failures = []
+    for r, text, _ in _own(texts, ranked, today):
+        for m in CURRENT_DEADLINE.finditer(text):
+            starts = (p.match(text, m.end()) for p in (DAY_MONTH, MONTH_DAY, RELATIVE))
+            date = next((d for d in starts if d), None)
+            if date and any(d < today for d in parse(date.group(0), today).dates):
+                failures.append(CheckFailure(r.key, "PASSED_AS_CURRENT"))
+                break
+    return failures
+
+
 CHECKS: tuple[Check, ...] = (
     number_mismatch,
     date_mismatch,
@@ -109,6 +159,8 @@ CHECKS: tuple[Check, ...] = (
     missing_item,
     invented_urgency,
     raw_code,
+    copied_name,
+    passed_as_current,
 )
 
 

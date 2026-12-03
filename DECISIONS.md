@@ -394,3 +394,21 @@ own commit on a branch, merged by pull request.
 (2026-12-04). Go-live was on 2026-12-01, and no work is left in that week. The final report is therefore
 `status/2026-12-01.md`, with its real date, and `RAID.md` was reviewed the same day. A Friday report is written again
 only if work starts again.
+
+### D-050. Code checks for copied names and passed dates given as current
+RAID R9 named two faults that passed every check: a sentence with a customer's name from the source text ("A customer
+named …"), and a passed deadline given as current ("is due by Tue 8 Dec" on 11 Dec). The source records have no name
+field; names are only in the free text. Two new checks, with one retry and then the template sentence, as for the
+other checks:
+
+- `COPIED_NAME` takes the names that the item's own source text introduces: after "my name is", "this is", "I am",
+  "I'm", or "moved by"; a sign-off sentence that is only two or three capitalized words; and the part of an email
+  address before the "@". A sentence fails if it has one of those words, or any email address. A list of known names
+  was not used, because a real business has no such list; a name with no cue is not found.
+- `PASSED_AS_CURRENT` fails a sentence where "due by", "due on", "expires at", "ends at", or "until", not after
+  "was", "were", or "past", is followed by a date before the brief date. "The deadline of Tue 8 Dec has passed" is
+  correct, so "deadline of" is not a cue.
+
+Both checks ran on the 233 saved model sentences (development and sealed runs). They stop 8 sentences: 3 names and 5
+passed dates, which are the faults that R9 lists, and no correct sentence. The retry hints are code, not the prompt
+file, so the prompt stays `brief_v4`. The sealed results stay final for `brief_v1` (BRIEF-104).
