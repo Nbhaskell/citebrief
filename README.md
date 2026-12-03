@@ -54,6 +54,38 @@ sister apps do not run here (D-052).
 The wrong-number day uses prepared replies (`fixtures/fake/blocked-number.json`), not a live model: the model did not
 make this error on that day.
 
+## Checks in action
+
+Code checks every number, date, name, and link in each model sentence. A sentence that fails gets one retry; if the
+retry also fails, fixed template text and a visible warning replace it.
+
+**Full example: Tue 24 Nov (prepared replies, not a live model error).** The replies come from
+`fixtures/fake/blocked-number.json`, so the check can be shown on a fixed day.
+
+| Step | Text |
+|---|---|
+| Sentence from the prepared reply (both attempts) | Review the invoice for Dunmore Pipe & Drain Depot (INV-53713): it is $9,999.00, much higher than usual. |
+| Check that stopped it | `NUMBER_MISMATCH`: $9,999.00 is not the amount in the data |
+| Sentence on the page (template, with a warning) | Invoice 112421 is much higher than usual: check it before it is approved. |
+
+Sources: [record](docs/samples/2026-11-24.json), [page](docs/samples/2026-11-24.html),
+[prepared replies](fixtures/fake/blocked-number.json).
+
+**Live model failures.** These are every check failure in the saved evaluation runs. The run records keep only
+item IDs and check codes, not the rejected sentence (rule 10: logs hold IDs and codes only), so the table shows the
+check and the text that went on the page. The run records are in `eval/runs/`, which is local only, so the table has
+no links; the summary of each run is in [`eval/reports/`](eval/reports/).
+
+| Run | Day | Item | Check | Text on the page |
+|---|---|---|---|---|
+| dev, `qwen3:8b`, `brief_v4` | 2026-11-30 | `citedesk:INQ-113017` | `COPIED_NAME` | Retry passed: "The customer asked about a past visit. The reply was due by Fri 27 Nov, 12:14 p.m., but the deadline has passed." |
+| dev, `qwen3:8b`, `brief_v4` | 2026-12-05 | `citedesk:INQ-120518` | `COPIED_NAME` | Retry passed: "The customer asked for a quote on a camera inspection of a drain or sewer line. The reply was due by Wed 2 Dec, 5:12 p.m., but it has passed." |
+| edge, `qwen3:8b`, `brief_v4` | 2026-12-22 | `citedesk:INQ-122220` | `COPIED_NAME` | Retry passed: "The customer asked about a past visit. Reply to their inquiry about the work done at their address." |
+| edge, `qwen3:8b`, `brief_v4` | 2027-01-03 | `citetally:010318` | `UNKNOWN_LINK`, `MISSING_ITEM` (the reply gave a wrong item ID) | Retry passed: "The invoice for Brightwash Uniform Service (INV-90108) may be a duplicate. Check it before paying." |
+| sealed, `qwen3:8b`, `brief_v1` (3 passes) | 2027-01-12 | `citebook:SA-011250` | `DATE_MISMATCH` | Retry passed: "The staff action to reschedule the leak repair expires at Tue 12 Jan, 17:00." |
+| sealed, `qwen3:8b`, `brief_v1` (3 passes) | 2027-01-16 | `citetally:TD-011650` | `NUMBER_MISMATCH` (both attempts) | Template, with a warning: "Invoice TD-011650 may be a duplicate: check it before it is paid." |
+| sealed, `claude-haiku-5-5`, `brief_v1` | 2027-01-12 | `citebook:SA-011250` | `DATE_MISMATCH` (both attempts) | Template, with a warning: "Staff action SA-011250 expires today: check it in Citebook." |
+
 ## The problem
 
 The owner of a small service business starts each day with urgent work in three places: emergencies and late

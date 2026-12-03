@@ -442,3 +442,13 @@ into `docs/samples/`, with each page's JSON record and one screenshot of each, a
 reader and shows a machine detail. The screenshots show the dark theme, because the page follows the system setting
 (D-043). The pages are build output; they are built again by hand after a page or prompt change, and the README text
 names the build date. GitHub shows an HTML file as source code, so a reader downloads a page to open it.
+
+### D-053. The README shows real check failures, without the rejected sentence
+The README said that code checks each model sentence but showed no case where a check stopped one. A "Checks in
+action" section now follows "Sample briefs" (BRIEF-108). The run records and logs keep item IDs and check codes only
+(rule 10), so no saved file holds a sentence that a live model wrote and a check stopped. The section therefore has
+one full example (wrong sentence, check code, page text) from the 2026-11-24 sample, marked as prepared replies
+(`fixtures/fake/blocked-number.json`), and a table of every check failure in the local run records (`eval/runs/`):
+run, day, item, check code, and the text on the page after the retry or the template. The run records are not
+tracked, so the table has no links. A change that keeps the rejected sentence in the record was not made, because
+the record would then hold model text built from source text.
