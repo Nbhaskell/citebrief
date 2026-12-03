@@ -28,11 +28,31 @@ Each page is one static HTML file with no script; download it and open it in a b
 model, prompt, settings, and every check failure. Item links point to reserved `.example` addresses, because the
 sister apps do not run here (D-052).
 
-| Normal day: Mon 14 Dec | A check blocks a wrong number: Tue 24 Nov | Quiet day: Thu 26 Nov |
-|---|---|---|
-| [![Brief for Mon 14 Dec](docs/samples/img/2026-12-14.png)](docs/samples/img/2026-12-14.png) | [![Brief for Tue 24 Nov](docs/samples/img/2026-11-24.png)](docs/samples/img/2026-11-24.png) | [![Brief for Thu 26 Nov](docs/samples/img/2026-11-26.png)](docs/samples/img/2026-11-26.png) |
-| Two deadlines; `qwen3:8b` wrote both sentences and both passed the checks on the first attempt. | Prepared replies (`fixtures/fake/blocked-number.json`) give a wrong invoice amount twice. The check stops it, the page uses the fixed sentence, and the warning shows. The model did not make this error on that day. | No item needs action, so "Nothing needs action today" comes from code, not from a model. |
-| [Page](docs/samples/2026-12-14.html) · [Record](docs/samples/2026-12-14.json) | [Page](docs/samples/2026-11-24.html) · [Record](docs/samples/2026-11-24.json) | [Page](docs/samples/2026-11-26.html) · [Record](docs/samples/2026-11-26.json) |
+<table>
+<tr>
+<th width="33%">Normal day: Mon 14 Dec</th>
+<th width="33%">Wrong number blocked: Tue 24 Nov</th>
+<th width="33%">Quiet day: Thu 26 Nov</th>
+</tr>
+<tr>
+<td><a href="docs/samples/img/2026-12-14.png"><img src="docs/samples/img/2026-12-14.png" width="280" alt="Brief for Mon 14 Dec"></a></td>
+<td><a href="docs/samples/img/2026-11-24.png"><img src="docs/samples/img/2026-11-24.png" width="280" alt="Brief for Tue 24 Nov"></a></td>
+<td><a href="docs/samples/img/2026-11-26.png"><img src="docs/samples/img/2026-11-26.png" width="280" alt="Brief for Thu 26 Nov"></a></td>
+</tr>
+<tr>
+<td>Two deadlines. <code>qwen3:8b</code> wrote both sentences; both passed the checks on the first attempt.</td>
+<td>Prepared replies give a wrong amount twice. The check stops it: fixed sentence and warning.</td>
+<td>Nothing needs action, so the "Nothing needs action today" text comes from code.</td>
+</tr>
+<tr>
+<td><a href="docs/samples/2026-12-14.html">Page</a> · <a href="docs/samples/2026-12-14.json">Record</a></td>
+<td><a href="docs/samples/2026-11-24.html">Page</a> · <a href="docs/samples/2026-11-24.json">Record</a></td>
+<td><a href="docs/samples/2026-11-26.html">Page</a> · <a href="docs/samples/2026-11-26.json">Record</a></td>
+</tr>
+</table>
+
+The wrong-number day uses prepared replies (`fixtures/fake/blocked-number.json`), not a live model: the model did not
+make this error on that day.
 
 ## The problem
 
