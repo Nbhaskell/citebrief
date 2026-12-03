@@ -6,8 +6,8 @@ Update this log each week. Record each change in the weekly status report.
 In this log, "owner" means the simulated business owner only. The "Lead" column shows the project role that is
 responsible for the item.
 
-**Last review:** 2026-12-01 (project close; go-live 2026-12-01). The risks that stay open are known limits of the
-published project, not open work.
+**Last review:** 2026-12-03 (after BRIEF-104 and BRIEF-105; R3 and R9 updated). Earlier review: 2026-12-01 (project
+close; go-live 2026-12-01). The risks that stay open are known limits of the published project, not open work.
 
 ## Risks
 

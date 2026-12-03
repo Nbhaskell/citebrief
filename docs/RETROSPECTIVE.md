@@ -41,7 +41,9 @@ date (10 Jan 2027). The sealed results stay as measured on 24 Nov; every later c
 - **The development set was too easy.** No development day has more than 2 items. The limit of 5 items and the
   overflow line were tested on one sealed day only (2027-01-08, 9 items).
 - **Advice is not measured.** Passed dates given as current (R9), one false "it has been resolved", and hosted advice
-  not in the data were found only by reading. The reading was one review with no second reviewer.
+  not in the data were found only by reading. The reading was one review with no second reviewer. Since 2026-12-03 a
+  code check stops a passed date given as current ("is due by" a past date) and a copied name (BRIEF-104, D-050);
+  the other faults are still found only by reading.
 - **The local model is not stable.** With temperature 0 and seed 0, pass 1 differs from passes 2 and 3 in 19 of 33
   sentences. One pass does not show what the model writes on a given day.
 - **Commits and Jira moves were batched.** Some commits cover several stories (for example BRIEF-29 with BRIEF-30 to
@@ -51,7 +53,8 @@ date (10 Jan 2027). The sealed results stay as measured on 24 Nov; every later c
   near the brief date. The four-app demo used Citetally invoices that were due 8 months earlier. This found two
   faults: the parser gave a date with no year the nearest year, so a past due date read as next year (BRIEF-96), and
   the facts gave the same "due by the deadline" reason for an overdue invoice (BRIEF-97). Neither the 50 generated
-  days nor the red-team cases had a due date more than a few days in the past.
+  days nor the red-team cases had a due date more than a few days in the past. An edge-date set with due dates up to
+  120 days back and across the year boundary was added on 2026-12-03 (BRIEF-105, D-051).
 - **Scope grew after the build.** The brief page layout and a shared design system for the four Cite apps (BRIEF-88
   to BRIEF-92, D-033 to D-037) were not in the charter. They were recorded as decisions, but they added work and a
   new risk: copies of the design system can drift (RAID R11).
@@ -59,7 +62,7 @@ date (10 Jan 2027). The sealed results stay as measured on 24 Nov; every later c
   BRIEF-101) met every development target. On the four-app demo data, the local model then copied raw check codes
   ("UNKNOWN_VENDOR and TOTAL_MATCH") into invoice sentences, and no check stopped them. Only a reading of the live
   brief found this; `brief_v4` fixed it (BRIEF-103, D-047). The same runs wrote a customer name that `brief_v2` did
-  not, and no check looks for names (RAID R9).
+  not, and no check looked for names (RAID R9). A name check was added on 2026-12-03 (BRIEF-104, D-050).
 - **Small documentation drift was found only by a fresh clone.** The README `.env` example still had a link address
   from an early version (`127.0.0.1:8002/documents/`). No check reads the README against `.env.example`.
 - **The approvals are simulated.** The charter and the requirements were "approved" by a recorded decision (D-018),

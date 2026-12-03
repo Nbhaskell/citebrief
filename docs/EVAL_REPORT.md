@@ -17,7 +17,8 @@ order, with correct values, few false alarms, and a short text, on days that wer
 - **Yes for length and cost.** The longest prose was 251 words (limit 300). All hosted calls in the project cost
   $0.0073 (target less than $10; console limit $5).
 - **The advice is not measured.** Passed dates given as current (R9), one false "it has been resolved", and hosted
-  advice not in the data were found only by reading (Section 1).
+  advice not in the data were found only by reading (Section 1). Since 2026-12-03 a code check stops a passed date
+  given as current and a copied name (BRIEF-104, a development result, later in Section 1); the sealed numbers do not change.
 
 The local model `qwen3:8b` stays the default: it meets the same code-checked targets at no cost and keeps the data on the machine.
 
@@ -78,7 +79,8 @@ Section 6).
 **Development result after the sealed run (BRIEF-87, 2026-11-24).** The date check now also tests a date and the
 clock time right after it as one pair ("Fri 8 Jan, 09:00", "today at 08:19"). The new check was run on all 201
 recorded model sentences (development and sealed, local and hosted): it stops the wrong deadline above and gives
-no new failure on the other 200. A time written before its date ("09:00 on Fri 8 Jan") is still checked one by one.
+no new failure on the other 200. A time written before its date ("09:00 on Fri 8 Jan") was still checked one by one; since 2026-12-03 it is paired too
+(BRIEF-105, below).
 The sealed numbers above do not change.
 
 **Development results after the sealed run (BRIEF-96 and BRIEF-97, 2026-11-30).** BRIEF-96: the date check now uses
