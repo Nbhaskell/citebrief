@@ -1,0 +1,87 @@
+{
+  "snapshot_at": "2027-01-01T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "010108",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-74107",
+      "entry_date": "2026-12-23",
+      "due_date": "2027-01-04",
+      "currency": "USD",
+      "total_cents": 3293,
+      "received_at": "2026-12-24T13:11:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010109",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-37634",
+      "entry_date": "2026-12-27",
+      "due_date": "2027-01-02",
+      "currency": "USD",
+      "total_cents": 14591,
+      "received_at": "2026-12-28T18:42:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010110",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-53446",
+      "entry_date": "2026-12-30",
+      "due_date": "2027-01-15",
+      "currency": "USD",
+      "total_cents": 13948,
+      "received_at": "2027-01-01T06:00:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010111",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-22166",
+      "entry_date": "2026-12-31",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 9505,
+      "received_at": "2027-01-01T08:12:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010112",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-69634",
+      "entry_date": "2026-12-30",
+      "due_date": "2027-01-10",
+      "currency": "USD",
+      "total_cents": 6494,
+      "received_at": "2027-01-01T02:09:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010113",
+      "document_status": "rejected",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-54110",
+      "entry_date": "2026-12-30",
+      "due_date": "2027-01-08",
+      "currency": "USD",
+      "total_cents": 18235,
+      "received_at": "2027-01-01T02:22:00Z",
+      "failed_checks": [
+        "SUSPICIOUS_TEXT"
+      ]
+    }
+  ]
+}

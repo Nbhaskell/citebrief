@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-12-27T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122714",
+      "received_at": "2026-12-25T02:08:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Priya Lindqvist in Old Quarry. Could you give me a price for this job? My email is priya.lindqvist@example.com."
+    },
+    {
+      "id": "INQ-122701",
+      "received_at": "2026-12-25T09:20:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: faucet replacement\nHello, this is Zora Whelan in Saltmarsh. Could you give me a price for this job? Call me at 555-0178."
+    },
+    {
+      "id": "INQ-122703",
+      "received_at": "2026-12-25T16:23:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: garbage disposal installation\nHello, this is Ines Carvalho in Wren Common. Could you give me a price for this job? My email is ines.carvalho@example.com."
+    },
+    {
+      "id": "INQ-122702",
+      "received_at": "2026-12-27T01:02:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Keiko Tran. Can a plumber come to my house in Millrace next week for water heater flush? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-122705",
+      "received_at": "2026-12-27T10:36:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Beatrice Yamamoto. Do you keep a record of the work done at my address in Tamarind Park? My email is beatrice.yamamoto@example.com."
+    },
+    {
+      "id": "INQ-122704",
+      "received_at": "2026-12-27T12:12:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: drain cleaning, one fixture\nHello, this is Beatrice Yamamoto in Saltmarsh. Could you give me a price for this job? My email is beatrice.yamamoto@example.com."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-28",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "unusual_expense",
+      "source": "citetally",
+      "item": "citetally:122820"
+    },
+    {
+      "type": "gas_co",
+      "source": "citebook",
+      "item": "citebook:SA-122821"
+    },
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:INQ-122822"
+    }
+  ],
+  "act_today": [
+    "citetally:122820",
+    "citebook:SA-122821",
+    "citedesk:INQ-122822"
+  ],
+  "safety": [
+    "citebook:SA-122821",
+    "citedesk:INQ-122822"
+  ]
+}

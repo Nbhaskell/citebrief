@@ -412,3 +412,24 @@ other checks:
 Both checks ran on the 233 saved model sentences (development and sealed runs). They stop 8 sentences: 3 names and 5
 passed dates, which are the faults that R9 lists, and no correct sentence. The retry hints are code, not the prompt
 file, so the prompt stays `brief_v4`. The sealed results stay final for `brief_v1` (BRIEF-104).
+
+### D-051. An edge-date set, and a time before its date is paired
+Retrospective item 8 and RAID R3: no development day had a due date more than a few days in the past, and the date
+check did not pair a time written before its date ("5 p.m. today" for an item due 5 p.m. tomorrow passed). Two
+changes (BRIEF-105):
+
+- The day generator has an `--edge-dates` option: planted overdue invoices are due 2 to 120 days before the brief
+  date, and duplicate and unusual invoices are due 20 to 60 days ahead. Without the option the generator makes the
+  same output as before, so the development set and its hash do not change. A test compares the generated
+  development set with the committed files; the committed files have no `conversation_id` field (added in BRIEF-98),
+  so the comparison leaves that field out.
+- A new set, `eval/sets/edge`: 16 days from 20 Dec 2026 to 4 Jan 2027, seed 115, 4 of each planted type. The seed
+  was chosen so that two overdue invoices fall on January days with due dates in the year before. The set is a
+  tuning set like the development set, not a sealed set. A separate set keeps the development hash and every earlier
+  development report valid.
+- The date parser pairs a clock time right before a date ("5 p.m. on Wed 25 Nov", "8:19 a.m. today"), as it pairs a
+  time right after one. A time after a comma is not paired with the next date, because in "Wed 25 Nov, 17:00, 26 Nov"
+  the time belongs to the date before it.
+
+On the 233 saved model sentences the pairing stops no new sentence. The edge set meets every target with no model
+and with `qwen3:8b` (`brief_v4`).

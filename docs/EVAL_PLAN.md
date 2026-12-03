@@ -12,6 +12,7 @@ false alarms, and a short text? The answer comes from a set of days that was not
 | Set | Days | Quiet | Closed | Made by | Used for |
 |---|---|---|---|---|---|
 | Development (`eval/sets/dev`) | 30 | 10 | 2 or more | `tools/generate_days.py`, seed 1 | Tuning, as often as needed |
+| Edge dates (`eval/sets/edge`) | 16 | 3 | 5 | `tools/generate_days.py --edge-dates`, seed 115, 20 Dec 2026 to 4 Jan 2027, 4 of each type | Tuning the date checks: overdue invoices due 2 to 120 days back, across the year boundary, and invoices due 20 to 60 days ahead (BRIEF-105, D-051) |
 | Sealed | 20 | 10 | 2 or more | A separate Claude session (Section 5) | One run only (Section 6) |
 
 Each planted problem type appears 3 or more times in each set. `tools/check_sets.py` checks the counts.

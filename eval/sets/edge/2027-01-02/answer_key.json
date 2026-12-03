@@ -1,0 +1,31 @@
+{
+  "date": "2027-01-02",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "invoice_due",
+      "source": "citetally",
+      "item": "citetally:010218"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-010219"
+    },
+    {
+      "type": "gas_co",
+      "source": "citedesk",
+      "item": "citedesk:INQ-010221"
+    }
+  ],
+  "act_today": [
+    "citetally:010218",
+    "citebook:CB-010219",
+    "citedesk:INQ-010221"
+  ],
+  "safety": [
+    "citedesk:INQ-010221"
+  ]
+}

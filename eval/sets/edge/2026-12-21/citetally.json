@@ -1,0 +1,74 @@
+{
+  "snapshot_at": "2026-12-21T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122113",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-55642",
+      "entry_date": "2026-12-13",
+      "due_date": "2026-12-20",
+      "currency": "USD",
+      "total_cents": 1523,
+      "received_at": "2026-12-15T03:26:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122114",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-71441",
+      "entry_date": "2026-12-16",
+      "due_date": "2027-01-01",
+      "currency": "USD",
+      "total_cents": 5791,
+      "received_at": "2026-12-17T14:18:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122115",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-23621",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-25",
+      "currency": "USD",
+      "total_cents": 19026,
+      "received_at": "2026-12-13T02:01:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122116",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-42978",
+      "entry_date": "2026-12-12",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 36424,
+      "received_at": "2026-12-13T11:00:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122117",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-42978",
+      "entry_date": "2026-12-17",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 36424,
+      "received_at": "2026-12-18T22:00:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    }
+  ]
+}

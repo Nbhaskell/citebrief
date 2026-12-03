@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import re
 from pathlib import Path
 
@@ -151,3 +152,46 @@ def test_the_answer_keys_match_the_rules(dev_set: Path) -> None:
         key = AnswerKey.model_validate_json((folder / "answer_key.json").read_bytes())
         act, safety = rule_items(folder)
         assert (set(key.act_today), set(key.safety)) == (act, safety), folder.name
+
+
+EDGE = {"seed": 115, "start": dt.date(2026, 12, 20), "days": 16, "quiet": 3, "per_type": 4}
+
+
+def test_edge_dates_plant_far_past_and_next_year_due_dates(tmp_path: Path) -> None:
+    """BRIEF-105: the edge set crosses the year boundary; its answer keys still match the rules."""
+    generate_set(tmp_path, **EDGE, edge_dates=True)  # type: ignore[arg-type]
+    overdue, ahead = [], []
+    for k in keys(tmp_path):
+        folder = tmp_path / k.date.isoformat()
+        assert (set(k.act_today), set(k.safety)) == rule_items(folder), folder.name
+        if not (folder / "citetally.json").exists():
+            continue
+        tally = CitetallyFile.model_validate_json((folder / "citetally.json").read_bytes())
+        due = {f"citetally:{e.document_id}": e.due_date for e in tally.entries}
+        for p in k.planted:
+            if p.item in due and due[p.item] is not None:
+                days = (due[p.item] - k.date).days  # type: ignore[operator]
+                if p.type == "invoice_due":
+                    overdue.append((k.date, days))
+                elif p.type in ("duplicate_invoice", "unusual_expense"):
+                    ahead.append((k.date, days))
+    assert all(-120 <= d <= -2 for _, d in overdue)
+    assert any(day.year == 2027 for day, _ in overdue) and max(-d for _, d in overdue) > 30
+    assert ahead and all(20 <= d <= 60 for _, d in ahead)
+
+
+def _no_conversation_id(value: object) -> object:
+    if isinstance(value, dict):
+        return {k: _no_conversation_id(v) for k, v in value.items() if k != "conversation_id"}
+    if isinstance(value, list):
+        return [_no_conversation_id(v) for v in value]
+    return value
+
+
+def test_the_committed_dev_set_is_what_the_generator_makes(dev_set: Path) -> None:
+    """BRIEF-105: the edge option leaves the default output alone. The committed files predate the
+    empty `conversation_id` field (BRIEF-98), so that field is left out of the comparison."""
+    committed = Path(__file__).resolve().parent.parent / "eval" / "sets" / "dev"
+    for f in sorted(dev_set.rglob("*.json")):
+        made = _no_conversation_id(json.loads(f.read_bytes()))
+        assert made == json.loads((committed / f.relative_to(dev_set)).read_bytes()), f

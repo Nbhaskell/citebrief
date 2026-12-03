@@ -1,0 +1,87 @@
+{
+  "snapshot_at": "2026-12-20T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122013",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-80620",
+      "entry_date": "2026-12-09",
+      "due_date": "2026-12-15",
+      "currency": "USD",
+      "total_cents": 11434,
+      "received_at": "2026-12-10T21:35:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122014",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-22599",
+      "entry_date": "2026-12-17",
+      "due_date": "2027-01-06",
+      "currency": "USD",
+      "total_cents": 17072,
+      "received_at": "2026-12-19T07:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122015",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-96032",
+      "entry_date": "2026-12-13",
+      "due_date": "2026-12-21",
+      "currency": "USD",
+      "total_cents": 12771,
+      "received_at": "2026-12-14T11:25:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122016",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-99083",
+      "entry_date": "2026-12-17",
+      "due_date": "2026-12-28",
+      "currency": "USD",
+      "total_cents": 6510,
+      "received_at": "2026-12-19T00:23:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122017",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-25342",
+      "entry_date": "2026-12-15",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 13077,
+      "received_at": "2026-12-17T02:08:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122019",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-75549",
+      "entry_date": "2026-12-18",
+      "due_date": "2027-02-01",
+      "currency": "USD",
+      "total_cents": 101490,
+      "received_at": "2026-12-19T19:09:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

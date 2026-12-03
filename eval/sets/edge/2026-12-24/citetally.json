@@ -1,0 +1,100 @@
+{
+  "snapshot_at": "2026-12-24T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122413",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-53694",
+      "entry_date": "2026-12-14",
+      "due_date": "2027-01-08",
+      "currency": "USD",
+      "total_cents": 7975,
+      "received_at": "2026-12-15T23:36:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122414",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-52576",
+      "entry_date": "2026-12-13",
+      "due_date": "2026-12-26",
+      "currency": "USD",
+      "total_cents": 7744,
+      "received_at": "2026-12-14T17:45:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122415",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-55763",
+      "entry_date": "2026-12-17",
+      "due_date": "2026-12-31",
+      "currency": "USD",
+      "total_cents": 6661,
+      "received_at": "2026-12-19T06:41:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122416",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-71245",
+      "entry_date": "2026-12-18",
+      "due_date": "2027-01-02",
+      "currency": "USD",
+      "total_cents": 15264,
+      "received_at": "2026-12-19T10:17:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122417",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Marlow Auto Care",
+      "invoice_number": "INV-79260",
+      "entry_date": "2026-12-16",
+      "due_date": "2027-01-03",
+      "currency": "USD",
+      "total_cents": 1504,
+      "received_at": "2026-12-17T14:11:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122419",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-98362",
+      "entry_date": "2026-12-13",
+      "due_date": "2027-01-23",
+      "currency": "USD",
+      "total_cents": 7529,
+      "received_at": "2026-12-15T05:21:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122420",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-98362",
+      "entry_date": "2026-12-22",
+      "due_date": "2027-01-23",
+      "currency": "USD",
+      "total_cents": 7529,
+      "received_at": "2026-12-24T03:26:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    }
+  ]
+}

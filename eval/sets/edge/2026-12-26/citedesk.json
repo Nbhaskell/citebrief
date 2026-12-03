@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-12-26T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122617",
+      "received_at": "2026-12-22T19:14:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Cecily Rowan. Can a plumber come to my house in Old Quarry next week for main sewer line cleaning? Call me at 555-0188."
+    },
+    {
+      "id": "INQ-122601",
+      "received_at": "2026-12-24T10:35:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Hamid Rahimi in Dunmore Flats. Could you give me a price for this job? Call me at 555-0167."
+    },
+    {
+      "id": "INQ-122603",
+      "received_at": "2026-12-25T05:27:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Imogen Farrow. Can a plumber come to my house in Saltmarsh next week for whole-home plumbing inspection? My email is imogen.farrow@example.com."
+    },
+    {
+      "id": "INQ-122602",
+      "received_at": "2026-12-25T18:10:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Marianne Doyle. Can a plumber come to my house in Dunmore Flats next week for whole-home plumbing inspection? Call me at 555-0172."
+    },
+    {
+      "id": "INQ-122604",
+      "received_at": "2026-12-26T08:47:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Keiko Tran. Can a plumber come to my house in Dunmore Flats next week for garbage disposal installation? Call me at 555-0157."
+    },
+    {
+      "id": "INQ-122605",
+      "received_at": "2026-12-26T11:46:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: garbage disposal installation\nHello, this is Hamid Rahimi in Wren Common. Could you give me a price for this job? My email is hamid.rahimi@example.com."
+    }
+  ]
+}

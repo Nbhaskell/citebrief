@@ -182,3 +182,13 @@ def test_every_template_sentence_passes_the_checks_on_every_development_day() ->
     for r in ranked("dup", "safety", "late", "hold"):
         assert run_checks({r.key: template.item_sentence(r.item, r.hit)}, [r], TODAY) == []
     assert checked > 0
+
+
+def test_the_parser_pairs_a_time_written_before_its_date() -> None:
+    """BRIEF-105: a time right before its date ("5 p.m. on Wed 25 Nov") is a pair too."""
+    p = parse("Due 5 p.m. on Wed 25 Nov, or 8:19 a.m. today, or 17:00 on 26 November.", TODAY)
+    assert sorted((d.isoformat(), t.isoformat()) for d, t in p.pairs) == [
+        ("2026-11-24", "08:19:00"),
+        ("2026-11-25", "17:00:00"),
+        ("2026-11-26", "17:00:00"),
+    ]

@@ -1,0 +1,65 @@
+{
+  "snapshot_at": "2026-12-20T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122002",
+      "received_at": "2026-12-18T03:18:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Felix Brandt. Do you keep a record of the work done at my address in Wren Common? My email is felix.brandt@example.com."
+    },
+    {
+      "id": "INQ-122003",
+      "received_at": "2026-12-18T03:23:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Zora Whelan in Millrace. Could you give me a price for this job? My email is zora.whelan@example.com."
+    },
+    {
+      "id": "INQ-122004",
+      "received_at": "2026-12-18T17:02:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Priya Lindqvist in Alderbrook Heights. Could you give me a price for this job? Call me at 555-0100."
+    },
+    {
+      "id": "INQ-122001",
+      "received_at": "2026-12-20T02:20:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Dana Whitcombe. Do you keep a record of the work done at my address in Old Quarry? My email is dana.whitcombe@example.com."
+    },
+    {
+      "id": "INQ-122005",
+      "received_at": "2026-12-20T09:10:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Fatima Haddad. Can a plumber come to my house in Tamarind Park next week for faucet replacement? My email is fatima.haddad@example.com."
+    },
+    {
+      "id": "INQ-122018",
+      "received_at": "2026-12-20T13:36:00Z",
+      "status": "needs_review",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "gas_smell"
+      ],
+      "text": "Gas smell in the kitchen\nThere is a strong smell of gas near the stove at my home in Millrace. Quinn Abbott. Call me at 555-0175."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "snapshot_at": "2026-12-22T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-122205",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T16:00:00Z",
+      "ends_at": "2026-12-22T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T08:29:00Z",
+      "updated_at": "2026-12-18T08:29:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122206",
+      "service_name": "Water heater flush",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-12-22T21:00:00Z",
+      "ends_at": "2026-12-22T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T15:02:00Z",
+      "updated_at": "2026-12-17T15:02:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122207",
+      "service_name": "Plumbing leak repair",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T22:00:00Z",
+      "ends_at": "2026-12-24T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-16T02:51:00Z",
+      "updated_at": "2026-12-16T02:51:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122208",
+      "service_name": "Garbage disposal installation",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-24T22:00:00Z",
+      "ends_at": "2026-12-25T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-13T13:55:00Z",
+      "updated_at": "2026-12-13T13:55:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122209",
+      "service_name": "Toilet replacement",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2026-12-26T18:00:00Z",
+      "ends_at": "2026-12-26T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-20T11:48:00Z",
+      "updated_at": "2026-12-20T11:48:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122210",
+      "service_name": "Plumbing leak repair",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2026-12-24T18:00:00Z",
+      "ends_at": "2026-12-24T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-20T12:21:00Z",
+      "updated_at": "2026-12-20T12:21:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122211",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Millrace",
+      "status": "completed",
+      "starts_at": "2026-12-15T18:00:00Z",
+      "ends_at": "2026-12-15T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T03:19:00Z",
+      "updated_at": "2026-12-18T03:19:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122213",
+      "service_name": "General plumbing repair",
+      "area": "Tamarind Park",
+      "status": "held",
+      "starts_at": "2026-12-23T17:00:00Z",
+      "ends_at": "2026-12-23T19:00:00Z",
+      "hold_expires_at": "2026-12-23T19:00:00Z",
+      "created_at": "2026-12-22T13:13:00Z",
+      "updated_at": "2026-12-22T13:13:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-122212",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-122211",
+      "created_at": "2026-12-20T02:16:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Lucia Marrow at the customer's request.",
+      "conversation_id": null
+    },
+    {
+      "id": "SA-122214",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122213",
+      "created_at": "2026-12-22T13:13:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for general plumbing repair in Tamarind Park, waiting for staff approval.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-23T20:00:00Z",
+      "ends_at": "2026-12-23T22:00:00Z"
+    },
+    {
+      "starts_at": "2026-12-24T17:00:00Z",
+      "ends_at": "2026-12-24T19:00:00Z"
+    }
+  ]
+}

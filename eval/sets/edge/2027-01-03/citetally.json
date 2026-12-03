@@ -1,0 +1,113 @@
+{
+  "snapshot_at": "2027-01-03T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "010312",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-85651",
+      "entry_date": "2026-12-23",
+      "due_date": "2027-01-22",
+      "currency": "USD",
+      "total_cents": 19259,
+      "received_at": "2026-12-24T20:03:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010313",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-79428",
+      "entry_date": "2027-01-01",
+      "due_date": "2027-01-16",
+      "currency": "USD",
+      "total_cents": 1707,
+      "received_at": "2027-01-02T09:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010314",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-26130",
+      "entry_date": "2027-01-01",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18060,
+      "received_at": "2027-01-02T18:45:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010315",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-77552",
+      "entry_date": "2026-12-28",
+      "due_date": "2027-01-30",
+      "currency": "USD",
+      "total_cents": 17048,
+      "received_at": "2026-12-29T20:36:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010316",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-16997",
+      "entry_date": "2026-12-27",
+      "due_date": "2027-01-20",
+      "currency": "USD",
+      "total_cents": 16132,
+      "received_at": "2026-12-29T02:39:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010317",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-90108",
+      "entry_date": "2026-12-23",
+      "due_date": "2027-01-27",
+      "currency": "USD",
+      "total_cents": 83442,
+      "received_at": "2026-12-25T03:31:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010318",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-90108",
+      "entry_date": "2026-12-29",
+      "due_date": "2027-01-27",
+      "currency": "USD",
+      "total_cents": 83442,
+      "received_at": "2026-12-30T10:31:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    },
+    {
+      "document_id": "010319",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-81126",
+      "entry_date": "2026-12-27",
+      "due_date": "2026-10-03",
+      "currency": "USD",
+      "total_cents": 2340,
+      "received_at": "2026-12-29T00:21:00Z",
+      "failed_checks": []
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "snapshot_at": "2026-12-29T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-122906",
+      "service_name": "Plumbing leak repair",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-29T19:00:00Z",
+      "ends_at": "2026-12-29T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-20T17:55:00Z",
+      "updated_at": "2026-12-20T17:55:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122907",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2026-12-29T20:00:00Z",
+      "ends_at": "2026-12-29T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-22T05:59:00Z",
+      "updated_at": "2026-12-22T05:59:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122908",
+      "service_name": "Plumbing leak repair",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T16:00:00Z",
+      "ends_at": "2027-01-02T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-26T09:38:00Z",
+      "updated_at": "2026-12-26T09:38:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122909",
+      "service_name": "Garbage disposal installation",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T18:00:00Z",
+      "ends_at": "2027-01-02T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-24T09:10:00Z",
+      "updated_at": "2026-12-24T09:10:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122910",
+      "service_name": "General plumbing repair",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T19:00:00Z",
+      "ends_at": "2027-01-02T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-25T04:20:00Z",
+      "updated_at": "2026-12-25T04:20:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122911",
+      "service_name": "Toilet replacement",
+      "area": "Saltmarsh",
+      "status": "completed",
+      "starts_at": "2026-12-22T16:00:00Z",
+      "ends_at": "2026-12-22T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-24T03:55:00Z",
+      "updated_at": "2026-12-24T03:55:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122913",
+      "service_name": "Faucet replacement",
+      "area": "Tamarind Park",
+      "status": "held",
+      "starts_at": "2026-12-31T19:00:00Z",
+      "ends_at": "2026-12-31T21:00:00Z",
+      "hold_expires_at": "2026-12-30T20:00:00Z",
+      "created_at": "2026-12-29T03:51:00Z",
+      "updated_at": "2026-12-29T03:51:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-122912",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-122911",
+      "created_at": "2026-12-27T11:04:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Kenji Aldous at the customer's request.",
+      "conversation_id": null
+    },
+    {
+      "id": "SA-122914",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122913",
+      "created_at": "2026-12-29T03:51:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for faucet replacement in Tamarind Park, waiting for staff approval.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-31T18:00:00Z",
+      "ends_at": "2026-12-31T20:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-04T18:00:00Z",
+      "ends_at": "2027-01-04T20:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-04T21:00:00Z",
+      "ends_at": "2027-01-04T23:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-04T22:00:00Z",
+      "ends_at": "2027-01-05T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "snapshot_at": "2027-01-02T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "010214",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-63551",
+      "entry_date": "2026-12-26",
+      "due_date": "2026-12-25",
+      "currency": "USD",
+      "total_cents": 11280,
+      "received_at": "2026-12-27T21:12:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010215",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-33061",
+      "entry_date": "2026-12-25",
+      "due_date": "2027-01-15",
+      "currency": "USD",
+      "total_cents": 8932,
+      "received_at": "2026-12-27T05:59:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010216",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-58829",
+      "entry_date": "2026-12-26",
+      "due_date": "2027-01-27",
+      "currency": "USD",
+      "total_cents": 18856,
+      "received_at": "2026-12-27T18:27:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010217",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-85767",
+      "entry_date": "2026-12-26",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 16144,
+      "received_at": "2026-12-28T04:09:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010218",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-16073",
+      "entry_date": "2026-12-28",
+      "due_date": "2026-11-03",
+      "currency": "USD",
+      "total_cents": 4315,
+      "received_at": "2026-12-29T23:40:00Z",
+      "failed_checks": []
+    }
+  ]
+}

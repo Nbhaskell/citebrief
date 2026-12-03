@@ -1,0 +1,139 @@
+{
+  "snapshot_at": "2027-01-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-010405",
+      "service_name": "Water heater flush",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T18:00:00Z",
+      "ends_at": "2027-01-04T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-25T15:43:00Z",
+      "updated_at": "2026-12-25T15:43:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010406",
+      "service_name": "Leak detection",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T20:00:00Z",
+      "ends_at": "2027-01-04T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-02T01:52:00Z",
+      "updated_at": "2027-01-02T01:52:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010407",
+      "service_name": "Plumbing leak repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T21:00:00Z",
+      "ends_at": "2027-01-04T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-26T03:25:00Z",
+      "updated_at": "2026-12-26T03:25:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010408",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T22:00:00Z",
+      "ends_at": "2027-01-05T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-03T08:13:00Z",
+      "updated_at": "2027-01-03T08:13:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010409",
+      "service_name": "Main sewer line cleaning",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2027-01-08T17:00:00Z",
+      "ends_at": "2027-01-08T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-28T17:36:00Z",
+      "updated_at": "2026-12-28T17:36:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010410",
+      "service_name": "Main sewer line cleaning",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2027-01-05T16:00:00Z",
+      "ends_at": "2027-01-05T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-03T21:20:00Z",
+      "updated_at": "2027-01-03T21:20:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010411",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Alderbrook Heights",
+      "status": "completed",
+      "starts_at": "2026-12-28T21:00:00Z",
+      "ends_at": "2026-12-28T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-03T09:22:00Z",
+      "updated_at": "2027-01-03T09:22:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010417",
+      "service_name": "Drain cleaning, one fixture",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-08T18:00:00Z",
+      "ends_at": "2027-01-08T20:00:00Z",
+      "hold_expires_at": "2027-01-04T19:58:00Z",
+      "created_at": "2027-01-04T13:33:00Z",
+      "updated_at": "2027-01-04T13:33:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-010412",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010411",
+      "created_at": "2026-12-31T08:29:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request.",
+      "conversation_id": null
+    },
+    {
+      "id": "SA-010418",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-010417",
+      "created_at": "2027-01-04T13:33:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for drain cleaning, one fixture in Millrace, waiting for staff approval.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-05T17:00:00Z",
+      "ends_at": "2027-01-05T19:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-08T22:00:00Z",
+      "ends_at": "2027-01-09T00:00:00Z"
+    }
+  ]
+}

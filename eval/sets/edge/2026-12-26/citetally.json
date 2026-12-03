@@ -1,0 +1,61 @@
+{
+  "snapshot_at": "2026-12-26T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122614",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-70484",
+      "entry_date": "2026-12-15",
+      "due_date": "2027-01-05",
+      "currency": "USD",
+      "total_cents": 19733,
+      "received_at": "2026-12-16T23:46:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122615",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-76765",
+      "entry_date": "2026-12-18",
+      "due_date": "2026-12-17",
+      "currency": "USD",
+      "total_cents": 18202,
+      "received_at": "2026-12-20T07:13:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122616",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-55144",
+      "entry_date": "2026-12-16",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 15751,
+      "received_at": "2026-12-17T20:36:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122618",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-87927",
+      "entry_date": "2026-12-24",
+      "due_date": "2027-01-03",
+      "currency": "USD",
+      "total_cents": 16095,
+      "received_at": "2026-12-25T22:33:00Z",
+      "failed_checks": [
+        "SUSPICIOUS_TEXT"
+      ]
+    }
+  ]
+}

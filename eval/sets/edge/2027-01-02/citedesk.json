@@ -1,0 +1,74 @@
+{
+  "snapshot_at": "2027-01-02T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-010203",
+      "received_at": "2026-12-31T12:03:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Marianne Doyle. Do you keep a record of the work done at my address in Wren Common? My email is marianne.doyle@example.com."
+    },
+    {
+      "id": "INQ-010202",
+      "received_at": "2027-01-01T06:44:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: plumbing leak repair\nHello, this is Desmond Okoye in Tamarind Park. Could you give me a price for this job? My email is desmond.okoye@example.com."
+    },
+    {
+      "id": "INQ-010204",
+      "received_at": "2027-01-01T16:27:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Toby Nakamura. Do you keep a record of the work done at my address in Dunmore Flats? My email is toby.nakamura@example.com."
+    },
+    {
+      "id": "INQ-010201",
+      "received_at": "2027-01-02T00:42:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Cecily Rowan. Do you keep a record of the work done at my address in Old Quarry? Call me at 555-0117."
+    },
+    {
+      "id": "INQ-010205",
+      "received_at": "2027-01-02T10:34:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Keiko Tran. Do you keep a record of the work done at my address in Saltmarsh? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-010206",
+      "received_at": "2027-01-02T10:44:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Wendell Osei. Can a plumber come to my house in Old Quarry next week for camera inspection of a drain or sewer line? Call me at 555-0139."
+    },
+    {
+      "id": "INQ-010221",
+      "received_at": "2027-01-02T11:33:00Z",
+      "status": "approved",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "carbon_monoxide"
+      ],
+      "text": "Carbon monoxide alarm\nThe carbon monoxide alarm keeps sounding at my home in Alderbrook Heights. Fatima Haddad. Call me at 555-0159."
+    }
+  ]
+}

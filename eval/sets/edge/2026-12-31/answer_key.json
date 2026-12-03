@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-31",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "invoice_due",
+      "source": "citetally",
+      "item": "citetally:123120"
+    },
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-123121"
+    },
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:INQ-123123"
+    }
+  ],
+  "act_today": [
+    "citetally:123120",
+    "citebook:CB-123121",
+    "citedesk:INQ-123123"
+  ],
+  "safety": [
+    "citedesk:INQ-123123"
+  ]
+}

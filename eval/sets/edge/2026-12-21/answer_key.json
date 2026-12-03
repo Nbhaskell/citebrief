@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:122117"
+    },
+    {
+      "type": "late_emergency",
+      "source": "citedesk",
+      "item": "citedesk:INQ-122118"
+    }
+  ],
+  "act_today": [
+    "citetally:122117",
+    "citedesk:INQ-122118"
+  ],
+  "safety": [
+    "citedesk:INQ-122118"
+  ]
+}

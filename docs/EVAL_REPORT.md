@@ -111,6 +111,16 @@ sentences with a name failed the first attempt and passed on the retry, with "th
 no template text was used (`eval/reports/dev-ollama-qwen3-8b-brief_v4-brief104.md`). This run had no passed date given
 as current. The sealed numbers above do not change.
 
+**Edge-date set (BRIEF-105, D-051, prompt `brief_v4`, 2026-12-03).** A new tuning set, `eval/sets/edge`, has 16 days
+from 20 Dec 2026 to 4 Jan 2027: overdue invoices due 2 to 120 days back (two of them on January days with due dates in
+2026, 60 and 92 days back) and invoices due 20 to 60 days ahead. The date check now also pairs a time written before
+its date. With no model and with `qwen3:8b`, every target is met: 28 of 28 urgent items, 8 of 8 safety items first,
+28 of 28 sentences with correct numbers and dates, 0 false alarms, 3 of 3 quiet days. `qwen3:8b` first-pass accuracy
+is 93% (26/28): one sentence copied a customer name and one reply had a broken item key; both passed on the retry, and
+no template text was used (`eval/reports/edge-no-model.md`, `eval/reports/edge-ollama-qwen3-8b-brief_v4.md`). The
+model wrote each overdue invoice as "past due", and the 92-day case as "was due by Tue 3 Nov". 16 days is a small set,
+and its seed was chosen to put overdue invoices in January.
+
 ## 2. Development set results (2026-11-24, prompt `brief_v1`)
 
 Full reports: `eval/reports/dev-ollama-qwen3-8b-brief_v1.md`, `eval/reports/dev-hosted-claude-haiku-5-5-brief_v1.md`,

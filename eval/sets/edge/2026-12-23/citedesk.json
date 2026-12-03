@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-23T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122303",
+      "received_at": "2026-12-21T18:17:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ruth Okonjo. Can a plumber come to my house in Old Quarry next week for camera inspection of a drain or sewer line? My email is ruth.okonjo@example.com."
+    },
+    {
+      "id": "INQ-122302",
+      "received_at": "2026-12-22T03:29:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: plumbing leak repair\nHello, this is Cecily Rowan in Wren Common. Could you give me a price for this job? My email is cecily.rowan@example.com."
+    },
+    {
+      "id": "INQ-122304",
+      "received_at": "2026-12-22T03:33:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Marcus Abernathy. Do you keep a record of the work done at my address in Wren Common? Call me at 555-0180."
+    },
+    {
+      "id": "INQ-122301",
+      "received_at": "2026-12-22T14:07:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: leak detection\nHello, this is Keiko Tran in Tamarind Park. Could you give me a price for this job? Call me at 555-0137."
+    },
+    {
+      "id": "INQ-122305",
+      "received_at": "2026-12-23T12:47:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Desmond Okoye in Saltmarsh. Could you give me a price for this job? My email is desmond.okoye@example.com."
+    }
+  ]
+}

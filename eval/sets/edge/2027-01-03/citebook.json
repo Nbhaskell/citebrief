@@ -1,0 +1,91 @@
+{
+  "snapshot_at": "2027-01-03T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-010306",
+      "service_name": "Garbage disposal installation",
+      "area": "Saltmarsh",
+      "status": "confirmed",
+      "starts_at": "2027-01-05T19:00:00Z",
+      "ends_at": "2027-01-05T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-26T23:51:00Z",
+      "updated_at": "2026-12-26T23:51:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010307",
+      "service_name": "Water heater flush",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-05T18:00:00Z",
+      "ends_at": "2027-01-05T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-27T16:29:00Z",
+      "updated_at": "2026-12-27T16:29:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010308",
+      "service_name": "Main sewer line cleaning",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-06T21:00:00Z",
+      "ends_at": "2027-01-06T23:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-27T15:35:00Z",
+      "updated_at": "2026-12-27T15:35:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010309",
+      "service_name": "Leak detection",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-05T18:00:00Z",
+      "ends_at": "2027-01-05T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-30T04:14:00Z",
+      "updated_at": "2026-12-30T04:14:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010310",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Alderbrook Heights",
+      "status": "completed",
+      "starts_at": "2026-12-27T16:00:00Z",
+      "ends_at": "2026-12-27T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2027-01-01T07:33:00Z",
+      "updated_at": "2027-01-01T07:33:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-010311",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010310",
+      "created_at": "2026-12-30T00:17:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Obadiah Finch at the customer's request.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-04T22:00:00Z",
+      "ends_at": "2027-01-05T00:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-05T22:00:00Z",
+      "ends_at": "2027-01-06T00:00:00Z"
+    }
+  ]
+}

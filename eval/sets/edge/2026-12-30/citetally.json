@@ -1,0 +1,48 @@
+{
+  "snapshot_at": "2026-12-30T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "123015",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Saltmarsh Water Heater Wholesale",
+      "invoice_number": "INV-86671",
+      "entry_date": "2026-12-23",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 16353,
+      "received_at": "2026-12-24T08:17:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "123016",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-23555",
+      "entry_date": "2026-12-21",
+      "due_date": "2027-01-25",
+      "currency": "USD",
+      "total_cents": 7815,
+      "received_at": "2026-12-22T18:17:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "123017",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-27674",
+      "entry_date": "2026-12-26",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 122597,
+      "received_at": "2026-12-27T09:18:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "snapshot_at": "2027-01-02T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-010207",
+      "service_name": "Faucet replacement",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T16:00:00Z",
+      "ends_at": "2027-01-02T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-26T08:46:00Z",
+      "updated_at": "2026-12-26T08:46:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010208",
+      "service_name": "Faucet replacement",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T17:00:00Z",
+      "ends_at": "2027-01-02T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-29T20:58:00Z",
+      "updated_at": "2026-12-29T20:58:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010209",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-02T19:00:00Z",
+      "ends_at": "2027-01-02T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-24T10:31:00Z",
+      "updated_at": "2026-12-24T10:31:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010210",
+      "service_name": "Plumbing leak repair",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-05T20:00:00Z",
+      "ends_at": "2027-01-05T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-23T20:57:00Z",
+      "updated_at": "2026-12-23T20:57:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010211",
+      "service_name": "Water heater flush",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2027-01-04T19:00:00Z",
+      "ends_at": "2027-01-04T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-24T14:36:00Z",
+      "updated_at": "2026-12-24T14:36:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010212",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Dunmore Flats",
+      "status": "completed",
+      "starts_at": "2026-12-26T16:00:00Z",
+      "ends_at": "2026-12-26T18:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-28T04:19:00Z",
+      "updated_at": "2026-12-28T04:19:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-010219",
+      "service_name": "Plumbing leak repair",
+      "area": "Millrace",
+      "status": "held",
+      "starts_at": "2027-01-07T22:00:00Z",
+      "ends_at": "2027-01-08T00:00:00Z",
+      "hold_expires_at": "2027-01-02T17:55:00Z",
+      "created_at": "2027-01-02T11:14:00Z",
+      "updated_at": "2027-01-02T11:14:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-010213",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-010212",
+      "created_at": "2026-12-30T14:56:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Obadiah Finch at the customer's request.",
+      "conversation_id": null
+    },
+    {
+      "id": "SA-010220",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-010219",
+      "created_at": "2027-01-02T11:14:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for plumbing leak repair in Millrace, waiting for staff approval.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2027-01-04T22:00:00Z",
+      "ends_at": "2027-01-05T00:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-06T19:00:00Z",
+      "ends_at": "2027-01-06T21:00:00Z"
+    },
+    {
+      "starts_at": "2027-01-06T22:00:00Z",
+      "ends_at": "2027-01-07T00:00:00Z"
+    }
+  ]
+}

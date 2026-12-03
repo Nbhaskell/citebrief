@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-03",
+  "quiet": false,
+  "closed_day": true,
+  "missing_sources": [
+    "citedesk"
+  ],
+  "planted": [
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:010318"
+    },
+    {
+      "type": "invoice_due",
+      "source": "citetally",
+      "item": "citetally:010319"
+    },
+    {
+      "type": "missing_source",
+      "source": "citedesk",
+      "item": null
+    }
+  ],
+  "act_today": [
+    "citetally:010318",
+    "citetally:010319"
+  ],
+  "safety": []
+}

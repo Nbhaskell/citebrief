@@ -1,0 +1,74 @@
+{
+  "snapshot_at": "2026-12-28T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122816",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-51944",
+      "entry_date": "2026-12-24",
+      "due_date": "2027-01-15",
+      "currency": "USD",
+      "total_cents": 10937,
+      "received_at": "2026-12-25T09:03:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122817",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-26065",
+      "entry_date": "2026-12-25",
+      "due_date": "2026-12-23",
+      "currency": "USD",
+      "total_cents": 6234,
+      "received_at": "2026-12-26T23:51:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122818",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-98681",
+      "entry_date": "2026-12-22",
+      "due_date": "2027-01-27",
+      "currency": "USD",
+      "total_cents": 18534,
+      "received_at": "2026-12-23T21:30:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122819",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-67762",
+      "entry_date": "2026-12-25",
+      "due_date": "2027-01-06",
+      "currency": "USD",
+      "total_cents": 12096,
+      "received_at": "2026-12-27T03:15:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122820",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Brightwash Uniform Service",
+      "invoice_number": "INV-92430",
+      "entry_date": "2026-12-25",
+      "due_date": "2027-01-20",
+      "currency": "USD",
+      "total_cents": 70646,
+      "received_at": "2026-12-26T15:59:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    }
+  ]
+}

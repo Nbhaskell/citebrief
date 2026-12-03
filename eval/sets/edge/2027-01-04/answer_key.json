@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-04",
+  "quiet": false,
+  "closed_day": false,
+  "missing_sources": [],
+  "planted": [
+    {
+      "type": "expiring_hold",
+      "source": "citebook",
+      "item": "citebook:CB-010417"
+    },
+    {
+      "type": "unusual_expense",
+      "source": "citetally",
+      "item": "citetally:010419"
+    },
+    {
+      "type": "duplicate_invoice",
+      "source": "citetally",
+      "item": "citetally:010421"
+    }
+  ],
+  "act_today": [
+    "citebook:CB-010417",
+    "citetally:010419",
+    "citetally:010421"
+  ],
+  "safety": []
+}

@@ -68,8 +68,10 @@ The full report, with every metric against its target and the known limits, is i
 - The design assumes that an owner wants one short brief each morning, not alerts during the day (charter A2).
   Synthetic data cannot test this.
 - The sealed run found a wrong deadline that the date check passed (today's date with the item's time). The check
-  now tests a date and the time after it as a pair (BRIEF-87, a development result); a time written before its date
-  is still checked on its own.
+  now tests a date and a clock time next to it as a pair, after it ("Wed 25 Nov, 5:00 p.m.", BRIEF-87) or before it
+  ("5 p.m. on Wed 25 Nov", BRIEF-105). These are development results; a time joined to its date by other words is
+  still checked on its own. A separate edge-date set (`eval/sets/edge`) tests due dates months in the past and across
+  the year boundary.
 - Checks for a copied name and for a passed date given as current ("is due by" a past date) were added after the
   sealed run (BRIEF-104, D-050, a development result). The name check finds only names that the source text
   introduces ("my name is …", a sign-off, an email address); a name with no such cue is not found (RAID R9). The

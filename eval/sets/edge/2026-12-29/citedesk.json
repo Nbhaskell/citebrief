@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-29T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122903",
+      "received_at": "2026-12-27T19:39:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: faucet replacement\nHello, this is Nadia Petrov in Old Quarry. Could you give me a price for this job? My email is nadia.petrov@example.com."
+    },
+    {
+      "id": "INQ-122901",
+      "received_at": "2026-12-27T20:49:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Hamid Rahimi. Do you keep a record of the work done at my address in Alderbrook Heights? Call me at 555-0198."
+    },
+    {
+      "id": "INQ-122902",
+      "received_at": "2026-12-27T21:15:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Toby Nakamura. Do you keep a record of the work done at my address in Wren Common? Call me at 555-0144."
+    },
+    {
+      "id": "INQ-122904",
+      "received_at": "2026-12-28T23:10:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Wendell Osei in Old Quarry. Could you give me a price for this job? Call me at 555-0188."
+    },
+    {
+      "id": "INQ-122905",
+      "received_at": "2026-12-29T12:50:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Dana Whitcombe. Can a plumber come to my house in Wren Common next week for whole-home plumbing inspection? My email is dana.whitcombe@example.com."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "snapshot_at": "2026-12-24T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122418",
+      "received_at": "2026-12-22T18:13:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: general plumbing repair\nHello, this is Noor Ansari in Millrace. Could you give me a price for this job? Call me at 555-0177."
+    },
+    {
+      "id": "INQ-122403",
+      "received_at": "2026-12-22T20:43:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ambrose Keene. Can a plumber come to my house in Alderbrook Heights next week for toilet replacement? My email is ambrose.keene@example.com."
+    },
+    {
+      "id": "INQ-122401",
+      "received_at": "2026-12-23T15:46:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: plumbing leak repair\nHello, this is Fatima Haddad in Alderbrook Heights. Could you give me a price for this job? Call me at 555-0182."
+    },
+    {
+      "id": "INQ-122402",
+      "received_at": "2026-12-24T06:54:00Z",
+      "status": "exported",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Keiko Tran. Can a plumber come to my house in Dunmore Flats next week for plumbing leak repair? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-122404",
+      "received_at": "2026-12-24T11:16:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: water heater flush\nHello, this is Clarissa Wynn in Wren Common. Could you give me a price for this job? Call me at 555-0163."
+    }
+  ]
+}

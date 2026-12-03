@@ -1,0 +1,43 @@
+{
+  "snapshot_at": "2027-01-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-010401",
+      "received_at": "2027-01-03T20:10:00Z",
+      "status": "resolved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Tobias Hale. Can a plumber come to my house in Old Quarry next week for leak detection? Call me at 555-0130."
+    },
+    {
+      "id": "INQ-010402",
+      "received_at": "2027-01-04T03:07:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Beatrice Yamamoto in Millrace. Could you give me a price for this job? My email is beatrice.yamamoto@example.com."
+    },
+    {
+      "id": "INQ-010403",
+      "received_at": "2027-01-04T09:33:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Fatima Haddad. Can a plumber come to my house in Wren Common next week for main sewer line cleaning? Call me at 555-0157."
+    },
+    {
+      "id": "INQ-010404",
+      "received_at": "2027-01-04T10:31:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: camera inspection of a drain or sewer line\nHello, this is Cecily Rowan in Millrace. Could you give me a price for this job? My email is cecily.rowan@example.com."
+    }
+  ]
+}

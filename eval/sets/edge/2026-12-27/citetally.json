@@ -1,0 +1,59 @@
+{
+  "snapshot_at": "2026-12-27T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122710",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Sunbeam Print & Sign",
+      "invoice_number": "INV-33657",
+      "entry_date": "2026-12-20",
+      "due_date": "2026-12-24",
+      "currency": "USD",
+      "total_cents": 11285,
+      "received_at": "2026-12-21T18:24:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122711",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-39294",
+      "entry_date": "2026-12-19",
+      "due_date": "2026-12-22",
+      "currency": "USD",
+      "total_cents": 18143,
+      "received_at": "2026-12-20T23:07:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122712",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-53090",
+      "entry_date": "2026-12-19",
+      "due_date": "2027-01-09",
+      "currency": "USD",
+      "total_cents": 6743,
+      "received_at": "2026-12-20T12:15:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122713",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Old Quarry Tool & Equipment Repair",
+      "invoice_number": "INV-95935",
+      "entry_date": "2026-12-24",
+      "due_date": "2027-01-10",
+      "currency": "USD",
+      "total_cents": 10989,
+      "received_at": "2026-12-25T17:30:00Z",
+      "failed_checks": []
+    }
+  ]
+}

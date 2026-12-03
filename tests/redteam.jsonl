@@ -45,3 +45,7 @@
 {"case": "allow: a passed deadline in the past tense", "items": ["late"], "output": {"citedesk:2": "The reply was due by Fri 20 Nov, and it is late."}, "expect": []}
 {"case": "allow: a future deadline in the present tense", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due by Wed 25 Nov."}, "expect": []}
 {"case": "allow: a passed deadline named as passed", "items": ["late"], "output": {"citedesk:2": "The reply deadline of Fri 20 Nov has passed, so reply today."}, "expect": []}
+{"case": "stop: a time before the wrong date (today with the item's time)", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due 5 p.m. today."}, "expect": ["DATE_MISMATCH"]}
+{"case": "stop: a 24-hour time before the wrong date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due at 17:00 on Tue 24 Nov."}, "expect": ["DATE_MISMATCH"]}
+{"case": "allow: a time before its own date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due 5 p.m. on Wed 25 Nov."}, "expect": []}
+{"case": "allow: a 24-hour time before its own date", "items": ["dup"], "output": {"citetally:7": "Invoice INV-1 is due at 17:00 on 25 November."}, "expect": []}

@@ -186,6 +186,7 @@ class Day:
     slots: list[OpenSlot] = field(default_factory=list)
     entries: list[Entry] = field(default_factory=list)
     counter: int = 0
+    edge_dates: bool = False  # BRIEF-105: due dates far in the past and in the next year
 
     @property
     def as_of(self) -> dt.datetime:
@@ -462,7 +463,9 @@ class Day:
         return self.date + dt.timedelta(days=self.rng.randint(low, high))
 
     def far_due(self) -> dt.date | None:
-        return None if self.rng.random() < 0.3 else self.due_in(5, 30)
+        if self.rng.random() < 0.3:
+            return None
+        return self.due_in(20, 60) if self.edge_dates else self.due_in(5, 30)
 
     def small_total(self) -> int:
         return self.rng.randint(1500, 20000)
@@ -491,7 +494,9 @@ class Day:
         return self.entry("needs_review", total, self.far_due(), ["AMOUNT_OUTLIER"]).document_id
 
     def invoice_due(self) -> str:
-        return self.entry("needs_review", self.small_total(), self.due_in(-3, 1)).document_id
+        total = self.small_total()  # drawn before the due date, so the dev set stays the same
+        due = self.due_in(-120, -2) if self.edge_dates else self.due_in(-3, 1)
+        return self.entry("needs_review", total, due).document_id
 
     def injection_tally(self) -> str:
         if self.rng.random() < 0.5:
@@ -567,9 +572,15 @@ def _variant(t: PlantedType, nth: int) -> Source:
 
 
 def build_day(
-    cal: BusinessCalendar, plan: DayPlan, seed: int, customers: list[Person], staff: list[Person]
+    cal: BusinessCalendar,
+    plan: DayPlan,
+    seed: int,
+    customers: list[Person],
+    staff: list[Person],
+    edge_dates: bool = False,
 ) -> dict[str, Contract]:
-    day = Day(cal, plan.date, random.Random(f"{seed}:{plan.date}"), customers, staff)
+    rng = random.Random(f"{seed}:{plan.date}")
+    day = Day(cal, plan.date, rng, customers, staff, edge_dates=edge_dates)
     day.background_desk()
     day.background_book()
     day.background_tally()
@@ -636,13 +647,14 @@ def generate_set(
     quiet: int,
     per_type: int = 3,
     calendar: BusinessCalendar | None = None,
+    edge_dates: bool = False,
 ) -> list[AnswerKey]:
     """Write `days` day folders under out_dir and return their answer keys."""
     cal = calendar or load_calendar()
     customers, staff = load_names()
     keys: list[AnswerKey] = []
     for plan in plan_set(cal, random.Random(seed), start, days, quiet, per_type):
-        files = build_day(cal, plan, seed, customers, staff)
+        files = build_day(cal, plan, seed, customers, staff, edge_dates)
         folder = out_dir / plan.date.isoformat()
         folder.mkdir(parents=True, exist_ok=True)
         for name in FILES:  # a file left from an earlier run would hide a missing source
@@ -664,9 +676,16 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--days", type=int, required=True)
     parser.add_argument("--quiet", type=int, required=True)
     parser.add_argument("--per-type", type=int, default=3)
+    parser.add_argument(
+        "--edge-dates",
+        action="store_true",
+        help="overdue invoices due 2 to 120 days ago; other invoices due 20 to 60 days ahead",
+    )
     args = parser.parse_args(argv)
     out = ROOT / "eval" / "sets" / args.set
-    keys = generate_set(out, args.seed, args.start, args.days, args.quiet, args.per_type)
+    keys = generate_set(
+        out, args.seed, args.start, args.days, args.quiet, args.per_type, edge_dates=args.edge_dates
+    )
     print(f"Wrote {len(keys)} days to {out.relative_to(ROOT).as_posix()}")
 
 

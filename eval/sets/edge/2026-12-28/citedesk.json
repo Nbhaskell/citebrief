@@ -1,0 +1,65 @@
+{
+  "snapshot_at": "2026-12-28T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-122803",
+      "received_at": "2026-12-26T05:08:00Z",
+      "status": "approved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: main sewer line cleaning\nHello, this is Marcus Abernathy in Dunmore Flats. Could you give me a price for this job? My email is marcus.abernathy@example.com."
+    },
+    {
+      "id": "INQ-122801",
+      "received_at": "2026-12-26T21:46:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: water heater flush\nHello, this is Clarissa Wynn in Wren Common. Could you give me a price for this job? My email is clarissa.wynn@example.com."
+    },
+    {
+      "id": "INQ-122802",
+      "received_at": "2026-12-27T08:13:00Z",
+      "status": "approved",
+      "urgency": "low",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Tobias Hale. Can a plumber come to my house in Old Quarry next week for camera inspection of a drain or sewer line? My email is tobias.hale@example.com."
+    },
+    {
+      "id": "INQ-122822",
+      "received_at": "2026-12-28T05:08:00Z",
+      "status": "escalated",
+      "urgency": "urgent",
+      "escalation_reasons": [
+        "HEALTH_SAFETY"
+      ],
+      "safety_patterns": [
+        "flooding"
+      ],
+      "text": "Water flooding the basement\nThe basement is flooding fast at my house in Saltmarsh. Please send someone. Clarissa Wynn. Call me at 555-0143."
+    },
+    {
+      "id": "INQ-122804",
+      "received_at": "2026-12-28T08:20:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Ruth Okonjo. Can a plumber come to my house in Old Quarry next week for plumbing leak repair? Call me at 555-0136."
+    },
+    {
+      "id": "INQ-122805",
+      "received_at": "2026-12-28T12:39:00Z",
+      "status": "drafted",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Question about a past visit\nHello, my name is Dana Whitcombe. Do you keep a record of the work done at my address in Alderbrook Heights? My email is dana.whitcombe@example.com."
+    }
+  ]
+}

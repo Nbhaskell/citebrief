@@ -96,6 +96,7 @@ citebrief/
     fake/                FakeProvider responses, including the demo day with a wrong number
   eval/
     sets/dev/            development days and answer keys
+    sets/edge/           edge-date days: far past and next-year due dates (BRIEF-105)
     reports/             evaluation results (tracked)
     runs/                briefs built by the evaluation (git-ignored)
   tools/
@@ -296,6 +297,7 @@ All model calls go through `ModelProvider`. Tests use `FakeProvider`, which retu
 | `python -m citebrief live [--date YYYY-MM-DD] [--no-model] [--citedesk PATH] [--citebook PATH] [--citetally PATH]` | Take a read-only snapshot of the sister databases into `out/live/<date>/`, then build that day's brief (D-038) |
 | `python -m citebrief eval --set eval/sets/dev --name dev-ollama --passes 1 [--no-model]` | Build and score every day of a set into `eval/runs/<name>/`, and write `eval/reports/<name>.md`; the provider comes from `CITEBRIEF_MODEL_PROVIDER` |
 | `python tools/generate_days.py --set dev --seed 1` | Write the development days and answer keys |
+| `python -m tools.generate_days --set edge --seed 115 --start 2026-12-20 --days 16 --quiet 3 --per-type 4 --edge-dates` | Write the edge-date days (BRIEF-105) |
 | `python tools/snapshot_sources.py [--out FOLDER]` | Write read-only snapshots into `fixtures/snapshots/` (or `FOLDER`) |
 | `python tools/extract_business.py` | Write `fixtures/business/kestrel_hollow.json` |
 | `python tools/export_schemas.py` | Write `schemas/` from the contract models |

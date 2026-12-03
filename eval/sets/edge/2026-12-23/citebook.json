@@ -1,0 +1,147 @@
+{
+  "snapshot_at": "2026-12-23T14:00:00Z",
+  "synthetic": true,
+  "source": "citebook",
+  "bookings": [
+    {
+      "reference": "CB-122306",
+      "service_name": "Main sewer line cleaning",
+      "area": "Wren Common",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T17:00:00Z",
+      "ends_at": "2026-12-23T19:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T16:13:00Z",
+      "updated_at": "2026-12-17T16:13:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122307",
+      "service_name": "Plumbing leak repair",
+      "area": "Alderbrook Heights",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T20:00:00Z",
+      "ends_at": "2026-12-23T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-19T22:33:00Z",
+      "updated_at": "2026-12-19T22:33:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122308",
+      "service_name": "Garbage disposal installation",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T22:00:00Z",
+      "ends_at": "2026-12-24T00:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T10:21:00Z",
+      "updated_at": "2026-12-17T10:21:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122309",
+      "service_name": "Plumbing leak repair",
+      "area": "Tamarind Park",
+      "status": "confirmed",
+      "starts_at": "2026-12-26T18:00:00Z",
+      "ends_at": "2026-12-26T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-17T09:32:00Z",
+      "updated_at": "2026-12-17T09:32:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122310",
+      "service_name": "Whole-home plumbing inspection",
+      "area": "Millrace",
+      "status": "confirmed",
+      "starts_at": "2026-12-26T19:00:00Z",
+      "ends_at": "2026-12-26T21:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-20T17:44:00Z",
+      "updated_at": "2026-12-20T17:44:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122311",
+      "service_name": "Plumbing leak repair",
+      "area": "Dunmore Flats",
+      "status": "confirmed",
+      "starts_at": "2026-12-28T20:00:00Z",
+      "ends_at": "2026-12-28T22:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-14T18:13:00Z",
+      "updated_at": "2026-12-14T18:13:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122312",
+      "service_name": "General plumbing repair",
+      "area": "Old Quarry",
+      "status": "confirmed",
+      "starts_at": "2026-12-29T18:00:00Z",
+      "ends_at": "2026-12-29T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-18T21:27:00Z",
+      "updated_at": "2026-12-18T21:27:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122313",
+      "service_name": "Camera inspection of a drain or sewer line",
+      "area": "Dunmore Flats",
+      "status": "completed",
+      "starts_at": "2026-12-16T18:00:00Z",
+      "ends_at": "2026-12-16T20:00:00Z",
+      "hold_expires_at": null,
+      "created_at": "2026-12-13T21:48:00Z",
+      "updated_at": "2026-12-13T21:48:00Z",
+      "conversation_id": null
+    },
+    {
+      "reference": "CB-122315",
+      "service_name": "Plumbing leak repair",
+      "area": "Alderbrook Heights",
+      "status": "held",
+      "starts_at": "2026-12-26T19:00:00Z",
+      "ends_at": "2026-12-26T21:00:00Z",
+      "hold_expires_at": "2026-12-24T22:00:00Z",
+      "created_at": "2026-12-23T12:19:00Z",
+      "updated_at": "2026-12-23T12:19:00Z",
+      "conversation_id": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "SA-122314",
+      "action_type": "reschedule",
+      "status": "executed",
+      "escalation_reason": null,
+      "booking_reference": "CB-122313",
+      "created_at": "2026-12-18T07:23:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Visit moved by Rosalind Tavares at the customer's request.",
+      "conversation_id": null
+    },
+    {
+      "id": "SA-122316",
+      "action_type": "hold_create",
+      "status": "pending_staff",
+      "escalation_reason": null,
+      "booking_reference": "CB-122315",
+      "created_at": "2026-12-23T12:19:00Z",
+      "expires_at": null,
+      "safety_patterns": [],
+      "text": "Hold for plumbing leak repair in Alderbrook Heights, waiting for staff approval.",
+      "conversation_id": null
+    }
+  ],
+  "open_slots": [
+    {
+      "starts_at": "2026-12-26T19:00:00Z",
+      "ends_at": "2026-12-26T21:00:00Z"
+    }
+  ]
+}

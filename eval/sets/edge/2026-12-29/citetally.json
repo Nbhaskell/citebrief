@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-29T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122915",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-77865",
+      "entry_date": "2026-12-28",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 5002,
+      "received_at": "2026-12-29T08:59:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122916",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-76075",
+      "entry_date": "2026-12-27",
+      "due_date": "2027-01-08",
+      "currency": "USD",
+      "total_cents": 9831,
+      "received_at": "2026-12-29T06:47:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122917",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-43674",
+      "entry_date": "2026-12-26",
+      "due_date": "2027-01-13",
+      "currency": "USD",
+      "total_cents": 12095,
+      "received_at": "2026-12-27T18:28:00Z",
+      "failed_checks": []
+    }
+  ]
+}

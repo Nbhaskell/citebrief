@@ -1,0 +1,34 @@
+{
+  "snapshot_at": "2027-01-01T14:00:00Z",
+  "synthetic": true,
+  "source": "citedesk",
+  "inquiries": [
+    {
+      "id": "INQ-010102",
+      "received_at": "2026-12-30T22:10:00Z",
+      "status": "resolved",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: toilet replacement\nHello, this is Cecily Rowan in Dunmore Flats. Could you give me a price for this job? My email is cecily.rowan@example.com."
+    },
+    {
+      "id": "INQ-010101",
+      "received_at": "2027-01-01T02:39:00Z",
+      "status": "exported",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Quote request: whole-home plumbing inspection\nHello, this is Keiko Tran in Wren Common. Could you give me a price for this job? My email is keiko.tran@example.com."
+    },
+    {
+      "id": "INQ-010103",
+      "received_at": "2027-01-01T12:13:00Z",
+      "status": "needs_review",
+      "urgency": "normal",
+      "escalation_reasons": [],
+      "safety_patterns": [],
+      "text": "Booking question\nThis is Wendell Osei. Can a plumber come to my house in Dunmore Flats next week for faucet replacement? My email is wendell.osei@example.com."
+    }
+  ]
+}

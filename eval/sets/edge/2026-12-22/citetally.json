@@ -1,0 +1,59 @@
+{
+  "snapshot_at": "2026-12-22T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "122215",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-21885",
+      "entry_date": "2026-12-13",
+      "due_date": "2026-12-29",
+      "currency": "USD",
+      "total_cents": 15690,
+      "received_at": "2026-12-14T12:32:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122216",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Dunmore Pipe & Drain Depot",
+      "invoice_number": "INV-28159",
+      "entry_date": "2026-12-11",
+      "due_date": "2026-12-19",
+      "currency": "USD",
+      "total_cents": 4834,
+      "received_at": "2026-12-12T19:18:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122217",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-10666",
+      "entry_date": "2026-12-18",
+      "due_date": "2027-01-04",
+      "currency": "USD",
+      "total_cents": 18459,
+      "received_at": "2026-12-19T18:13:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "122218",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Wrenwork Dispatch Software",
+      "invoice_number": "INV-47988",
+      "entry_date": "2026-12-16",
+      "due_date": "2027-01-17",
+      "currency": "USD",
+      "total_cents": 6762,
+      "received_at": "2026-12-17T11:08:00Z",
+      "failed_checks": []
+    }
+  ]
+}

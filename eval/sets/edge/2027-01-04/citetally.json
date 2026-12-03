@@ -1,0 +1,102 @@
+{
+  "snapshot_at": "2027-01-04T14:00:00Z",
+  "synthetic": true,
+  "source": "citetally",
+  "entries": [
+    {
+      "document_id": "010413",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Quillfield Equipment Rental",
+      "invoice_number": "INV-44524",
+      "entry_date": "2026-12-31",
+      "due_date": "2027-01-24",
+      "currency": "USD",
+      "total_cents": 19387,
+      "received_at": "2027-01-01T15:53:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010414",
+      "document_status": "exported",
+      "entry_type": "invoice",
+      "vendor_name": "Ledgerwell Bookkeeping",
+      "invoice_number": "INV-61155",
+      "entry_date": "2027-01-01",
+      "due_date": "2027-01-09",
+      "currency": "USD",
+      "total_cents": 16289,
+      "received_at": "2027-01-03T01:37:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010415",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-78526",
+      "entry_date": "2026-12-28",
+      "due_date": "2027-01-20",
+      "currency": "USD",
+      "total_cents": 5444,
+      "received_at": "2026-12-29T23:49:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010416",
+      "document_status": "extracted",
+      "entry_type": "invoice",
+      "vendor_name": "Millrace Plumbing Supply Co.",
+      "invoice_number": "INV-50452",
+      "entry_date": "2026-12-24",
+      "due_date": null,
+      "currency": "USD",
+      "total_cents": 18763,
+      "received_at": "2026-12-25T15:03:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010419",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Tamarind Park Water Works",
+      "invoice_number": "INV-66365",
+      "entry_date": "2026-12-31",
+      "due_date": "2027-02-14",
+      "currency": "USD",
+      "total_cents": 60317,
+      "received_at": "2027-01-02T02:16:00Z",
+      "failed_checks": [
+        "AMOUNT_OUTLIER"
+      ]
+    },
+    {
+      "document_id": "010420",
+      "document_status": "approved",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-96575",
+      "entry_date": "2026-12-29",
+      "due_date": "2027-02-14",
+      "currency": "USD",
+      "total_cents": 7758,
+      "received_at": "2026-12-31T00:03:00Z",
+      "failed_checks": []
+    },
+    {
+      "document_id": "010421",
+      "document_status": "needs_review",
+      "entry_type": "invoice",
+      "vendor_name": "Alderbrook Electric Cooperative",
+      "invoice_number": "INV-96575",
+      "entry_date": "2027-01-02",
+      "due_date": "2027-02-14",
+      "currency": "USD",
+      "total_cents": 7758,
+      "received_at": "2027-01-03T08:05:00Z",
+      "failed_checks": [
+        "DUPLICATE_SUSPECT"
+      ]
+    }
+  ]
+}
