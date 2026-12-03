@@ -157,3 +157,22 @@ and `http://127.0.0.1:5176/console/#/calendar`.
 | 1:05 to 1:15 | The page footer | "The brief takes no action. It sends nothing and changes nothing." |
 
 Stop each app with Ctrl+C after the recording. The "After recording" checks above apply to this recording too.
+
+## Sample pages in the repository (BRIEF-107, D-052)
+
+The README shows the same three days as static pages in `docs/samples/`. Build them again after a page or prompt
+change, with `.example` link bases so that no local address is in a public file:
+
+```powershell
+$env:CITEBRIEF_LINK_BASE_CITEDESK = "https://citedesk.example/inquiries/"; $env:CITEBRIEF_LINK_BASE_CITEBOOK = "https://citebook.example/console/#/conversation/"; $env:CITEBRIEF_LINK_BASE_CITETALLY = "https://citetally.example/#/review/"
+```
+
+Then run the three build commands from "Before recording" step 3 with `--out docs/samples` in place of
+`--out out/demo`. Take one screenshot of each page, 1000 pixels wide, into `docs/samples/img/`, with Edge in headless
+mode (a separate profile folder, so a running Edge window is not used):
+
+```powershell
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --user-data-dir="$env:TEMP\citebrief-shot" --window-size=1000,1000 --screenshot="$PWD\docs\samples\img\2026-12-14.png" "$PWD\docs\samples\2026-12-14.html"
+```
+
+Look at each screenshot before a commit, and update the README text if a sentence changed.

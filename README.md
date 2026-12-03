@@ -21,6 +21,19 @@ https://github.com/user-attachments/assets/dc26184f-5c1d-41af-8f0d-10de0cfd663c
 Both recordings were made on 30 Nov and 1 Dec 2026, before the later page changes (12-hour times, the short
 footer, and schedule links: D-044 to D-046).
 
+## Sample briefs
+
+Three briefs built from the development set with the current code on 2026-12-03 (prompt `brief_v4`, dark theme).
+Each page is one static HTML file with no script; download it and open it in a browser. Each JSON record shows the
+model, prompt, settings, and every check failure. Item links point to reserved `.example` addresses, because the
+sister apps do not run here (D-052).
+
+| Normal day: Mon 14 Dec | A check blocks a wrong number: Tue 24 Nov | Quiet day: Thu 26 Nov |
+|---|---|---|
+| [![Brief for Mon 14 Dec](docs/samples/img/2026-12-14.png)](docs/samples/img/2026-12-14.png) | [![Brief for Tue 24 Nov](docs/samples/img/2026-11-24.png)](docs/samples/img/2026-11-24.png) | [![Brief for Thu 26 Nov](docs/samples/img/2026-11-26.png)](docs/samples/img/2026-11-26.png) |
+| Two deadlines; `qwen3:8b` wrote both sentences and both passed the checks on the first attempt. | Prepared replies (`fixtures/fake/blocked-number.json`) give a wrong invoice amount twice. The check stops it, the page uses the fixed sentence, and the warning shows. The model did not make this error on that day. | No item needs action, so "Nothing needs action today" comes from code, not from a model. |
+| [Page](docs/samples/2026-12-14.html) · [Record](docs/samples/2026-12-14.json) | [Page](docs/samples/2026-11-24.html) · [Record](docs/samples/2026-11-24.json) | [Page](docs/samples/2026-11-26.html) · [Record](docs/samples/2026-11-26.json) |
+
 ## The problem
 
 The owner of a small service business starts each day with urgent work in three places: emergencies and late

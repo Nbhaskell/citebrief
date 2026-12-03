@@ -433,3 +433,12 @@ changes (BRIEF-105):
 
 On the 233 saved model sentences the pairing stops no new sentence. The edge set meets every target with no model
 and with `qwen3:8b` (`brief_v4`).
+
+### D-052. Sample pages and screenshots are tracked in the repository
+A reader had to clone the repository and install Python and Ollama to see a brief, and the demo recordings show
+the page before D-044 to D-047. The three demo days (`docs/DEMO_SCRIPT.md`) are now built with the current code
+into `docs/samples/`, with each page's JSON record and one screenshot of each, and the README shows the screenshots
+(BRIEF-107). The item links use reserved `.example` addresses: a local address such as `127.0.0.1` does not work for a
+reader and shows a machine detail. The screenshots show the dark theme, because the page follows the system setting
+(D-043). The pages are build output; they are built again by hand after a page or prompt change, and the README text
+names the build date. GitHub shows an HTML file as source code, so a reader downloads a page to open it.

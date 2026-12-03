@@ -1,0 +1,90 @@
+{
+  "brief_date": "2026-11-24",
+  "as_of": "2026-11-24T14:00:00Z",
+  "sources": [
+    {
+      "name": "citedesk",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "name": "citebook",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "name": "citetally",
+      "state": "ok",
+      "error_code": null
+    }
+  ],
+  "quiet": false,
+  "prompt_version": "brief_v4",
+  "provider": "fake",
+  "model": "qwen3:8b",
+  "settings": {
+    "rules": {
+      "reply_minutes_emergency": 30,
+      "reply_business_days": 1,
+      "outlier_cents": 25000,
+      "act_today_max": 5,
+      "link_base_citedesk": "https://citedesk.example/inquiries/",
+      "link_base_citebook": "https://citebook.example/console/#/conversation/",
+      "link_base_citetally": "https://citetally.example/#/review/"
+    },
+    "model": {
+      "max_tokens": 2000,
+      "temperature": 0.0,
+      "seed": 0,
+      "think": false
+    }
+  },
+  "model_called": true,
+  "attempts": [
+    {
+      "failures": [
+        {
+          "item": "citetally:112421",
+          "code": "NUMBER_MISMATCH"
+        }
+      ],
+      "error": null,
+      "seed_used": 0,
+      "input_tokens": 576,
+      "output_tokens": 39,
+      "duration_ms": 1,
+      "cached": false
+    },
+    {
+      "failures": [
+        {
+          "item": "citetally:112421",
+          "code": "NUMBER_MISMATCH"
+        }
+      ],
+      "error": null,
+      "seed_used": 0,
+      "input_tokens": 618,
+      "output_tokens": 39,
+      "duration_ms": 1,
+      "cached": false
+    }
+  ],
+  "warning": true,
+  "fallback_items": [
+    "citetally:112421"
+  ],
+  "act_today": [
+    {
+      "item": "citetally:112421",
+      "group": "money",
+      "rule": "M2",
+      "link": "https://citetally.example/#/review/112421",
+      "gas_co": false,
+      "text": "Invoice 112421 is much higher than usual: check it before it is approved.",
+      "text_from": "template"
+    }
+  ],
+  "act_today_empty_text": null,
+  "overflow": 0
+}

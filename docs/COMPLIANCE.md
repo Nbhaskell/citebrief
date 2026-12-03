@@ -73,7 +73,7 @@ The checklist was first run on 2026-11-24, while the repository was private, so 
 | Repository hygiene | PASS | 217 tracked files; the largest is 26 KB; no virtual environment, cache, or build output tracked | Add topics on GitHub when it goes public |
 | Hardening for a hosted deployment | Not applicable | Nothing is hosted. The brief is static HTML with no server, form, or script (REQ-20). Model text is escaped (REQ-21). Logs hold IDs and codes only | None |
 | Hosted spend limit | PASS | Monthly limit $5 and $5 prepaid credit, set in the provider console on 2026-11-24 before the first hosted call (D-031); not visible from the repository | None |
-| Screenshots and recordings | PASS | Two demo recordings, checked frame by frame (`docs/GO_LIVE.md` item 8). Hosted as GitHub attachments and linked from the README since 2026-12-02; not tracked in git | None |
+| Screenshots and recordings | PASS | Two demo recordings, checked frame by frame (`docs/GO_LIVE.md` item 8). Hosted as GitHub attachments and linked from the README since 2026-12-02; not tracked in git. Since 2026-12-03, three sample pages, their records, and one screenshot of each are tracked in `docs/samples/` (D-052): no path, key, email address, or real name; each file under 100 KB | None |
 
 Most important fixes: write the README (E10); set and confirm the hosted spend limit before the first hosted call;
 decide whether the charter keeps the project lead's name before any public link (done: removed, D-032).

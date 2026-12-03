@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning brief, Monday 14 December 2026</title>
+<style>
+/* Cite design tokens, v1.1.2 (DESIGN.md "Calm Control Room").
+   Source of truth: citebrief/design/cite-tokens.css. Copy this file unchanged into each Cite app;
+   change a value here first, then copy it again. Each text pair is tested for 4.5:1 contrast in
+   the light and the dark theme (citebrief/tests/test_render.py).
+   Theme: the dark values apply when the system asks for dark, unless the page root has
+   data-theme="light"; data-theme="dark" forces them. */
+:root {
+  color-scheme: light;
+
+  /* Neutral */
+  --cite-text: #1a1d21;
+  --cite-muted: #565b62;
+  --cite-surface: #ffffff;
+  --cite-canvas: #f3f4f6;
+  --cite-border: #e1e4e8;
+  --cite-rule: #eceef1;
+  --cite-input-border: #858b94;
+  --cite-neutral-text: #565b62;
+  --cite-neutral-bg: #f3f4f6;
+
+  /* Primary: deep navy for the main action and the brand mark */
+  --cite-primary: #173f6b;
+  --cite-primary-hover: #0f2f52;
+  --cite-on-primary: #ffffff;
+  --cite-link: #0b4fa3;
+  --cite-focus: #0b4fa3;
+
+  /* Status: each has a text color, a tint, and a line color */
+  --cite-danger-text: #8a1c1c;
+  --cite-danger-bg: #fdeeee;
+  --cite-danger-line: #efc4c4;
+  --cite-danger-solid: #b42318;
+  --cite-danger-solid-hover: #912018;
+  --cite-success-text: #1f5130;
+  --cite-success-bg: #e6f3ea;
+  --cite-info-text: #173f6b;
+  --cite-info-bg: #e6eef8;
+  --cite-warning-text: #5c3b00;
+  --cite-warning-bg: #fff5d6;
+  --cite-warning-line: #ecd48f;
+
+  /* Depth */
+  --cite-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 6px rgba(16, 24, 40, 0.05);
+  --cite-shadow-overlay: 0 8px 24px rgba(16, 24, 40, 0.18);
+  --cite-scrim: rgba(16, 24, 40, 0.55);
+
+  /* Shape */
+  --cite-radius-sm: 4px;
+  --cite-radius-md: 6px;
+  --cite-radius-lg: 10px;
+  --cite-radius-pill: 999px;
+
+  /* Type */
+  --cite-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cite-text-label: 0.72rem;
+  --cite-text-small: 0.8125rem;
+  --cite-text-button: 0.875rem;
+  --cite-text-body: 0.9375rem;
+  --cite-text-title: 1rem;
+  --cite-text-headline: 1.75rem;
+  --cite-text-figure: 1.75rem;
+
+  /* Space and size */
+  --cite-space-1: 0.25rem;
+  --cite-space-2: 0.5rem;
+  --cite-space-3: 0.75rem;
+  --cite-space-4: 1rem;
+  --cite-space-5: 1.25rem;
+  --cite-space-6: 1.75rem;
+  --cite-control-height: 2.25rem;
+  --cite-control-height-small: 2rem;
+  --cite-card-padding: 1.125rem 1.25rem 1.25rem;
+  --cite-tile-padding: 0.875rem 1rem;
+  --cite-row-padding-y: 0.6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cite-text: #e6e8eb;
+    --cite-muted: #a7adb5;
+    --cite-surface: #1b1e23;
+    --cite-canvas: #121418;
+    --cite-border: #2e333a;
+    --cite-rule: #262a31;
+    --cite-input-border: #6f7782;
+    --cite-neutral-text: #a7adb5;
+    --cite-neutral-bg: #262a31;
+    --cite-primary: #376fb3;
+    --cite-primary-hover: #3b77bf;
+    --cite-on-primary: #ffffff;
+    --cite-link: #8ab4f8;
+    --cite-focus: #8ab4f8;
+    --cite-danger-text: #f4a6a6;
+    --cite-danger-bg: #3a1d1f;
+    --cite-danger-line: #6b3436;
+    --cite-danger-solid: #c0392b;
+    --cite-danger-solid-hover: #a93226;
+    --cite-success-text: #8fd1a4;
+    --cite-success-bg: #17301f;
+    --cite-info-text: #9cc1ee;
+    --cite-info-bg: #172a40;
+    --cite-warning-text: #f0cf7a;
+    --cite-warning-bg: #33290f;
+    --cite-warning-line: #6b5622;
+    --cite-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --cite-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --cite-scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cite-text: #e6e8eb;
+  --cite-muted: #a7adb5;
+  --cite-surface: #1b1e23;
+  --cite-canvas: #121418;
+  --cite-border: #2e333a;
+  --cite-rule: #262a31;
+  --cite-input-border: #6f7782;
+  --cite-neutral-text: #a7adb5;
+  --cite-neutral-bg: #262a31;
+  --cite-primary: #376fb3;
+  --cite-primary-hover: #3b77bf;
+  --cite-on-primary: #ffffff;
+  --cite-link: #8ab4f8;
+  --cite-focus: #8ab4f8;
+  --cite-danger-text: #f4a6a6;
+  --cite-danger-bg: #3a1d1f;
+  --cite-danger-line: #6b3436;
+  --cite-danger-solid: #c0392b;
+  --cite-danger-solid-hover: #a93226;
+  --cite-success-text: #8fd1a4;
+  --cite-success-bg: #17301f;
+  --cite-info-text: #9cc1ee;
+  --cite-info-bg: #172a40;
+  --cite-warning-text: #f0cf7a;
+  --cite-warning-bg: #33290f;
+  --cite-warning-line: #6b5622;
+  --cite-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --cite-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --cite-scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* Page names for the shared tokens in design/cite-tokens.css (put before this file by render.py). */
+:root {
+  --text: var(--cite-text);
+  --muted: var(--cite-muted);
+  --page: var(--cite-surface);
+  --canvas: var(--cite-canvas);
+  --link: var(--cite-link);
+  --border: var(--cite-border);
+  --rule: var(--cite-rule);
+  --safety-text: var(--cite-danger-text);
+  --safety-bg: var(--cite-danger-bg);
+  --safety-line: var(--cite-danger-line);
+  --money-text: var(--cite-success-text);
+  --money-bg: var(--cite-success-bg);
+  --deadline-text: var(--cite-info-text);
+  --deadline-bg: var(--cite-info-bg);
+  --warn-text: var(--cite-warning-text);
+  --warn-bg: var(--cite-warning-bg);
+  --warn-line: var(--cite-warning-line);
+  --shadow: var(--cite-shadow-card);
+  --radius: var(--cite-radius-lg);
+}
+* { box-sizing: border-box; }
+::selection { background: var(--deadline-bg); color: var(--text); }
+html { background: var(--canvas); }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: 0.9375rem/1.55 var(--cite-font);
+  -webkit-text-size-adjust: 100%;
+}
+p, li { text-wrap: pretty; }
+p { margin: 0; }
+
+/* Top bar */
+.topbar { background: var(--page); border-bottom: 1px solid var(--border); }
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand-mark {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 6px;
+  background: var(--cite-primary);
+  box-shadow: inset 0 -0.45rem 0 rgba(255, 255, 255, 0.18);
+}
+.topbar-end { display: inline-flex; align-items: center; gap: 1rem; font-size: 0.875rem; }
+.demo {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--warn-line);
+  border-radius: 999px;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+nav { display: inline; }
+
+/* Page */
+.page { max-width: 72rem; margin: 0 auto; padding: 1.75rem 1.25rem 2.5rem; }
+.page-narrow { max-width: 46rem; }
+header { margin-bottom: 1.25rem; }
+header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.meta { margin-top: 0.3rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta-date { color: var(--text); font-weight: 600; }
+
+/* Links */
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+/* Warnings */
+.warnings {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem 0.85rem 2.1rem;
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-weight: 500;
+}
+.warnings li + li { margin-top: 0.35rem; }
+.warnings li:only-child { margin-left: -1.1rem; list-style: none; }
+
+/* Summary tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.tile {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  box-shadow: var(--shadow);
+}
+.tile-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tile-value {
+  margin-top: 0.2rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tile-deadline .tile-value { color: var(--deadline-text); }
+.tile-safety { border-color: var(--safety-line); background: var(--safety-bg); }
+.tile-safety .tile-value, .tile-safety .tile-label { color: var(--safety-text); }
+
+/* Cards */
+.grid { display: grid; gap: 1rem; align-items: start; }
+.col-main, .col-side { display: grid; gap: 1rem; min-width: 0; }
+.card {
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+h2, .card-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* Act today */
+.act { margin: 0; padding: 0; list-style: none; counter-reset: act; }
+.act > li {
+  counter-increment: act;
+  position: relative;
+  padding: 0.9rem 0 0.9rem 2.6rem;
+  border-top: 1px solid var(--rule);
+}
+.act > li:first-child { border-top: 0; padding-top: 0.25rem; }
+.act > li::before {
+  content: counter(act);
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.8rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.act > li:first-child::before { top: 0.2rem; }
+.item-safety::before { color: var(--safety-text); background: var(--safety-bg); }
+.item-money::before { color: var(--money-text); background: var(--money-bg); }
+.item-deadline::before { color: var(--deadline-text); background: var(--deadline-bg); }
+.act p + p { margin-top: 0.35rem; }
+.act .sentence { font-size: 1rem; }
+.act a { font-size: 0.875rem; font-weight: 500; }
+.label {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+.label-safety { color: var(--safety-text); background: var(--safety-bg); }
+.label-money { color: var(--money-text); background: var(--money-bg); }
+.label-deadline { color: var(--deadline-text); background: var(--deadline-bg); }
+.gas-co { font-weight: 600; color: var(--safety-text); }
+.overflow { margin-top: 0.75rem; color: var(--muted); }
+.all-clear {
+  padding: 0.85rem 1rem;
+  border-radius: var(--cite-radius-md);
+  background: var(--money-bg);
+  color: var(--money-text);
+  font-weight: 600;
+}
+
+/* Schedule */
+.table-box { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 0.5rem; text-align: left; color: var(--muted); font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+tbody tr:last-child td { border-bottom: 0; }
+th {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom-color: var(--border);
+}
+td:first-child { font-weight: 600; white-space: nowrap; }
+td:last-child, th:last-child { padding-right: 0; }
+.pill, .state {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill, .state-ok, .state-clear { color: var(--money-text); background: var(--money-bg); }
+.state-missing { color: var(--warn-text); background: var(--warn-bg); }
+.state-act { color: var(--deadline-text); background: var(--deadline-bg); }
+.state::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.08em;
+}
+.notes-title { margin: 1rem 0 0.25rem; font-weight: 600; }
+
+/* Lists */
+.plain { margin: 0; padding: 0; list-style: none; }
+.plain li { padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+.plain li:first-child { border-top: 0; padding-top: 0; }
+.sources li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.source-name { font-weight: 600; }
+
+/* Footer */
+footer { margin-top: 1.75rem; color: var(--muted); font-size: 0.8rem; }
+footer p + p, .footer-details { margin-top: 0.2rem; }
+.footer-details summary { cursor: pointer; width: fit-content; }
+.print-only { display: none; }
+
+/* All briefs */
+.briefs { margin: 0; padding: 0; list-style: none; }
+.briefs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.briefs li:first-child { border-top: 0; padding-top: 0.2rem; }
+.briefs li:last-child { padding-bottom: 0.2rem; }
+.briefs a { font-weight: 600; }
+
+@media (min-width: 40rem) {
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+  .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .page { padding-top: 1.25rem; }
+  header h1 { font-size: 1.5rem; }
+  .card { padding: 1rem; }
+  .tile-value { font-size: 1.5rem; }
+}
+
+@media print {
+  html, body { background: #fff; }
+  body * { background-color: transparent !important; color: #000 !important; }  /* a dark-theme screen still prints light */
+  body { color: #000; font-size: 10.5pt; }
+  nav, .demo { display: none; }
+  .footer-details { display: none; }
+  .print-only { display: block; }  /* a printed page cannot open Details */
+  .topbar { border-bottom: 1px solid #000; }
+  .topbar-inner, .page { max-width: none; padding-left: 0; padding-right: 0; }
+  .page { padding-top: 0.75rem; }
+  .grid, .col-main, .col-side { display: block; }
+  .card, .tile { box-shadow: none; border: 1px solid #000; margin-bottom: 0.5rem; break-inside: avoid; }
+  .label, .warnings, .label-safety, .label-money, .label-deadline, .tile-safety, .all-clear,
+  .pill, .state, .act > li::before {
+    background: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+  .brand-mark, .state::before { display: none; }
+  .tile-value, .tile-label, .gas-co, footer, .meta, .meta-date, caption, th, .overflow { color: #000; }
+  a { color: #000; text-decoration: none; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  h2 { break-after: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="topbar-inner">
+<span class="brand"><span class="brand-mark" aria-hidden="true"></span>Citebrief</span>
+<span class="topbar-end"><span class="demo">Demo data</span>
+<nav aria-label="Briefs"><a href="index.html">All briefs</a></nav></span>
+</div>
+</div>
+<div class="page">
+<header>
+<h1>Morning brief</h1>
+<p class="meta"><span class="meta-date">Monday 14 December 2026</span> · As of 6:00 a.m.</p>
+</header>
+<main>
+
+<section class="tiles" aria-label="Summary">
+<div class="tile tile-deadline">
+<p class="tile-label">Act today</p>
+<p class="tile-value">2</p>
+</div>
+<div class="tile">
+<p class="tile-label">Safety</p>
+<p class="tile-value">0</p>
+</div>
+<div class="tile">
+<p class="tile-label">Jobs today</p>
+<p class="tile-value">4</p>
+</div>
+<div class="tile">
+<p class="tile-label">New inquiries</p>
+<p class="tile-value">2</p>
+</div>
+</section>
+<div class="grid">
+<div class="col-main">
+<section class="card">
+<h2>Act today</h2>
+
+<ol class="act">
+<li class="item-deadline">
+<p class="sentence"><span class="label label-deadline">Deadline</span> The customer asked for a quote on a water heater flush. The reply deadline has passed.</p>
+<p><a href="https://citedesk.example/inquiries/INQ-121418">Open in Citedesk (INQ-121418)</a></p>
+</li>
+<li class="item-deadline">
+<p class="sentence"><span class="label label-deadline">Deadline</span> A booking for a camera inspection of a drain or sewer line is held until Mon 14 Dec, 8:19 a.m.</p>
+<p><a href="https://citebook.example/console/#/conversation/">Open in Citebook (CB-121419)</a></p>
+</li>
+</ol>
+
+
+</section>
+<section class="card">
+<h2>Today's schedule</h2>
+
+<div class="table-box">
+<table>
+<caption>Jobs today, by start time</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Job</th><th scope="col">Area</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>8:00 a.m.</td><td>Plumbing leak repair</td><td>Wren Common</td><td><span class="pill">confirmed</span></td></tr>
+<tr><td>10:00 a.m.</td><td>Faucet replacement</td><td>Saltmarsh</td><td><span class="pill">confirmed</span></td></tr>
+<tr><td>11:00 a.m.</td><td>Faucet replacement</td><td>Tamarind Park</td><td><span class="pill">confirmed</span></td></tr>
+<tr><td>12:00 p.m.</td><td>Camera inspection of a drain or sewer line</td><td>Millrace</td><td><span class="pill">confirmed</span></td></tr>
+</tbody>
+</table>
+</div>
+
+
+
+</section>
+</div>
+<div class="col-side">
+<section class="card" aria-label="Sources">
+<p class="card-title">Sources</p>
+<ul class="plain sources">
+<li><span class="source-name">Citedesk</span> <span class="state state-ok">Loaded</span></li>
+<li><span class="source-name">Citebook</span> <span class="state state-ok">Loaded</span></li>
+<li><span class="source-name">Citetally</span> <span class="state state-ok">Loaded</span></li>
+</ul>
+</section>
+<section class="card">
+<h2>Since yesterday</h2>
+<ul class="plain">
+<li>2 new inquiries</li>
+<li>1 new booking</li>
+<li>0 cancellations</li>
+<li>0 expired holds</li>
+<li>0 invoices received, total $0.00</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer>
+<p>Synthetic data. This page takes no action.</p>
+<p>Sentences by qwen3:8b (ollama), prompt brief_v4</p>
+<details class="footer-details"><summary>Details</summary>
+<p>Prompt brief_v4 · Model ollama qwen3:8b · Settings: reply_minutes_emergency=30, reply_business_days=1, outlier_cents=25000, act_today_max=5</p>
+</details>
+<p class="print-only">Prompt brief_v4 · Model ollama qwen3:8b · Settings: reply_minutes_emergency=30, reply_business_days=1, outlier_cents=25000, act_today_max=5</p>
+</footer>
+</div>
+</body>
+</html>

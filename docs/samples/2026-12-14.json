@@ -1,0 +1,78 @@
+{
+  "brief_date": "2026-12-14",
+  "as_of": "2026-12-14T14:00:00Z",
+  "sources": [
+    {
+      "name": "citedesk",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "name": "citebook",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "name": "citetally",
+      "state": "ok",
+      "error_code": null
+    }
+  ],
+  "quiet": false,
+  "prompt_version": "brief_v4",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "settings": {
+    "rules": {
+      "reply_minutes_emergency": 30,
+      "reply_business_days": 1,
+      "outlier_cents": 25000,
+      "act_today_max": 5,
+      "link_base_citedesk": "https://citedesk.example/inquiries/",
+      "link_base_citebook": "https://citebook.example/console/#/conversation/",
+      "link_base_citetally": "https://citetally.example/#/review/"
+    },
+    "model": {
+      "max_tokens": 2000,
+      "temperature": 0.0,
+      "seed": 0,
+      "think": false
+    }
+  },
+  "model_called": true,
+  "attempts": [
+    {
+      "failures": [],
+      "error": null,
+      "seed_used": 0,
+      "input_tokens": 882,
+      "output_tokens": 96,
+      "duration_ms": 3752,
+      "cached": false
+    }
+  ],
+  "warning": false,
+  "fallback_items": [],
+  "act_today": [
+    {
+      "item": "citedesk:INQ-121418",
+      "group": "deadline",
+      "rule": "D2",
+      "link": "https://citedesk.example/inquiries/INQ-121418",
+      "gas_co": false,
+      "text": "The customer asked for a quote on a water heater flush. The reply deadline has passed.",
+      "text_from": "model"
+    },
+    {
+      "item": "citebook:CB-121419",
+      "group": "deadline",
+      "rule": "D3",
+      "link": "https://citebook.example/console/#/conversation/",
+      "gas_co": false,
+      "text": "A booking for a camera inspection of a drain or sewer line is held until Mon 14 Dec, 8:19 a.m.",
+      "text_from": "model"
+    }
+  ],
+  "act_today_empty_text": null,
+  "overflow": 0
+}
